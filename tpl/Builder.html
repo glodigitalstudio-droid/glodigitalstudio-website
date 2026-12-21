@@ -139,6 +139,9 @@
               <input type="file" accept="image/*" onChange="{{pickOne}}" style="display:none">
             </label>
           </sc-if>
+          <sc-if value="{{canRestart}}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{startOver}}" style="margin-top:8px; width:100%; border:0; background:none; font:inherit; font-size:13px; font-weight:700; text-decoration:underline; cursor:pointer; color:inherit; opacity:0.75">↺ Remove photo and start again</button>
+          </sc-if>
           <sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}">
             <p style="margin:10px 0 0; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; background:{{qBg}}; border-radius:10px; padding:9px 12px"><span style="width:9px; height:9px; border-radius:50%; background:{{qDot}}; flex:none"></span>{{qMsg}}</p>
           </sc-if>
@@ -488,6 +491,9 @@
           <span>{{uploadLabel}}</span>
           <input type="file" accept="image/*" onChange="{{pickOne}}" style="display:none">
         </label>
+        <sc-if value="{{canRestart}}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{startOver}}" style="margin-top:8px; width:100%; border:0; background:none; font:inherit; font-size:13px; font-weight:700; text-decoration:underline; cursor:pointer; color:inherit; opacity:0.75">↺ Remove photo and start again</button>
+        </sc-if>
         <div style="display:flex; flex-direction:column; gap:8px">
           <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 3 · Add text</p>
           <input type="text" value="{{gtext}}" onInput="{{setGText}}" placeholder="e.g. Happy Birthday Amma" aria-label="Text on the gift" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px">

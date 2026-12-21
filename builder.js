@@ -23,6 +23,7 @@
       this.files = new Map();
       this.fid = new WeakMap();
       window.GLO.builder = this;
+      this.initial = JSON.parse(JSON.stringify(this.state));
       const me = GLO.store && GLO.store.ls('me');
       if (me) Object.assign(this.state, { cName: me.name || '', cPhone: me.phone || '', cEmail: me.email || '' });
       this.restore();
@@ -63,6 +64,13 @@
         }
       } catch (e) { console.warn('restore', e); }
       this._ready = true;
+    }
+    // clear the photo and every choice in the builder; the basket and the customer's details stay
+    startOver() {
+      const s = this.state;
+      this.restored = false;
+      this.setState(Object.assign(JSON.parse(JSON.stringify(this.initial)), { mode: s.mode, basket: s.basket, cName: s.cName, cPhone: s.cPhone, cEmail: s.cEmail, cAddr: s.cAddr }));
+      GLO.main && GLO.main.update();
     }
     read(files, cb) {
       Array.from(files || []).filter(f => f.type ? f.type.startsWith('image/') : /\.(jpe?g|png|heic|heif|webp|tiff?)$/i.test(f.name)).forEach(f => {
@@ -264,6 +272,8 @@
         over,
         dropOne: (e) => { e.preventDefault(); this.read(e.dataTransfer.files, addOne); },
         pickOne: (e) => { this.read(e.target.files, addOne); e.target.value = ''; },
+        canRestart: !!s.img || s.photos.length > 0 || s.cphotos.length > 0,
+        startOver: () => this.startOver(),
         dropMany: (e) => { e.preventDefault(); this.read(e.dataTransfer.files, addMany); },
         pickMany: (e) => { this.read(e.target.files, addMany); e.target.value = ''; },
         fills: ['Photo','Frame only'].map(k => ({ label:k, on:k === s.fill, bg: k === s.fill ? '#FFFFFF' : 'transparent', pick: () => this.setState({ fill:k, placed:false }) })),

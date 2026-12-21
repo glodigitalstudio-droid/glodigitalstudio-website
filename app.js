@@ -39,7 +39,7 @@
       GLO.rpc('glo_public_info', {}).catch(e => { console.warn('info', e); return {}; }),
       fetch('borders/list.json').then(r => r.json()).catch(() => []),
       DC.define('Art', window.GLOArt, 'tpl/Art.html?v=2'),
-      DC.define('Builder', window.GLOBuilder, 'tpl/Builder.html?v=2'),
+      DC.define('Builder', window.GLOBuilder, 'tpl/Builder.html?v=3'),
       DC.define('Main', window.GLOMain, 'tpl/Main.html?v=5')
     ]);
     GLO.info = info || {};

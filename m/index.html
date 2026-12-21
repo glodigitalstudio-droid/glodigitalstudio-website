@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="canonical" href="https://glodigitalstudio.com/">
+<link rel="canonical" href="https://www.glodigitalstudio.com/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="../img/glo-badge.png">
@@ -121,7 +121,7 @@ h3.need{background:var(--soft);border-left:4px solid var(--accent);padding:6px 1
 .sl input{width:100%;accent-color:var(--green);height:32px}
 .sl span{text-align:right;color:var(--mute);font-size:13px}
 .adj{display:flex;gap:6px;overflow-x:auto;margin:12px 0 8px;scrollbar-width:none}.adj .chip{flex:none;padding:8px 12px;min-height:36px;font-size:14px}
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:0}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:0}
 .tool{border:1.5px solid #E5E7EB;background:#fff;border-radius:12px;padding:6px 4px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;line-height:1.2}
 .tool b{font-size:18px}
 .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -159,7 +159,9 @@ body.at-home .home{display:block}body.at-home #builder,body.at-home .bar{display
 .note{display:none!important}
 .win .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;background:var(--soft);color:var(--ink);font:inherit;font-weight:800;font-size:15px;text-align:center;padding:8px}
 .win .ph b{font-size:28px;line-height:1}
-.win.has .ph{display:none}.win:not(.has) img{visibility:hidden}
+.win.has .ph{display:none}
+.restart{position:absolute;left:10px;top:10px;z-index:6;display:none;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:800;padding:8px 12px;box-shadow:0 4px 12px rgba(31,43,39,.15)}
+.stage.hasph .restart{display:block}.win:not(.has) img{visibility:hidden}
 .bview{display:none;padding:16px 16px 140px}
 body.inbasket .stage,body.inbasket .tabs,body.inbasket .panel,body.inbasket .bar{display:none!important}
 body.inbasket .bview{display:block}
@@ -210,6 +212,7 @@ body.inbasket .bview{display:block}
         <span class="mould" id="m1"></span><span class="mould" id="m2"></span><span class="mould" id="m3"></span><span class="mould" id="m4"></span>
         <span id="mountArt"></span><span class="gtxt" id="gtxt"></span>
       </div>
+      <button type="button" class="restart" id="restart" aria-label="Remove this photo and start again">↺ Start again</button>
       <span class="hint" id="hint" style="opacity:0">Pinch to zoom · drag to move</span>
       <div class="orient" role="group" aria-label="Portrait or landscape"><button type="button" data-o="p" aria-pressed="true" aria-label="Turn to portrait" title="Portrait"><i class="op"></i></button><button type="button" data-o="l" aria-pressed="false" aria-label="Turn to landscape" title="Landscape"><i class="ol"></i></button></div>
       <div class="zbtn"><button type="button" data-zb="-1" aria-label="Zoom out">−</button><button type="button" data-zb="1" aria-label="Zoom in">+</button></div>
@@ -252,6 +255,7 @@ const SVCS=['Photo album','Collage','Memorial photo','Invitation & cards','Photo
 const GIFTS={'Photo mug':[null,[3.4,3.6]],'T-shirt':[null,[1,1.1]],'Calendar':[null,[8,11]],'Desk frame':[null,[5,7]],'Double-side frame':[3200,[5,7]]};let BULK=100;
 const dims=()=>S.mode==='Design'?S.dsize.split('×').map(Number):S.mode==='Gift'?GIFTS[S.gift][1]:S.size.split('×').map(Number);
 const PK={},pk=k=>!!PK[S.mode+':'+k];
+const S0=JSON.parse(JSON.stringify(S));
 const NEED={Frame:[['size','size','a photo size'],['type','size','a frame type'],['photo','photo','your photo'],['mount','border','Stand or Hang']],Print:[['size','size','a print size'],['photo','photo','your photo'],['finish','paper','Glossy or Matte']],Design:[['svc','size','what to design'],['photo','photo','your photo']],Gift:[['gift','size','a gift'],['photo','photo','your photo']]};
 const fr=$('frame'),win=$('win'),pic=$('pic'),stage=$('stage');
 
@@ -309,6 +313,7 @@ const P={
    <button class="tool" type="button" data-a="rotR"><b>↻</b>Rotate</button>
    <button class="tool" type="button" data-a="reset"><b>⟲</b>Reset</button>
    <button class="tool" type="button" data-a="change"><b>＋</b>New photo</button>
+   <button class="tool" type="button" data-a="startover"><b>✕</b>Start again</button>
   </div>
   <div class="adj" role="group" aria-label="Photo colour">${A.map(([k,l])=>`<button class="chip" type="button" data-adj="${k}" aria-pressed="${!S.bw&&k===c[0]}">${l}</button>`).join('')}<button class="chip" type="button" data-bw="1" aria-pressed="${S.bw}">B&amp;W</button></div>
   <div class="sl"><label for="c_${c[0]}">${c[1]}</label><input id="c_${c[0]}" data-k="${c[0]}" type="range" min="${c[2]}" max="${c[3]}" step="5" value="${S[c[0]]}"><span id="v_${c[0]}">${S[c[0]]}${c[0]==='warm'?'':'%'}</span></div>
@@ -335,7 +340,7 @@ function syncSliders(){const z=$('z');if(z){z.value=Math.round(S.z*100);$('zv').
 document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){S.tab=t.dataset.t;draw()}};
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
   if(d.tsize)S.tsize=d.tsize;if(d.svc)S.svc=d.svc;if(d.dsize)S.dsize=d.dsize;if(d.dstyle)S.dstyle=d.dstyle;if(d.out)S.out=d.out;if(d.gift)S.gift=d.gift;if(d.gq)S.gq=Math.max(1,S.gq+(+d.gq));if(d.size)S.size=d.size;if(d.type)S.type=d.type;if(d.b)S.b=+d.b;if(d.mat)S.mat=+d.mat;if(d.mount)S.mount=d.mount;
-  if(d.a==='rotL')S.rot=(S.rot-90)%360;if(d.a==='rotR')S.rot=(S.rot+90)%360;if(d.finish)S.finish=d.finish;if(d.pb)S.pb=d.pb;if(d.q)S.qty=Math.max(1,S.qty+(+d.q));if(d.a==='reset')Object.assign(S,{z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false});if(d.a==='creset')Object.assign(S,{bri:100,con:100,sat:100,warm:0,bw:false});if(d.bw)S.bw=!S.bw;if(d.adj){S.adj=d.adj;S.bw=false}if(d.a==='change')$('file').click();
+  if(d.a==='rotL')S.rot=(S.rot-90)%360;if(d.a==='rotR')S.rot=(S.rot+90)%360;if(d.finish)S.finish=d.finish;if(d.pb)S.pb=d.pb;if(d.q)S.qty=Math.max(1,S.qty+(+d.q));if(d.a==='reset')Object.assign(S,{z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false});if(d.a==='creset')Object.assign(S,{bri:100,con:100,sat:100,warm:0,bw:false});if(d.bw)S.bw=!S.bw;if(d.adj){S.adj=d.adj;S.bw=false}if(d.a==='change')$('file').click();if(d.a==='startover')return startOver();
   draw();layout();saveWork()});
 $('panel').addEventListener('input',e=>{if(e.target.id==='z'){S.z=e.target.value/100;$('zv').textContent=e.target.value+'%'}if(e.target.id==='gtext'){S.gtext=e.target.value;layout();saveWork();return}if(e.target.id==='fnote'){S.fnote=e.target.value;saveWork();return}if(e.target.id==='dnote'){S.dnote=e.target.value;saveWork();return}const k=e.target.dataset.k;if(k){S[k]=+e.target.value;$('v_'+k).textContent=S[k]+(k==='warm'?'':'%')}img()});
 $('file').onchange=e=>{usePhoto(e.target.files[0]);e.target.value=''};$('addph').onclick=()=>$('file').click();
@@ -346,7 +351,12 @@ stage.addEventListener('click',e=>{const o=e.target.closest('[data-o]'),z=e.targ
 document.querySelector('.mtabs').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);if(location.hash)history.replaceState(null,'',location.pathname)}};
 
 addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));
-const usePhoto=f=>{if(f&&(f.type?f.type.startsWith('image/'):/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name))){if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.file=f;CUR.url=URL.createObjectURL(f);pic.src=CUR.url;win.classList.add('has');$('hint').style.opacity=1;setTimeout(()=>{$('hint').style.opacity=0},4000);Object.keys(NEED).forEach(m=>PK[m+':photo']=1);Object.assign(S,{z:1,x:0,y:0,rot:0});img();saveWork()}};
+/* clear the photo and every choice, and forget the saved work on this phone (the basket stays) */
+function startOver(quiet){if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.file=null;CUR.url='';pic.removeAttribute('src');win.classList.remove('has');stage.classList.remove('hasph');
+ const m=S.mode;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(S0)),{mode:m});Object.keys(PK).forEach(k=>delete PK[k]);
+ clearTimeout(_sw);DB.del('work');draw();layout();if(quiet)return;scrollTo(0,0);const t=$('toast');t.textContent='Cleared. Add a new photo to start again.';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600)}
+$('restart').onclick=()=>startOver();
+const usePhoto=f=>{if(f&&(f.type?f.type.startsWith('image/'):/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name))){if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.file=f;CUR.url=URL.createObjectURL(f);pic.src=CUR.url;win.classList.add('has');stage.classList.add('hasph');$('hint').style.opacity=1;setTimeout(()=>{$('hint').style.opacity=0},4000);Object.keys(NEED).forEach(m=>PK[m+':photo']=1);Object.assign(S,{z:1,x:0,y:0,rot:0});img();saveWork()}};
 stage.addEventListener('dragover',e=>{e.preventDefault();stage.classList.add('drop')});
 stage.addEventListener('dragleave',()=>stage.classList.remove('drop'));
 stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('drop');usePhoto(e.dataTransfer.files[0])});
@@ -368,7 +378,7 @@ CO.name=ME.name||'';CO.phone=ME.phone||'';CO.email=ME.email||'';
 /* small store on this phone: basket with its photos, and the work in progress */
 const DB=(()=>{let p=null;const db=()=>p||(p=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('glo-phone',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
  const tx=(m,fn)=>db().then(d=>new Promise((res,rej)=>{const t=d.transaction('kv',m);const q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
- return{get:k=>tx('readonly',s=>s.get(k)).catch(()=>null),put:(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>{})}})();
+ return{get:k=>tx('readonly',s=>s.get(k)).catch(()=>null),put:(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>{}),del:k=>tx('readwrite',s=>s.delete(k)).catch(()=>{})}})();
 const saveBasket=()=>{DB.put('basket',BASKET);try{localStorage.setItem('glo.m.count',String(BASKET.length))}catch(e){}showCount()};
 let _sw=0;function saveWork(){clearTimeout(_sw);_sw=setTimeout(()=>DB.put('work',{S:JSON.parse(JSON.stringify(S)),PK:{...PK},file:CUR.file}),600)}
 function showCount(){$('bkn').textContent=BASKET.length||''}
@@ -489,7 +499,7 @@ async function place(){
   const line=(r.total>0?'Total '+rs(r.total)+(r.disc>0?' (you saved '+rs(r.disc)+')':''):'We will send you the price')+(r.quotes?' · '+r.quotes+' item'+(r.quotes>1?'s':'')+' priced on WhatsApp':'')+' · '+(CO.get==='Collect at GLO'?'collect on ':'delivery on ')+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'.';
   try{localStorage.setItem('glo.me',JSON.stringify({name:CO.name.trim(),phone:CO.phone.trim(),email:CO.email||''}));const L=JSON.parse(localStorage.getItem('glo.orders')||'[]');L.unshift({ts:Date.now(),kind:'order',no:r.no,line});localStorage.setItem('glo.orders',JSON.stringify(L.slice(0,30)))}catch(e){}
   for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();
-  BASKET=[];saveBasket();CO.done={no:r.no,line,phone:CO.phone.trim()};renderBasket();scrollTo(0,0);
+  BASKET=[];saveBasket();startOver(true);CO.done={no:r.no,line,phone:CO.phone.trim()};renderBasket();scrollTo(0,0);
  }catch(e){console.warn(e);CO.sending=false;setErr('The connection dropped while sending. Please check your internet and press Place order again.')}
 }
 $('bkbtn').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#basket');openBasket()});
@@ -506,7 +516,7 @@ async function start(){
  const L=(bl||[]).filter(b=>!b.out&&!out.includes(b.code)).map(b=>[b.code,b.name||b.code,Number(b.w||0.75)]);if(L.length)BORDERS=L;
  const sb_=await DB.get('basket');if(Array.isArray(sb_))BASKET=sb_;saveBasket();
  const wk=await DB.get('work');
- if(wk&&wk.S){Object.assign(S,wk.S);Object.assign(PK,wk.PK||{});if(S.b>=BORDERS.length)S.b=0;if(wk.file){CUR.file=wk.file;CUR.url=URL.createObjectURL(wk.file);pic.src=CUR.url;win.classList.add('has')}}
+ if(wk&&wk.S){Object.assign(S,wk.S);Object.assign(PK,wk.PK||{});if(S.b>=BORDERS.length)S.b=0;if(wk.file){CUR.file=wk.file;CUR.url=URL.createObjectURL(wk.file);pic.src=CUR.url;win.classList.add('has');stage.classList.add('hasph')}}
  const M={frame:'Frame',print:'Print',prints:'Print',design:'Design',gift:'Gift'};
  if(M[hm]){S.mode=M[hm];if(hp.get('g')&&GIFTS[hp.get('g')]){S.gift=hp.get('g');PK['Gift:gift']=1}if(hp.get('k')&&['Glass','Duro','Canvas'].includes(hp.get('k'))){S.type=hp.get('k');PK['Frame:type']=1}if(hp.get('s')&&SVCS.includes(hp.get('s'))){S.svc=hp.get('s');PK['Design:svc']=1}}
  if(S.mode==='Print'&&!PRINT[S.size])S.size=PRINT['8×10']!=null?'8×10':Object.keys(PRINT)[0];
