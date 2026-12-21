@@ -61,3 +61,10 @@ This repo is the *built* website (exported from the private repo candid-cinefram
 - Prints and gifts upload the photo as shown in the preview (crop, zoom, colour baked in). Frames upload the original plus an edits note. Canvas goes in as a design quote ("Canvas print"). Stand/Hang goes in the frame note.
 - Home on phones = `?home`: `phone-home.js` adds the fixed top bar and the Frame/Print/Design/Gift row, and hides the desktop header strips and the embedded builder. Main's go() sends phones to `m/`.
 - Chat: no name/number up front; the message goes to WhatsApp. The in-site inbox is still Phase 2.
+
+## 21 Dec 2026 · customer confirmation and tracking
+- New page `track/`: the customer types their order number and the phone number they ordered with and sees the progress (received, payment confirmed, being made, ready, collected/delivered; bookings: booked, advance paid, sitting done, collected), the day, total, paid and balance. `track/?no=OG-0004` fills the number in; the phone is filled from this phone's `glo.me`.
+- Server function `glo_public_track(p)` in `sql/glo_public_track.sql` (read only; needs order number + last 9 digits of the phone). It reads the app's `status` (new / supplier / ready / delivered / cancelled) and `pays`, so the page updates as soon as the counter changes the order in the Glo Studio app. Counter orders with a phone number can be tracked too.
+- Thank-you screens (desktop and phone) now list what happens next, with "Send my order to WhatsApp" (opens a chat to GLO with the order number, name and total, so the customer has a copy and the counter can reply with the bank details) and "Track my order".
+- Track links: header (About · Help · Track order), phone home tabs, My profile order list, FAQ, booking message.
+- Still manual: the counter sends the bank details and the "ready" message on WhatsApp. Automatic WhatsApp/SMS messages need a provider account (not set up).
