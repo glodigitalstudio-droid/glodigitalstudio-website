@@ -27,7 +27,7 @@
           '<a class="ph-ic sm" href="#help" aria-label="Help">?</a>' +
         '</div>' +
       '</div>' +
-      '<nav class="ph-tabs" aria-label="Shop"><a href="m/#frame">Frame</a><a href="m/#print">Print</a><a href="m/#design">Design</a><a href="m/#gift">Gift</a></nav>';
+      '<nav class="ph-tabs" aria-label="Shop"><a href="m/#frame">Frame</a><a href="m/#print">Print</a><a href="m/#design">Design</a><a href="m/#gift">Gift</a><a href="track/">Track</a></nav>';
     document.body.insertBefore(h, document.body.firstChild);
     h.addEventListener('click', function (e) {
       var t = e.target.closest('[data-ph]'); if (!t) return;

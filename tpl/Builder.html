@@ -559,8 +559,18 @@
           <div role="status" style="max-width:720px; margin:0 0 14px auto; background:{{soft}}; border-radius:20px; padding:18px 20px; font-size:14px; line-height:1.6">
             <p style="margin:0; font-size:18px; font-weight:800">Thank you! Your order number is {{orderNo}}.</p>
             <p style="margin:6px 0 0">{{placedLine}}</p>
-            <p style="margin:6px 0 0">We will WhatsApp you on {{placedPhone}} with the bank details. We start as soon as your bank transfer shows. {{handoff}}</p>
-            <button type="button" onClick="{{newOrder}}" style="margin-top:10px; border:0; background:{{ink}}; color:#FFFFFF; border-radius:999px; padding:10px 18px; font:inherit; font-size:13px; font-weight:800; cursor:pointer">Start a new order</button>
+            <p style="margin:12px 0 0; font-size:12px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; opacity:0.65">What happens next</p>
+            <ol style="margin:4px 0 0; padding-left:20px">
+              <li>We WhatsApp you on <b>{{placedPhone}}</b> with the bank details.</li>
+              <li>Pay by bank transfer and send us the slip. We start as soon as the payment shows.</li>
+              <li>{{handoff}}</li>
+            </ol>
+            <p style="margin:8px 0 0">Keep your order number <b>{{orderNo}}</b>. You can check how it is going any time with Track my order.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px">
+              <a href="{{waHref}}" target="_blank" rel="noopener" style="background:#1FAF5A; color:#FFFFFF; border-radius:999px; padding:10px 18px; font-size:13px; font-weight:800; text-decoration:none">Send my order to WhatsApp</a>
+              <a href="{{trackHref}}" style="background:{{ink}}; color:#FFFFFF; border-radius:999px; padding:10px 18px; font-size:13px; font-weight:800; text-decoration:none">Track my order</a>
+              <button type="button" onClick="{{newOrder}}" style="border:1px solid {{ink}}; background:transparent; color:{{ink}}; border-radius:999px; padding:10px 18px; font:inherit; font-size:13px; font-weight:800; cursor:pointer">Start a new order</button>
+            </div>
           </div>
         </sc-if>
         <sc-if value="{{hasBasket}}" hint-placeholder-val="{{ false }}">

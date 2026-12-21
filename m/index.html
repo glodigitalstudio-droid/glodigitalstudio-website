@@ -187,6 +187,8 @@ body.inbasket .bview{display:block}
 .days .chip small{font-size:12px;font-weight:600;opacity:.8}
 .okbox{background:var(--tint);border-radius:18px;padding:18px;margin-top:8px}
 .okbox h3{margin:0 0 6px;font-size:20px}.okbox p{margin:6px 0 0}
+.okbox ol.next{margin:6px 0 0;padding-left:20px}.okbox ol.next li{margin:4px 0}
+.btn.w{background:#1FAF5A;color:#fff}
 .lbl2{font-size:13px;font-weight:800;color:var(--mute);margin:8px 0 0;text-transform:uppercase;letter-spacing:.06em}
 .empty{color:var(--mute);margin:8px 0 16px}
 </style>
@@ -449,7 +451,12 @@ function dayList(){const lead=Math.max(0,...BASKET.map(x=>x.lead||0)),HOL=INFO.h
 const urls=new Map();const thumbUrl=it=>{if(!it.thumb)return'';if(!urls.has(it.id))urls.set(it.id,URL.createObjectURL(it.thumb));return urls.get(it.id)};
 function renderBasket(){
  const v=$('bview');
- if(CO.done){v.innerHTML=`<div class="okbox"><h3>Thank you! Order ${esc(CO.done.no)} is in.</h3><p>${esc(CO.done.line)}</p><p>We will WhatsApp you on ${esc(CO.done.phone)} with the bank details. We start as soon as your bank transfer shows.</p></div><div class="co" style="margin-top:14px"><button class="btn g" type="button" data-go="Frame">Frame another photo</button><a class="btn l" href="../?home">Back to the home page</a></div>`;return}
+ if(CO.done){const D0=CO.done,col=D0.get==='Collect at GLO',wt='Hi GLO, I just placed order '+D0.no+' on the website. Name: '+D0.name+'. '+D0.line+' Please send me the bank details.';
+  v.innerHTML=`<div class="okbox" role="status"><h3>Thank you! Order ${esc(D0.no)} is in.</h3><p>${esc(D0.line)}</p>
+  <p class="lbl2">What happens next</p>
+  <ol class="next"><li>We WhatsApp you on <b>${esc(D0.phone)}</b> with the bank details.</li><li>Pay by bank transfer and send us the slip. We start as soon as the payment shows.</li><li>${col?'We message you when it is ready to collect at GLO, 118A Galle Road, Wellawatte.':'We confirm the address and the '+esc(D0.ride)+' charge, then send it to you.'}</li></ol>
+  <p>Keep your order number <b>${esc(D0.no)}</b>. You can check how it is going any time with Track my order.</p></div>
+  <div class="co" style="margin-top:14px"><a class="btn w" href="https://wa.me/94776960118?text=${encodeURIComponent(wt)}" target="_blank" rel="noopener">Send my order to WhatsApp</a><a class="btn g" href="../track/?no=${encodeURIComponent(D0.no)}">Track my order</a><button class="btn l" type="button" data-go="Frame">Frame another photo</button><a class="btn l" href="../?home">Back to the home page</a></div>`;return}
  if(!BASKET.length){v.innerHTML=`<h2>Your basket</h2><p class="empty">Your basket is empty.</p><div class="co"><button class="btn g" type="button" data-go="Frame">Frame a photo</button><button class="btn l" type="button" data-go="Print">Print photos</button></div>`;return}
  const T=totals(),D=dayList();if(CO.day>=D.length)CO.day=0;
  v.innerHTML=`<h2>Your basket</h2>${BASKET.map((x,i)=>`<div class="bi">${x.thumb?`<img src="${thumbUrl(x)}" alt="">`:'<span class="nim"></span>'}<div><b>${esc(x.title)}</b><small>${esc(x.line)}</small><button class="rm" type="button" data-rm="${i}">Remove</button></div><span class="pr">${x.p==null?'Quote':rs(x.p)}</span></div>`).join('')}
@@ -499,7 +506,7 @@ async function place(){
   const line=(r.total>0?'Total '+rs(r.total)+(r.disc>0?' (you saved '+rs(r.disc)+')':''):'We will send you the price')+(r.quotes?' · '+r.quotes+' item'+(r.quotes>1?'s':'')+' priced on WhatsApp':'')+' · '+(CO.get==='Collect at GLO'?'collect on ':'delivery on ')+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'.';
   try{localStorage.setItem('glo.me',JSON.stringify({name:CO.name.trim(),phone:CO.phone.trim(),email:CO.email||''}));const L=JSON.parse(localStorage.getItem('glo.orders')||'[]');L.unshift({ts:Date.now(),kind:'order',no:r.no,line});localStorage.setItem('glo.orders',JSON.stringify(L.slice(0,30)))}catch(e){}
   for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();
-  BASKET=[];saveBasket();startOver(true);CO.done={no:r.no,line,phone:CO.phone.trim()};renderBasket();scrollTo(0,0);
+  BASKET=[];saveBasket();startOver(true);CO.done={no:r.no,line,phone:CO.phone.trim(),name:CO.name.trim(),get:CO.get,ride:CO.ride};renderBasket();scrollTo(0,0);
  }catch(e){console.warn(e);CO.sending=false;setErr('The connection dropped while sending. Please check your internet and press Place order again.')}
 }
 $('bkbtn').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#basket');openBasket()});

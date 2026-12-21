@@ -352,7 +352,7 @@
         isDeliver: s.get !== 'Collect at GLO',
         rideOpts: ['Uber','PickMe'].map(k => ({ label:k, on:k === s.ride, ...chip(k === s.ride), pick: () => this.setState({ ride:k }) })),
         getNote: s.get === 'Collect at GLO' ? '118A Galle Road, Wellawatte (ground floor) — we message you when it is ready.' : 'Sent by ' + s.ride + '. The charge depends on the size and distance — we confirm it with you before sending.',
-        handoff: s.get === 'Collect at GLO' ? 'We will message you when it is ready to collect.' : 'We will message you to confirm the address and the ' + s.ride + ' charge.',
+        handoff: s.get === 'Collect at GLO' ? 'We message you when it is ready to collect at GLO, 118A Galle Road, Wellawatte.' : 'We confirm the address and the ' + s.ride + ' charge, then send it to you.',
         price: s.fcust ? 'Price on WhatsApp' : rs((s.kind === 'Glass' ? G : D)[s.size] || 0),
         cName: s.cName, cPhone: s.cPhone, cEmail: s.cEmail, cAddr: s.cAddr,
         setCName: e => this.setState({ cName: e.target.value, err: '' }), setCPhone: e => this.setState({ cPhone: e.target.value, err: '' }),
@@ -360,6 +360,8 @@
         hasErr: !!s.err, err: s.err, sending: s.sending, sendOp: s.sending ? '0.7' : '1',
         newOrder: () => { this.setState({ placed: false, orderNo: '', mode: 'frame' }); const el = document.getElementById('top'); if (el) el.scrollIntoView({ behavior: 'smooth' }); },
         placedLine: s.placedLine, placedPhone: s.placedPhone,
+        trackHref: 'track/?no=' + encodeURIComponent(s.orderNo || ''),
+        waHref: 'https://wa.me/94776960118?text=' + encodeURIComponent('Hi GLO, I just placed order ' + (s.orderNo || '') + ' on the website. Name: ' + (s.cName || '').trim() + '. ' + (s.placedLine || '') + ' Please send me the bank details.'),
         ...(() => {
           const unitP = (s.kind === 'Glass' ? G : D)[s.size];
           const edits = [s.fb !== 100 && 'brightness ' + s.fb + '%', s.fc !== 100 && 'contrast ' + s.fc + '%', s.fz !== 100 && 'zoom ' + s.fz + '%', s.fbw && 'black & white',

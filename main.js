@@ -39,6 +39,7 @@
   const FAQ = [
     { q: 'How do I order a frame?', a: 'Add your photo, pick a border, size and glass or Duro, then place the order. Collect it in 1 to 2 days.' },
     { q: 'How do I pay?', a: 'By bank transfer. We send the bank details on WhatsApp after you order, and start once it is paid.' },
+    { q: 'How do I track my order?', a: 'Open Track my order (top of the page, or in My profile) and type your order number and phone number. It shows if we got your payment, if it is ready, and when to collect.' },
     { q: 'Do you keep my photos?', a: 'No, we do not store your photos. Please keep your digital copy safe.' },
     { q: 'How long do you keep a finished frame?', a: 'Please collect it within two months of the ready date.' },
     { q: 'Can you fix an old, torn photo?', a: 'Yes. Send it under Design, Photo restoration, and we reply with the price and the time.' },
@@ -222,7 +223,7 @@
             if (r && r.ok) {
               (GLO.info.taken = GLO.info.taken || []).push({ at: r.at, len });
               GLO.remember({ kind: 'booking', no: r.no, line: sit.name + ' · ' + o1[1] + ' · ' + r.label });
-              this.setState({ booking: false, bookOk: true, slot: '', bookMsg: 'Booking ' + r.no + ': ' + sit.name + ', ' + o1[1] + ', ' + r.label + (r.busy ? ' (busy time)' : '') + '. We will send the bank details on WhatsApp. Your booking is confirmed once the advance is paid.' });
+              this.setState({ booking: false, bookOk: true, slot: '', bookMsg: 'Booking ' + r.no + ': ' + sit.name + ', ' + o1[1] + ', ' + r.label + (r.busy ? ' (busy time)' : '') + '. We will send the bank details on WhatsApp. Your booking is confirmed once the advance is paid. Keep your booking number ' + r.no + ' to check it any time under Track my order.' });
             } else this.setState({ booking: false, bookOk: false, bookMsg: (r && r.error) || 'Sorry, that did not work. Please try again or WhatsApp us.' });
           } catch (err) { this.setState({ booking: false, bookOk: false, bookMsg: 'No connection. Please try again, or WhatsApp us on 077 696 0118.' }); }
         },
@@ -230,14 +231,14 @@
         // profile
         meOpen: s.meOpen, openMe: () => this.setState({ meOpen: true, chatOpen: false, seenRestore: true }), closeMe: () => this.setState({ meOpen: false }),
         savedLine: bb ? bb + (bb === 1 ? ' item' : ' items') + ' in your basket' + (wip ? ', plus work in progress.' : '.') : (wip ? 'Your work in progress is saved.' : 'Nothing saved yet. Your basket and photos are kept on this phone until you order.'),
-        mine: mine.map(m => ({ no: m.no, line: m.line || '', when: new Date(m.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) })),
+        mine: mine.map(m => ({ no: m.no, line: m.line || '', track: 'track/?no=' + encodeURIComponent(m.no || ''), when: new Date(m.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) })),
         noMine: !mine.length,
         // chat
         chatOpen: s.chatOpen, toggleChat: () => this.setState({ chatOpen: !s.chatOpen, meOpen: false, seenRestore: true }),
         openChat: () => this.setState({ chatOpen: true, meOpen: false }),
         replyLine: this.openNow() ? 'We reply within 10 minutes' : 'Closed now · we reply when we open',
-        quick: FAQ.slice(0, 4).concat([FAQ[5]]).map((f, i) => ({ q: f.q, pick: () => this.setState({ quick: i }) })),
-        hasQuickA: s.quick >= 0, quickA: s.quick >= 0 ? FAQ.slice(0, 4).concat([FAQ[5]])[s.quick].a : '',
+        quick: FAQ.slice(0, 4).concat([FAQ[6]]).map((f, i) => ({ q: f.q, pick: () => this.setState({ quick: i }) })),
+        hasQuickA: s.quick >= 0, quickA: s.quick >= 0 ? FAQ.slice(0, 4).concat([FAQ[6]])[s.quick].a : '',
         chatSent: s.chatSent,
         autoReply: this.openNow() ? 'Thanks! We got your message on WhatsApp and will reply within 10 minutes.'
           : 'Thanks! We are closed now. We will reply when we open at ' + (this.short(new Date(now.getFullYear(), now.getMonth(), now.getDate() + (nowMin >= 540 ? 1 : 0))) ? '10 am' : '9 am') + '.',
