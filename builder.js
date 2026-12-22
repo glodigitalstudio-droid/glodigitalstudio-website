@@ -18,7 +18,7 @@
   class Builder extends DCLogic {
     constructor(p) {
       super(p);
-      this.state = { mode:'frame', img:'', border:0, size:'8×12', land:false, kind:'Glass', placed:false, photos:[], psize:'4×6', service:'Photo album', out:'Print it', gift:'T-shirt', gq:1, fill:'Photo', pfinish:'Glossy', pborder:'No border', pfit:'Fill', dstyle:'Classic', dsize:'5×7', dt1:'', dt2:'', gtext:'', gcol:'Dark', gplace:'Bottom', pcol:'White', tsize:'M', clay:'4 photos', cphotos:[], pbw:0, pbc:'White', cgap:8, fq:1, get:'Collect at GLO', sgroup:'', ride:'Uber', fb:100, fc:100, fz:100, fbw:false, fx:0, fy:0, fnote:'', dsel:0, basket:[], orderNo:'', justAdded:false, pop:0, checking:false, mat:'Thin', rot:0, fstr:0, ffit:'Fill frame', bgc:'Original', proof:true, iw:0, ih:0, albSize:'10×12', albPg:'30', albAt:0, fcust:false, cw:9, chh:13, pcust:false,
+      this.state = { mode:'frame', img:'', border:0, size:'8×12', land:false, kind:'Glass', placed:false, photos:[], psize:'4×6', service:'Photo album', out:'Print it', gift:'T-shirt', gq:1, fill:'Photo', pfinish:'Glossy', pborder:'No border', pfit:'Fill', dstyle:'Classic', dsize:'5×7', dt1:'', dt2:'', gtext:'', gcol:'Dark', gplace:'Bottom', pcol:'White', tsize:'M', clay:'4 photos', cphotos:[], pbw:0, pbc:'White', cgap:8, fq:1, get:'Collect at GLO', wipe:'1 week after I get my order', sgroup:'', ride:'Uber', fb:100, fc:100, fz:100, fbw:false, fx:0, fy:0, fnote:'', dsel:0, basket:[], orderNo:'', justAdded:false, pop:0, checking:false, mat:'Thin', rot:0, fstr:0, ffit:'Fill frame', bgc:'Original', proof:true, iw:0, ih:0, albSize:'10×12', albPg:'30', albAt:0, fcust:false, cw:9, chh:13, pcust:false,
         drive:'', dnote:'', cName:'', cPhone:'', cEmail:'', cAddr:'', sending:false, err:'', placedLine:'', placedPhone:'', ppi:40 };
       this.files = new Map();
       this.fid = new WeakMap();
@@ -128,7 +128,7 @@
         this.setState({ sendMsg: 'Placing your order…' });
         const days = this.dayList();
         const r = await GLO.rpc('glo_public_order', { p: { token: tok, name: s.cName, phone: s.cPhone, email: s.cEmail, get: s.get, ride: s.ride,
-          address: s.get === 'Collect at GLO' ? '' : s.cAddr, day: (days[s.dsel] || days[0]).iso, proof: s.proof, items } });
+          address: s.get === 'Collect at GLO' ? '' : s.cAddr, day: (days[s.dsel] || days[0]).iso, proof: s.proof, wipe: s.wipe === 'As soon as I get my order' ? 'now' : 'week', items } });
         if (!r || !r.ok) return this.setState({ sending: false, err: (r && r.error) || 'Sorry, that did not work. Please try again.' });
         const rs = n => 'Rs ' + Number(n).toLocaleString('en-US');
         const d = new Date(r.day + 'T00:00:00');
@@ -352,6 +352,9 @@
         glass: () => this.setState({ kind:'Glass', placed:false }), duro: () => this.setState({ kind:'Duro', placed:false }),
         gBg: s.kind === 'Glass' ? '#FFFFFF' : 'transparent', gFg: ink, dBg: s.kind === 'Duro' ? '#FFFFFF' : 'transparent', dFg: ink,
         getOpts: seg(['Collect at GLO','Deliver to me'], 'get'),
+        wipeOpts: seg(['1 week after I get my order','As soon as I get my order'], 'wipe'),
+        wipeNote: s.wipe === 'As soon as I get my order' ? 'We delete them within a day of you getting your order. Please keep your own copy.' : 'This gives you a week to ask for a reprint or a fix. Please keep your own copy.',
+        hasPhotos: s.basket.some(x => (x.files || []).length > 0),
         isDeliver: s.get !== 'Collect at GLO',
         rideOpts: ['Uber','PickMe'].map(k => ({ label:k, on:k === s.ride, ...chip(k === s.ride), pick: () => this.setState({ ride:k }) })),
         getNote: s.get === 'Collect at GLO' ? '118A Galle Road, Wellawatte (ground floor) — we message you when it is ready.' : 'Sent by ' + s.ride + '. The charge depends on the size and distance — we confirm it with you before sending.',

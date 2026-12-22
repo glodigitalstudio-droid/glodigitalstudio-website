@@ -68,3 +68,7 @@ This repo is the *built* website (exported from the private repo candid-cinefram
 - Thank-you screens (desktop and phone) now list what happens next, with "Send my order to WhatsApp" (opens a chat to GLO with the order number, name and total, so the customer has a copy and the counter can reply with the bank details) and "Track my order".
 - Track links: header (About · Help · Track order), phone home tabs, My profile order list, FAQ, booking message.
 - Still manual: the counter sends the bank details and the "ready" message on WhatsApp. Automatic WhatsApp/SMS messages need a provider account (not set up).
+
+## 22 Dec 2026 · customer chooses when photos are deleted (branch photo-delete-choice, not live)
+- Checkout sends `wipe` (`now` or `week`) with `glo_public_order`. New pages `privacy/` and `refunds/`.
+- Go-live order: apply `sql/glo_photo_cleanup.sql` (steps inside), check `glo_photos_due()`, then merge this branch.

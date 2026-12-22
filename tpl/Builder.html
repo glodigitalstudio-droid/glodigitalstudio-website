@@ -637,8 +637,20 @@
                   <b>About edits.</b> Background changes and photo edits on this page are a rough preview. Our team does them properly before printing.
                   <label style="display:flex; align-items:center; gap:8px; margin-top:8px; font-weight:700; cursor:pointer"><input type="checkbox" checked="{{proof}}" onChange="{{toggleProof}}" style="width:18px; height:18px; accent-color:{{ink}}"> Send me a proof on WhatsApp before printing</label>
                 </div>
+                <sc-if value="{{hasPhotos}}" hint-placeholder-val="{{ true }}">
+                  <div>
+                    <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Delete my photos</p>
+                    <div role="group" aria-label="When to delete my photos" style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+                      <sc-for list="{{wipeOpts}}" as="w" hint-placeholder-count="2">
+                        <button type="button" onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{w.bg}}; color:{{ink}}">{{w.label}}</button>
+                      </sc-for>
+                    </div>
+                    <p style="margin:8px 0 0; font-size:13px; opacity:0.75">{{wipeNote}}</p>
+                  </div>
+                </sc-if>
                 <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; background:#FDECEC; border-radius:12px; padding:10px 14px; font-size:14px; font-weight:700">{{err}}</p></sc-if>
                 <button type="button" onClick="{{fOrder}}" disabled="{{sending}}" style="border:0; background:{{accent}}; color:{{ink}}; border-radius:999px; padding:15px 26px; font:inherit; font-size:15px; font-weight:800; cursor:pointer; opacity:{{sendOp}}">{{orderBtn}}</button>
+                <p style="margin:0; font-size:13px; line-height:1.5">By ordering you agree to our <a href="refunds/" style="color:{{ink}}; font-weight:700">cancelling and refund rules</a>. See <a href="privacy/" style="color:{{ink}}; font-weight:700">how we look after your photos and details</a>.</p>
               </div>
             </sc-if>
           </div>

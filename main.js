@@ -40,11 +40,11 @@
     { q: 'How do I order a frame?', a: 'Add your photo, pick a border, size and glass or Duro, then place the order. Collect it in 1 to 2 days.' },
     { q: 'How do I pay?', a: 'By bank transfer. We send the bank details on WhatsApp after you order, and start once it is paid.' },
     { q: 'How do I track my order?', a: 'Open Track my order (top of the page, or in My profile) and type your order number and phone number. It shows if we got your payment, if it is ready, and when to collect.' },
-    { q: 'Do you keep my photos?', a: 'No, we do not store your photos. Please keep your digital copy safe.' },
+    { q: 'Do you keep my photos?', a: 'Only until you have your order. At checkout you choose: we delete them as soon as you get your order, or one week after. Please keep your own copy safe.' },
     { q: 'How long do you keep a finished frame?', a: 'Please collect it within two months of the ready date.' },
     { q: 'Can you fix an old, torn photo?', a: 'Yes. Send it under Design, Photo restoration, and we reply with the price and the time.' },
     { q: 'Do you take NIC photos?', a: 'Yes, at the studio. We are a government authorised studio. Just walk in; NIC photos are not booked online.' },
-    { q: 'Can I get a refund?', a: 'Not once work has started. If we are late or make a mistake, we refund within 3 working days.' }
+    { q: 'Can I get a refund?', a: 'You can cancel for a full refund before we start work, but not after. If we are late or make a mistake, we refund within 3 working days.' }
   ];
 
   // The "What we make" showcase: it rolls by itself; each card opens in one tap.
