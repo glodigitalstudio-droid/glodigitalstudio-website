@@ -175,6 +175,9 @@
       const bwIn = Number(b.w || 0.75);
       const bw = s.kind === 'Glass' ? Math.max(8, Math.min(70, Math.round(bwIn * s.ppi))) : 0;
       const matPx = Math.round(MAT_IN[s.mat] * s.ppi);
+      // a photo turned on its side is enlarged just enough to fill the opening, whose shape depends on the border and card
+      const openW = s.fw ? s.fw - 2 * (bw + matPx) : rw, openH = s.fw ? s.fh - 2 * (bw + matPx) : rh;
+      const turnFill = Math.max(openW / openH, openH / openW);
       const seg = (list, key) => list.map(k => ({ label:k, on:k === s[key], bg: k === s[key] ? '#FFFFFF' : 'transparent', pick: () => this.setState({ [key]:k, placed:false }) }));
       const chip = (on) => ({ ring: on ? ink : '#D5D9E0', bg: on ? ink : '#FFFFFF', fg: on ? '#FFFFFF' : ink });
       const chipAs = (p, on) => { const c = chip(on); return { [p + 'Ring']: c.ring, [p + 'Bg']: c.bg, [p + 'Fg']: c.fg }; };
@@ -328,7 +331,7 @@
         pBg: s.land ? 'transparent' : ink, pFg: s.land ? ink : '#FFFFFF', lBg: s.land ? ink : 'transparent', lFg: s.land ? '#FFFFFF' : ink,
         fBri: s.fb, fCon: s.fc, fZoom: s.fz, fBW: s.fbw, fNote: s.fnote,
         fFilter: 'brightness(' + s.fb / 100 + ') contrast(' + s.fc / 100 + ') grayscale(' + (s.fbw ? 1 : 0) + ')',
-        fTransform: 'translate(' + s.fx + '%, ' + s.fy + '%) scale(' + s.fz / 100 + ') rotate(' + (s.rot + s.fstr) + 'deg)',
+        fTransform: 'translate(' + s.fx + '%, ' + s.fy + '%) scale(' + (s.fz / 100) * (s.ffit === 'Fill frame' && s.rot % 180 ? turnFill : 1) + ') rotate(' + (s.rot + s.fstr) + 'deg)',
         fFit: s.ffit === 'Fill frame' ? 'cover' : 'contain', fStr: s.fstr,
         setStr: (e) => this.setState({ fstr: Number(e.target.value) }),
         rotL: () => this.setState(st => ({ rot: st.rot - 90 })), rotR: () => this.setState(st => ({ rot: st.rot + 90 })),

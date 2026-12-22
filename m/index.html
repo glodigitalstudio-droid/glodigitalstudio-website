@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stage{height:min(44vh,370px);background:var(--tint);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:18px}
 .frame{position:relative;background:#fff;box-shadow:0 14px 26px rgba(31,43,39,.28);container-type:size;transition:aspect-ratio .2s}
 .frame .win{position:absolute;overflow:hidden;background:var(--soft);touch-action:none;cursor:grab}
-.frame .win img{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:cover;transform-origin:center;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.frame .win img{position:absolute;left:50%;top:50%;width:100%;height:100%;max-width:none;object-fit:cover;transform-origin:center;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .frame .glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 38%)}
 .mould{position:absolute;left:0;top:0;height:var(--bw);background-size:auto 100%;background-repeat:repeat-x;clip-path:polygon(0 0,100% 0,calc(100% - var(--bw)) 100%,var(--bw) 100%);transform-origin:0 0;pointer-events:none}
 .duro .mould{display:none}
@@ -155,6 +155,29 @@ body.at-home .home{display:block}body.at-home #builder,body.at-home .bar{display
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;opacity:0;transition:opacity .3s;z-index:30;pointer-events:none}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* phone fit: more room for the choices, 44px thumb targets. The header slides away on scroll (top set in fitPin) */
+.top.hd2{padding:6px 12px!important;gap:6px}
+.wmimg{height:34px}
+.hd2 .icons{gap:6px}.hd2 .icons::before{display:none}
+.hd2 .ic,.hd2 .ic.sm{width:44px;height:44px;flex:none}.hd2 .ic.bookb{width:auto}
+.mtabs{margin-top:0!important;padding-top:0!important}
+.mtabs button{height:44px!important}
+.stage{height:min(35vh,370px);height:min(35svh,370px);padding:14px;touch-action:pan-y}
+.zbtn button,.orient button{width:44px;height:44px}
+.restart{min-height:44px;padding:8px 14px}
+.hint{left:auto;right:10px;top:15px;transform:none}
+.tab{flex-direction:row;justify-content:center;gap:6px;min-height:46px;padding:4px 2px;font-size:14px}
+.panel{padding-top:12px}
+.adj .chip{min-height:44px}.sl input{height:44px}
+.bi .rm{min-height:44px;padding:6px 12px 6px 0}
+.sw{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:78px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px;scroll-padding:0 16px}
+.sw::-webkit-scrollbar,.adj::-webkit-scrollbar{display:none}
+.bar{gap:10px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.bar .bask{flex:none;position:relative;width:48px;height:48px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.bar .sum b{font-size:18px;line-height:1.25}
+.bar .sum span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.add{flex:none;min-height:48px;padding:12px 20px}
+body.inbasket .pin{top:0!important}
 
 .note{display:none!important}
 .win .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;background:var(--soft);color:var(--ink);font:inherit;font-weight:800;font-size:15px;text-align:center;padding:8px}
@@ -202,7 +225,6 @@ body.inbasket .bview{display:block}
       <a class="ic sm" href="../?home" aria-label="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
       <a class="ic" href="../?home#search" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
       <a class="ic bookb" href="../?home#book" aria-label="Book a sitting"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</a>
-      <a class="ic" href="#basket" aria-label="Basket" id="bkbtn" style="position:relative"><span class="bcount" id="bkn"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></a>
       <a class="ic sm" href="../?home#help" aria-label="Help">?</a>
     </div>
   </div>
@@ -237,6 +259,7 @@ body.inbasket .bview{display:block}
 </div>
 
 <div class="bar">
+  <a class="bask" href="#basket" aria-label="Basket" id="bkbtn"><span class="bcount" id="bkn"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></a>
   <div class="sum"><b id="price"></b><span id="sumline"></span></div>
   <button class="add" type="button" id="add">Add to basket</button>
 </div>
@@ -261,6 +284,9 @@ const S0=JSON.parse(JSON.stringify(S));
 const NEED={Frame:[['size','size','a photo size'],['type','size','a frame type'],['photo','photo','your photo'],['mount','border','Stand or Hang']],Print:[['size','size','a print size'],['photo','photo','your photo'],['finish','paper','Glossy or Matte']],Design:[['svc','size','what to design'],['photo','photo','your photo']],Gift:[['gift','size','a gift'],['photo','photo','your photo']]};
 const fr=$('frame'),win=$('win'),pic=$('pic'),stage=$('stage');
 
+const pinEl=document.querySelector('.pin');let COL=0;
+function fitPin(){COL=document.querySelector('.top').offsetHeight+document.querySelector('.mtabs').offsetHeight;pinEl.style.top=-COL+'px'}
+fitPin();addEventListener('resize',fitPin);addEventListener('load',fitPin);
 function layout(){
   const [w,h]=dims();const gl=S.mode==='Gift'&&['Photo mug','T-shirt','Calendar'].includes(S.gift);const pw=S.land&&!gl?h:w,ph=S.land&&!gl?w:h;
   const fg=S.mode==='Frame'&&S.type==='Glass';const bin=fg?BORDERS[S.b][2]:0,mat=fg?S.mat:(S.mode==='Print'&&S.pb==='White border'?0.25:0);
@@ -282,7 +308,14 @@ function layout(){
   $('mountArt').innerHTML=S.mount==='Stand'?'<span class="stand-leg"></span>':'<span class="hook"></span>';
   img();sum();
 }
-function img(){pic.style.transform=`translate(calc(-50% + ${S.x}px), calc(-50% + ${S.y}px)) scale(${S.z}) rotate(${S.rot}deg)`;pic.style.filter=`brightness(${S.bri/100}) contrast(${S.con/100}) saturate(${S.sat/100}) sepia(${S.warm/100}) grayscale(${S.bw?1:0})`}
+/* the photo at its real shape, always covering the opening: it can slide to show any part, never leave a gap */
+function fitPhoto(){const W=win.clientWidth,H=win.clientHeight,nw=pic.naturalWidth,nh=pic.naturalHeight;if(!CUR.url||!W||!H||!nw||!nh)return;
+ const turned=S.rot%180!==0,w=turned?nh:nw,h=turned?nw:nh,sc=Math.max(W/w,H/h);
+ pic.style.width=nw*sc+'px';pic.style.height=nh*sc+'px';
+ if(S.vw&&S.vh&&(S.vw!==W||S.vh!==H)){S.x*=W/S.vw;S.y*=H/S.vh}S.vw=W;S.vh=H;
+ const mx=Math.max(0,(w*sc*S.z-W)/2),my=Math.max(0,(h*sc*S.z-H)/2);S.x=Math.min(mx,Math.max(-mx,S.x));S.y=Math.min(my,Math.max(-my,S.y))}
+pic.addEventListener('load',()=>img());
+function img(){fitPhoto();pic.style.transform=`translate(calc(-50% + ${S.x}px), calc(-50% + ${S.y}px)) scale(${S.z}) rotate(${S.rot}deg)`;pic.style.filter=`brightness(${S.bri/100}) contrast(${S.con/100}) saturate(${S.sat/100}) sepia(${S.warm/100}) grayscale(${S.bw?1:0})`}
 function sum(){const p=priceNow();$('price').textContent=p==null?(S.mode==='Design'?'Price after proof':'Price on WhatsApp'):rs(p);$('sumline').textContent=lineNow()}
 /* pinch + drag on the photo */
 const pts=new Map();let st=null;
@@ -327,7 +360,7 @@ const P={
   <p class="explain">This is the size of your photo. The border and the frame go around it.</p>`,
  type:()=>`<h3 id="h_type">Frame type</h3><div class="row">${[['Glass','Wooden frame, glass front'],['Duro','Board, no glass, light'],['Canvas','Stretched canvas, no glass']].map(([k,d])=>`<button class="chip big" type="button" data-type="${k}" aria-pressed="${k===S.type&&pk('type')}">${k}<small>${d}</small></button>`).join('')}</div>`,
  border:()=>S.type!=='Glass'?`<h3>Border</h3><p class="explain">${S.type} frames have no wooden border. Pick Glass in the Size tab to choose a wooden border.</p>`:
-  `<h3>Frame border</h3><div class="sw">${BORDERS.map(([c,n],i)=>`<button class="swb" type="button" data-b="${i}" aria-pressed="${i===S.b}"><i style="background-image:url(../borders/${c}-s.jpg)"></i>${c}</button>`).join('')}</div>
+  `<h3>Frame border · swipe for all ${BORDERS.length}</h3><div class="sw">${BORDERS.map(([c,n],i)=>`<button class="swb" type="button" data-b="${i}" aria-pressed="${i===S.b}"><i style="background-image:url(../borders/${c}-s.jpg)"></i>${c}</button>`).join('')}</div>
   <h3 style="margin-top:16px">White border card</h3><div class="row">${[[0,'None'],[1,'1"'],[2,'2"'],[3,'3"']].map(([v,l])=>`<button class="chip" type="button" data-mat="${v}" aria-pressed="${v===S.mat}">${l}</button>`).join('')}</div>
   <p class="explain" id="matx">${matText()}</p>`,
  mount:()=>`<h3 id="h_mount">Stand or hang?</h3><div class="mnt">
@@ -339,16 +372,16 @@ const P={
 function matText(){const [w,h]=S.size.split('×').map(Number);return S.mat?`A ${S.mat}" white card goes around your photo. Your ${S.size} photo becomes about ${w+2*S.mat}×${h+2*S.mat} inches inside the frame.`:'No white card: the photo goes right up to the wooden border.'}
 function draw(){const T=S.mode==='Print'?['size','photo','paper']:S.mode==='Design'?['size','photo','details']:S.mode==='Gift'?['size','photo','text']:['size','photo','border'];const st=document.querySelector('.tab[data-t=size]');st.lastChild.textContent=S.mode==='Design'?'Type':S.mode==='Gift'?'Item':'Size';if(!T.includes(S.tab))S.tab=T[0];document.querySelectorAll('.tab').forEach(t=>{t.hidden=!T.includes(t.dataset.t);t.style.order=T.indexOf(t.dataset.t)});document.querySelector('.tabs').style.setProperty('--n',T.length);$('panel').innerHTML=S.mode==='Design'&&S.tab==='size'?DP.dtype():S.mode==='Gift'&&S.tab==='size'?DP.gtype():DP[S.tab]?DP[S.tab]():S.mode==='Frame'&&S.tab==='size'?P.size()+'<div style="margin-top:18px"></div>'+P.type():S.mode==='Frame'&&S.tab==='border'?P.border()+'<div style="margin-top:18px"></div>'+P.mount():S.mode==='Print'&&S.tab==='paper'?P.paper()+'<div style="margin-top:18px"></div>'+P.copies():P[S.tab]();document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===S.tab))}
 function syncSliders(){const z=$('z');if(z){z.value=Math.round(S.z*100);$('zv').textContent=Math.round(S.z*100)+'%'}}
-document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){S.tab=t.dataset.t;draw()}};
-$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
+document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){S.tab=t.dataset.t;draw();if(scrollY>COL)scrollTo(0,COL)}};
+$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;$('toast').classList.remove('on');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
   if(d.tsize)S.tsize=d.tsize;if(d.svc)S.svc=d.svc;if(d.dsize)S.dsize=d.dsize;if(d.dstyle)S.dstyle=d.dstyle;if(d.out)S.out=d.out;if(d.gift)S.gift=d.gift;if(d.gq)S.gq=Math.max(1,S.gq+(+d.gq));if(d.size)S.size=d.size;if(d.type)S.type=d.type;if(d.b)S.b=+d.b;if(d.mat)S.mat=+d.mat;if(d.mount)S.mount=d.mount;
   if(d.a==='rotL')S.rot=(S.rot-90)%360;if(d.a==='rotR')S.rot=(S.rot+90)%360;if(d.finish)S.finish=d.finish;if(d.pb)S.pb=d.pb;if(d.q)S.qty=Math.max(1,S.qty+(+d.q));if(d.a==='reset')Object.assign(S,{z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false});if(d.a==='creset')Object.assign(S,{bri:100,con:100,sat:100,warm:0,bw:false});if(d.bw)S.bw=!S.bw;if(d.adj){S.adj=d.adj;S.bw=false}if(d.a==='change')$('file').click();if(d.a==='startover')return startOver();
-  draw();layout();saveWork()});
+  const sx=document.querySelector('.sw')?.scrollLeft||0;draw();const sw=document.querySelector('.sw');if(sw)sw.scrollLeft=sx;layout();saveWork()});
 $('panel').addEventListener('input',e=>{if(e.target.id==='z'){S.z=e.target.value/100;$('zv').textContent=e.target.value+'%'}if(e.target.id==='gtext'){S.gtext=e.target.value;layout();saveWork();return}if(e.target.id==='fnote'){S.fnote=e.target.value;saveWork();return}if(e.target.id==='dnote'){S.dnote=e.target.value;saveWork();return}const k=e.target.dataset.k;if(k){S[k]=+e.target.value;$('v_'+k).textContent=S[k]+(k==='warm'?'':'%')}img()});
 $('file').onchange=e=>{usePhoto(e.target.files[0]);e.target.value=''};$('addph').onclick=()=>$('file').click();
 
 
-$('add').onclick=()=>{const miss=NEED[S.mode].find(([k])=>!pk(k));if(miss){S.tab=miss[1];draw();const el=miss[0]==='photo'?document.querySelector('[data-a=change]'):$('h_'+miss[0]);if(el){el.classList.add('need');const pb=document.querySelector('.pin').getBoundingClientRect().bottom;scrollTo({top:scrollY+el.getBoundingClientRect().top-pb-12,behavior:'smooth'})}const t=$('toast');t.textContent=(miss[0]==='photo'?'Please add ':'Please choose ')+miss[2]+' first';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600);return}addItem()};
+$('add').onclick=()=>{const miss=NEED[S.mode].find(([k])=>!pk(k));if(miss){S.tab=miss[1];draw();const el=miss[0]==='photo'?document.querySelector('[data-a=change]'):$('h_'+miss[0]);if(el){el.classList.add('need');const pb=pinEl.offsetHeight-COL;scrollTo({top:scrollY+el.getBoundingClientRect().top-pb-12,behavior:'smooth'})}const t=$('toast');t.textContent=(miss[0]==='photo'?'Please add ':'Please choose ')+miss[2]+' first';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600);return}addItem()};
 stage.addEventListener('click',e=>{const o=e.target.closest('[data-o]'),z=e.target.closest('[data-zb]');if(o){S.land=o.dataset.o==='l';layout()}if(z){S.z=clampZ(S.z+(+z.dataset.zb)*.15);img();syncSliders()}});
 document.querySelector('.mtabs').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);if(location.hash)history.replaceState(null,'',location.pathname)}};
 
@@ -393,13 +426,23 @@ function priceNow(){
  if(S.mode==='Gift'){const u=GIFTS[S.gift][0];return u==null?null:u*S.gq}
  return null}
 const MATS=['None','1 inch','2 inch','3 inch'];
-function editsText(){return[S.bri!==100&&'light '+S.bri+'%',S.con!==100&&'contrast '+S.con+'%',S.sat!==100&&'colour '+S.sat+'%',S.warm&&'warmth '+S.warm,S.bw&&'black & white',S.z!==1&&'zoom '+Math.round(S.z*100)+'%',(S.x||S.y)&&'moved',S.rot&&'rotated '+S.rot+'°'].filter(Boolean).join(', ')}
+function editsText(){return[S.bri!==100&&'light '+S.bri+'%',S.con!==100&&'contrast '+S.con+'%',S.sat!==100&&'colour '+S.sat+'%',S.warm&&'warmth '+S.warm,S.bw&&'black & white',S.z!==1&&'zoom '+Math.round(S.z*100)+'%',(S.x||S.y)&&'moved '+[S.x&&Math.abs(Math.round(S.x/(S.vw||1)*100))+'% '+(S.x>0?'right':'left'),S.y&&Math.abs(Math.round(S.y/(S.vh||1)*100))+'% '+(S.y>0?'down':'up')].filter(Boolean).join(' '),S.rot&&'rotated '+S.rot+'°'].filter(Boolean).join(', ')}
 function lineNow(){
  if(S.mode==='Frame')return[S.size,S.land?'Landscape':'Portrait',S.type,S.type==='Glass'?BORDERS[S.b][0]:null,S.type==='Glass'&&S.mat?MATS[S.mat]+' card':null,pk('mount')?S.mount:null].filter(Boolean).join(' · ');
  if(S.mode==='Print')return[S.qty+' × '+S.size,S.finish,S.pb].join(' · ');
  if(S.mode==='Design')return[S.svc,S.dsize,S.dstyle,S.out].join(' · ');
  return[S.gq+' × '+S.gift,S.gift==='T-shirt'?'size '+S.tsize:null,S.gtext?'“'+S.gtext+'”':null].filter(Boolean).join(' · ')}
 function setMode(m){S.mode=m;if(m==='Print'&&!PRINT[S.size])S.size=PRINT['8×10']!=null?'8×10':Object.keys(PRINT)[0];if(m==='Frame'&&GL()[S.size]==null)S.size=GLASS['8×10']!=null?'8×10':Object.keys(GLASS)[0];document.body.classList.remove('inbasket');draw();layout();saveWork();scrollTo(0,0)}
+
+/* iPhone Safari may not support canvas filters: apply the same light, contrast, colour, warmth and B&W by hand */
+function tint(x,w,h){const b=S.bri/100,c=S.con/100,s=S.sat/100,q=S.warm/100,g=S.bw;if(b===1&&c===1&&s===1&&!q&&!g)return;
+ const D=x.getImageData(0,0,w,h),d=D.data,k=v=>v<0?0:v>255?255:v,o=127.5*(1-c),e=1-q;
+ for(let i=0;i<d.length;i+=4){let r=k(k(d[i]*b)*c+o),n=k(k(d[i+1]*b)*c+o),u=k(k(d[i+2]*b)*c+o),R,N,U,l;
+  if(s!==1){l=.213*r+.715*n+.072*u;r=k(l+(r-l)*s);n=k(l+(n-l)*s);u=k(l+(u-l)*s)}
+  if(q){R=k(r*(.393+.607*e)+n*.769*q+u*.189*q);N=k(r*.349*q+n*(.686+.314*e)+u*.168*q);U=k(r*.272*q+n*.534*q+u*(.131+.869*e));r=R;n=N;u=U}
+  if(g)r=n=u=.2126*r+.7152*n+.0722*u;
+  d[i]=r;d[i+1]=n;d[i+2]=u}
+ x.putImageData(D,0,0)}
 
 /* the photo as it looks in the preview, for prints and gifts */
 function bake(longIn){return new Promise(res=>{
@@ -410,8 +453,8 @@ function bake(longIn){return new Promise(res=>{
   x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
   if('filter' in x)x.filter=pic.style.filter||'none';
   x.translate(c.width/2+S.x*f,c.height/2+S.y*f);x.scale(S.z,S.z);x.rotate(S.rot*Math.PI/180);
-  const sc=Math.max(W/im.naturalWidth,H/im.naturalHeight)*f,dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;
-  x.drawImage(im,-dw/2,-dh/2,dw,dh);c.toBlob(b=>res(b),'image/jpeg',.92)}catch(e){res(null)}};
+  const turned=S.rot%180!==0,sc=Math.max(W/(turned?im.naturalHeight:im.naturalWidth),H/(turned?im.naturalWidth:im.naturalHeight))*f,dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;
+  x.drawImage(im,-dw/2,-dh/2,dw,dh);if(!('filter' in x))tint(x,c.width,c.height);c.toBlob(b=>res(b),'image/jpeg',.92)}catch(e){res(null)}};
  im.onerror=()=>res(null);im.src=CUR.url})}
 
 /* add to basket */
@@ -421,8 +464,9 @@ async function addItem(){
  const it={id:Date.now().toString(36),mode:S.mode,line:lineNow(),p:priceNow(),thumb,files:[]};
  const ed=editsText();
  if(S.mode==='Frame'){
+  const look=ed?await bake(Math.min(8,Math.max(w,h))):null;
   it.title=S.type+(S.type==='Canvas'?' ':' frame ')+S.size+'"';it.lead=S.type==='Duro'?1:2;
-  it.files=[{blob:CUR.file,name:CUR.file.name}];
+  it.files=[{blob:CUR.file,name:CUR.file.name}];if(look)it.files.push({blob:look,name:'how-it-should-look.jpg'});
   if(S.type==='Canvas')it.spec={type:'design',service:'Canvas print',style:S.land?'Landscape':'Portrait',dsize:S.size,out:'Print it',note:[S.mount,ed&&'edits: '+ed,S.fnote].filter(Boolean).join(' · ')};
   else it.spec={type:'frame',kind:S.type,size:S.size,custom:false,land:S.land,border:S.type==='Glass'?BORDERS[S.b][0]:'',mat:S.type==='Glass'?MATS[S.mat]:'None',fill:'Photo',note:[S.mount==='Stand'?'STAND at the back':'HANG (hook at the back)',S.fnote].filter(Boolean).join(' · '),edits:ed};
  }else if(S.mode==='Print'){
