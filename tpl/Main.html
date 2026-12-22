@@ -53,9 +53,10 @@
   </div>
 </section>
 
-<sc-if value="{{restored}}" hint-placeholder-val="{{ false }}">
+<!-- always-present wrapper: without it, the banner coming or going shifts the sections below and rebuilds the builder from saved work -->
+<div><sc-if value="{{restored}}" hint-placeholder-val="{{ false }}">
   <p role="status" class="toast">Welcome back. Your saved work is still here.</p>
-</sc-if>
+</sc-if></div>
 
 <!-- builder -->
 <section class="wrap sec" id="top" style="padding-top:22px">
