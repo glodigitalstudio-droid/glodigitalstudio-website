@@ -1,12 +1,10 @@
 -- GLO online store: delete customers' order photos on time (Supabase project glo-studio).
 -- The customer chooses at checkout (web.wipe): 'now' = when they get the order, 'week' = one week after.
--- NOT APPLIED until Vasanth says yes. Steps, in order:
---   1. Store the choice: in glo_public_order, add to the 'web' object:
---        'wipe', case when p->>'wipe' = 'now' then 'now' else 'week' end
---   2. Create the function below, and check what it lists: select * from glo_photos_due();
---   3. Deploy functions/photo-cleanup and put the same long random secret in Vault as 'photo_cleanup_key'
---      and in the function's secrets as CLEANUP_KEY.
---   4. Switch on the hourly job (last statement).
+-- Applied 22 Dec 2026 (migration glo_photo_cleanup), with Vasanth's yes. Preview what is due: select * from glo_photos_due();
+-- To pause deleting: select cron.unschedule('glo-photo-cleanup');
+
+-- glo_public_order stores the choice in the 'web' object:
+--   'wipe', case when p->>'wipe' = 'now' then 'now' else 'week' end
 
 -- Which photos are due. Only looks at the web-orders bucket, never at galleries.
 create or replace function public.glo_photos_due()
@@ -34,10 +32,14 @@ $$;
 revoke all on function public.glo_photos_due() from public, anon, authenticated;
 grant execute on function public.glo_photos_due() to service_role;
 
--- 4. Switch on (hourly):
--- select cron.schedule('glo-photo-cleanup', '15 * * * *', $job$
---   select net.http_post(
---     url := 'https://ajwmbvwpyaojattengty.supabase.co/functions/v1/photo-cleanup',
---     headers := jsonb_build_object('Content-Type', 'application/json',
---       'x-cleanup-key', (select decrypted_secret from vault.decrypted_secrets where name = 'photo_cleanup_key')),
---     body := '{"delete":true}'::jsonb) $job$);
+-- The key is made in the database and stays in Vault; the function checks it with glo_cleanup_key_ok().
+select vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'photo_cleanup_key', 'Lets the hourly job call the photo-cleanup function');
+create or replace function public.glo_cleanup_key_ok(k text)
+returns boolean language sql stable security definer set search_path to 'public' as $$
+  select coalesce(length(k) = 64 and k = (select decrypted_secret from vault.decrypted_secrets where name = 'photo_cleanup_key'), false)
+$$;
+revoke all on function public.glo_cleanup_key_ok(text) from public, anon, authenticated;
+grant execute on function public.glo_cleanup_key_ok(text) to service_role;
+
+-- Every hour, at 15 minutes past
+select cron.schedule('glo-photo-cleanup', '15 * * * *', $job$select net.http_post(url := 'https://ajwmbvwpyaojattengty.supabase.co/functions/v1/photo-cleanup', headers := jsonb_build_object('Content-Type', 'application/json', 'x-cleanup-key', (select decrypted_secret from vault.decrypted_secrets where name = 'photo_cleanup_key')), body := '{"delete":true}'::jsonb)$job$);

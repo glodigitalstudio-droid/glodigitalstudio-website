@@ -28,7 +28,6 @@
 - Bank details for transfers: not on the page; the counter sends them on WhatsApp.
 - "Chat with GLO" opens WhatsApp for now. The in-app customer inbox is still to be built in the Glo Studio app.
 - The app shows OG orders like any other order but has no "waiting for payment" status; the notes say to wait for the transfer.
-- Photos in `web-orders` are not deleted automatically yet.
 
 ## Important
 This repo is the *built* website (exported from the private repo candid-cineframe, site-v2). If the site is rebuilt from source, copy `online/` (like `projects/`) into the source's `public/` folder first or it will be lost.
@@ -69,6 +68,6 @@ This repo is the *built* website (exported from the private repo candid-cinefram
 - Track links: header (About · Help · Track order), phone home tabs, My profile order list, FAQ, booking message.
 - Still manual: the counter sends the bank details and the "ready" message on WhatsApp. Automatic WhatsApp/SMS messages need a provider account (not set up).
 
-## 22 Dec 2026 · customer chooses when photos are deleted (branch photo-delete-choice, not live)
+## 22 Dec 2026 · customer chooses when photos are deleted
 - Checkout sends `wipe` (`now` or `week`) with `glo_public_order`. New pages `privacy/` and `refunds/`.
-- Go-live order: apply `sql/glo_photo_cleanup.sql` (steps inside), check `glo_photos_due()`, then merge this branch.
+- `sql/glo_photo_cleanup.sql` + Edge Function `photo-cleanup`: hourly job deletes order photos that are due. Only touches the `web-orders` bucket.
