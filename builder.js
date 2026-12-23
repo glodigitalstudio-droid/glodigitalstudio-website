@@ -155,6 +155,24 @@
         const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         return { d, iso, i, lead, short: d.getDay() === 0 || !!HOL[iso], hol: HOL[iso] || '' }; });
     }
+    // the usual delivery charge, from delivery.json ('' until GLO fills it in)
+    delRange() {
+      const d = GLO.delivery || {}, a = Number(d.from), b = Number(d.to), rs = n => 'Rs ' + n.toLocaleString('en-US');
+      return a > 0 && b >= a ? (a === b ? 'about ' + rs(a) : rs(a) + ' to ' + rs(b)) : '';
+    }
+    // where the photo sits in the opening: its real shape, always covering, so moving or turning it never leaves a gap
+    photoFit(s, W, H) {
+      const turned = s.rot % 180 !== 0, w = turned ? s.ih : s.iw, h = turned ? s.iw : s.ih;
+      if (!w || !h || !(W > 0) || !(H > 0)) return null;
+      const sc = Math.max(W / w, H / h), t = Math.abs(s.fstr) * Math.PI / 180, c = Math.cos(t), n = Math.sin(t);
+      const needW = W * c + H * n, needH = W * n + H * c;                       // room a tilted photo must cover
+      const z = Math.max(s.fz / 100, needW / (w * sc), needH / (h * sc));
+      const sx = (w * sc * z - needW) / 2, sy = (h * sc * z - needH) / 2;       // spare photo on each side
+      let x = s.fx / 100 * W, y = s.fy / 100 * H;
+      if (!t) { x = Math.min(sx, Math.max(-sx, x)); y = Math.min(sy, Math.max(-sy, y)); }
+      else { const k = Math.min(1, sx / (Math.abs(x) * c + Math.abs(y) * n || 1), sy / (Math.abs(x) * n + Math.abs(y) * c || 1)); x *= Math.max(0, k); y *= Math.max(0, k); }
+      return { w: s.iw * sc, h: s.ih * sc, z, x, y, fx: Math.round(x / W * 100), fy: Math.round(y / H * 100) };
+    }
     renderVals() {
       const ink = this.props.ink ?? '#0E1A2B', accent = this.props.accent ?? '#FF6B57';
       const soft = this.props.soft ?? '#FFE7E2', tint = this.props.tint ?? '#F4F6FA';
@@ -178,6 +196,12 @@
       // a photo turned on its side is enlarged just enough to fill the opening, whose shape depends on the border and card
       const openW = s.fw ? s.fw - 2 * (bw + matPx) : rw, openH = s.fw ? s.fh - 2 * (bw + matPx) : rh;
       const turnFill = Math.max(openW / openH, openH / openW);
+      const pf = s.ffit === 'Fill frame' && s.fw ? this.photoFit(s, openW, openH) : null;
+      const move = (dx, dy) => () => this.setState(st => {
+        const at = pf || { fx: st.fx, fy: st.fy }, nx = Math.max(-100, Math.min(100, at.fx + dx)), ny = Math.max(-100, Math.min(100, at.fy + dy));
+        const f = pf && this.photoFit(Object.assign({}, st, { fx: nx, fy: ny }), openW, openH);
+        return f ? { fx: f.fx, fy: f.fy } : { fx: Math.max(-30, Math.min(30, nx)), fy: Math.max(-30, Math.min(30, ny)) };
+      });
       const seg = (list, key) => list.map(k => ({ label:k, on:k === s[key], bg: k === s[key] ? '#FFFFFF' : 'transparent', pick: () => this.setState({ [key]:k, placed:false }) }));
       const chip = (on) => ({ ring: on ? ink : '#D5D9E0', bg: on ? ink : '#FFFFFF', fg: on ? '#FFFFFF' : ink });
       const chipAs = (p, on) => { const c = chip(on); return { [p + 'Ring']: c.ring, [p + 'Bg']: c.bg, [p + 'Fg']: c.fg }; };
@@ -331,7 +355,8 @@
         pBg: s.land ? 'transparent' : ink, pFg: s.land ? ink : '#FFFFFF', lBg: s.land ? ink : 'transparent', lFg: s.land ? '#FFFFFF' : ink,
         fBri: s.fb, fCon: s.fc, fZoom: s.fz, fBW: s.fbw, fNote: s.fnote,
         fFilter: 'brightness(' + s.fb / 100 + ') contrast(' + s.fc / 100 + ') grayscale(' + (s.fbw ? 1 : 0) + ')',
-        fTransform: 'translate(' + s.fx + '%, ' + s.fy + '%) scale(' + (s.fz / 100) * (s.ffit === 'Fill frame' && s.rot % 180 ? turnFill : 1) + ') rotate(' + (s.rot + s.fstr) + 'deg)',
+        fBox: pf ? 'flex:none; width:' + pf.w + 'px; height:' + pf.h + 'px; max-width:none;' : 'width:100%; height:100%;',
+        fTransform: pf ? 'translate(' + pf.x + 'px, ' + pf.y + 'px) scale(' + pf.z + ') rotate(' + (s.rot + s.fstr) + 'deg)' : 'translate(' + s.fx + '%, ' + s.fy + '%) scale(' + (s.fz / 100) * (s.ffit === 'Fill frame' && s.rot % 180 ? turnFill : 1) + ') rotate(' + (s.rot + s.fstr) + 'deg)',
         fFit: s.ffit === 'Fill frame' ? 'cover' : 'contain', fStr: s.fstr,
         setStr: (e) => this.setState({ fstr: Number(e.target.value) }),
         rotL: () => this.setState(st => ({ rot: st.rot - 90 })), rotR: () => this.setState(st => ({ rot: st.rot + 90 })),
@@ -342,8 +367,7 @@
         ...chipAs('bw', s.fbw),
         setBri: (e) => this.setState({ fb: Number(e.target.value) }), setCon: (e) => this.setState({ fc: Number(e.target.value) }),
         setZoom: (e) => this.setState({ fz: Number(e.target.value) }), toggleBW: () => this.setState(st => ({ fbw: !st.fbw })),
-        mvL: () => this.setState(st => ({ fx: Math.max(-30, st.fx - 5) })), mvR: () => this.setState(st => ({ fx: Math.min(30, st.fx + 5) })),
-        mvU: () => this.setState(st => ({ fy: Math.max(-30, st.fy - 5) })), mvD: () => this.setState(st => ({ fy: Math.min(30, st.fy + 5) })),
+        mvL: move(-5, 0), mvR: move(5, 0), mvU: move(0, -5), mvD: move(0, 5),
         fReset: () => this.setState({ fb:100, fc:100, fz:100, fbw:false, fx:0, fy:0, rot:0, fstr:0, ffit:'Fill frame', bgc:'Original' }),
         setNote: (e) => this.setState({ fnote: e.target.value }),
         dateLabel: s.get === 'Collect at GLO' ? 'Pick a collection day' : 'Pick a delivery day',
@@ -357,8 +381,8 @@
         hasPhotos: s.basket.some(x => (x.files || []).length > 0),
         isDeliver: s.get !== 'Collect at GLO',
         rideOpts: ['Uber','PickMe'].map(k => ({ label:k, on:k === s.ride, ...chip(k === s.ride), pick: () => this.setState({ ride:k }) })),
-        getNote: s.get === 'Collect at GLO' ? '118A Galle Road, Wellawatte (ground floor) — we message you when it is ready.' : 'Sent by ' + s.ride + '. The charge depends on the size and distance — we confirm it with you before sending.',
-        handoff: s.get === 'Collect at GLO' ? 'We message you when it is ready to collect at GLO, 118A Galle Road, Wellawatte.' : 'We confirm the address and the ' + s.ride + ' charge, then send it to you.',
+        getNote: s.get === 'Collect at GLO' ? '118A Galle Road, Wellawatte (ground floor) — we message you when it is ready.' : 'Sent by ' + s.ride + '. ' + (this.delRange() ? 'Delivery is usually ' + this.delRange() + ', on top of your order.' : 'The charge depends on the size and distance.') + ' We confirm the exact charge with you before sending.',
+        handoff: s.get === 'Collect at GLO' ? 'We message you when it is ready to collect at GLO, 118A Galle Road, Wellawatte.' : 'We confirm the address and the ' + s.ride + ' charge' + (this.delRange() ? ' (usually ' + this.delRange() + ')' : '') + ', then send it to you.',
         price: s.fcust ? 'Price on WhatsApp' : rs((s.kind === 'Glass' ? G : D)[s.size] || 0),
         cName: s.cName, cPhone: s.cPhone, cEmail: s.cEmail, cAddr: s.cAddr,
         setCName: e => this.setState({ cName: e.target.value, err: '' }), setCPhone: e => this.setState({ cPhone: e.target.value, err: '' }),
@@ -371,7 +395,7 @@
         ...(() => {
           const unitP = (s.kind === 'Glass' ? G : D)[s.size];
           const edits = [s.fb !== 100 && 'brightness ' + s.fb + '%', s.fc !== 100 && 'contrast ' + s.fc + '%', s.fz !== 100 && 'zoom ' + s.fz + '%', s.fbw && 'black & white',
-            (s.fx || s.fy) && 'moved ' + s.fx + '/' + s.fy, (s.rot || s.fstr) && 'rotate ' + (s.rot + s.fstr) + '°', s.ffit !== 'Fill frame' && 'whole photo', s.bgc !== 'Original' && 'background ' + s.bgc].filter(Boolean).join(', ');
+            (pf ? pf.fx || pf.fy : s.fx || s.fy) && 'moved ' + (pf ? pf.fx + '/' + pf.fy : s.fx + '/' + s.fy), (s.rot || s.fstr) && 'rotate ' + (s.rot + s.fstr) + '°', s.ffit !== 'Fill frame' && 'whole photo', s.bgc !== 'Original' && 'background ' + s.bgc].filter(Boolean).join(', ');
           const cur = () => {
             if (s.mode === 'prints') return { type:'print', title: (s.photos.length ? pq : 0) + ' prints · ' + (s.pcust ? 'custom size' : s.psize + '"'), sub: s.pfinish + ' paper', p: s.pcust ? null : (s.photos.length ? pq * unit : 0), img: (s.photos[0] || {}).src || '', lead:0,
               files: s.photos.map(p => ({ url: p.src, qty: p.qty })), spec: { type:'print', size: s.psize, custom: s.pcust, finish: s.pfinish, pbw: s.pbw, pbc: s.pbc, fit: s.pfit } };
@@ -405,7 +429,8 @@
             return '';
           };
           const nd = need();
-          return { fSub: rs(sub), fTotal: rs(tot), hasDisc: pct > 0, hasBasket: list.length > 0, bCount: list.length === 1 ? '1 item' : list.length + ' items',
+          return { fSub: rs(sub), fTotal: rs(tot), delLine: s.get === 'Collect at GLO' ? 'Collect free at GLO' + (this.delRange() ? ', or delivery usually ' + this.delRange() : '') : '+ delivery' + (this.delRange() ? ', usually ' + this.delRange() : ', charge confirmed before sending'),
+            hasDisc: pct > 0, hasBasket: list.length > 0, bCount: list.length === 1 ? '1 item' : list.length + ' items',
             totLabel: list.length + (list.length === 1 ? ' item' : ' items') + (pct ? ' · ' + pct + '% off frames' : (nF > 0 && nF < 3 ? ' · add ' + (3 - nF) + ' more frame' + (3 - nF > 1 ? 's' : '') + ' to save 5%' : '')) + (quotes ? ' · ' + quotes + ' priced on WhatsApp' : ''),
             justAdded: s.justAdded, orderNo: s.orderNo, addMsg: nd,
             basketItems: list.map((x, i) => ({ title: x.title, sub: x.sub, price: x.p == null ? 'Quote' : rs(x.p), thumb:x.img, hasThumb: !!x.img,
@@ -418,7 +443,7 @@
             },
             hasAddErr: !!s.addErr, addErr: s.addErr,
             fOrder: () => this.place(),
-            orderBtn: s.sending ? (s.sendMsg || 'Sending…') : 'Place order · ' + rs(tot) + (quotes ? ' + quotes' : ''),
+            orderBtn: s.sending ? (s.sendMsg || 'Sending…') : 'Place order · ' + rs(tot) + (quotes ? ' + quotes' : '') + (s.get === 'Collect at GLO' ? '' : ' + delivery'),
             checking: s.checking && list.length > 0, notChecking: !s.checking, checkout: () => this.setState({ checking:true }),
             proof: s.proof, toggleProof: () => this.setState(st => ({ proof: !st.proof })) };
         })(),

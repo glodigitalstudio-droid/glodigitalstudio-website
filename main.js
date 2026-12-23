@@ -36,9 +36,12 @@
   const PRINTS = [['12×18', 12, 18], ['12×15', 12, 15], ['10×15', 10, 15], ['10×12', 10, 12], ['8×12', 8, 12], ['8×10', 8, 10], ['6×8', 6, 8], ['5×7', 5, 7], ['4×6', 4, 6]];
   // Busy times cost extra. PLACEHOLDER until GLO decides: Mon–Sat from 4 pm, and all of Sunday and holidays.
   const isBusy = (short, m) => short || m >= 960;
+  const delAnswer = () => { const r = GLO.builder && GLO.builder.delRange();
+    return 'Collecting at GLO is free. We can also send your order by Uber or PickMe. ' + (r ? 'It is usually ' + r + ', on top of your order. ' : 'The charge depends on the size and distance. ') + 'We confirm the exact charge with you before sending.'; };
   const FAQ = [
     { q: 'How do I order a frame?', a: 'Add your photo, pick a border, size and glass or Duro, then place the order. Collect it in 1 to 2 days.' },
     { q: 'How do I pay?', a: 'By bank transfer. We send the bank details on WhatsApp after you order, and start once it is paid.' },
+    { q: 'How much is delivery?', get a() { return delAnswer(); } },
     { q: 'How do I track my order?', a: 'Open Track my order (top of the page, or in My profile) and type your order number and phone number. It shows if we got your payment, if it is ready, and when to collect.' },
     { q: 'Do you keep my photos?', a: 'Only until you have your order. At checkout you choose: we delete them as soon as you get your order, or one week after. Please keep your own copy safe.' },
     { q: 'How long do you keep a finished frame?', a: 'Please collect it within two months of the ready date.' },
@@ -237,8 +240,8 @@
         chatOpen: s.chatOpen, toggleChat: () => this.setState({ chatOpen: !s.chatOpen, meOpen: false, seenRestore: true }),
         openChat: () => this.setState({ chatOpen: true, meOpen: false }),
         replyLine: this.openNow() ? 'We reply within 10 minutes' : 'Closed now · we reply when we open',
-        quick: FAQ.slice(0, 4).concat([FAQ[6]]).map((f, i) => ({ q: f.q, pick: () => this.setState({ quick: i }) })),
-        hasQuickA: s.quick >= 0, quickA: s.quick >= 0 ? FAQ.slice(0, 4).concat([FAQ[6]])[s.quick].a : '',
+        quick: FAQ.slice(0, 5).concat([FAQ[7]]).map((f, i) => ({ q: f.q, pick: () => this.setState({ quick: i }) })),
+        hasQuickA: s.quick >= 0, quickA: s.quick >= 0 ? FAQ.slice(0, 5).concat([FAQ[7]])[s.quick].a : '',
         chatSent: s.chatSent,
         autoReply: this.openNow() ? 'Thanks! We got your message on WhatsApp and will reply within 10 minutes.'
           : 'Thanks! We are closed now. We will reply when we open at ' + (this.short(new Date(now.getFullYear(), now.getMonth(), now.getDate() + (nowMin >= 540 ? 1 : 0))) ? '10 am' : '9 am') + '.',

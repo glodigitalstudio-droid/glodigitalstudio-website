@@ -35,15 +35,17 @@
   })();
   GLO.remember = (rec) => { const L = GLO.store.ls('orders') || []; L.unshift(Object.assign({ ts: Date.now() }, rec)); GLO.store.ls('orders', L.slice(0, 30)); };
   async function start() {
-    const [info, borders] = await Promise.all([
+    const [info, borders, delivery] = await Promise.all([
       GLO.rpc('glo_public_info', {}).catch(e => { console.warn('info', e); return {}; }),
       fetch('borders/list.json').then(r => r.json()).catch(() => []),
+      fetch('delivery.json').then(r => r.json()).catch(() => ({})),
       DC.define('Art', window.GLOArt, 'tpl/Art.html?v=2'),
-      DC.define('Builder', window.GLOBuilder, 'tpl/Builder.html?v=5'),
+      DC.define('Builder', window.GLOBuilder, 'tpl/Builder.html?v=6'),
       DC.define('Main', window.GLOMain, 'tpl/Main.html?v=8')
     ]);
     GLO.info = info || {};
     GLO.borders = borders;
+    GLO.delivery = delivery; // the usual delivery charge
     const app = document.getElementById('app');
     app.innerHTML = ''; app.removeAttribute('aria-busy');
     DC.mount('Main', app, {});

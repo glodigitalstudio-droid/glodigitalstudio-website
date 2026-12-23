@@ -1,8 +1,8 @@
 # GLO online store — handover
 
-**Page:** https://www.candidcineframe.com/online/ (test launch; `noindex` until it moves to GLO's own domain)
-**Staff photo page:** https://www.candidcineframe.com/online/files/#<token> (the link is written into each order's notes)
-**Data:** Supabase project `glo-studio` (ajwmbvwpyaojattengty). Setup SQL: `setup-online.sql` in this folder (applied as migration `glo_online_store`).
+**Page:** https://www.glodigitalstudio.com (phones open `m/`). A push to `main` goes live at once.
+**Staff photo page:** https://www.glodigitalstudio.com/files/#<token> (the link is written into each order's notes)
+**Data:** Supabase project `glo-studio` (ajwmbvwpyaojattengty). The order functions live in the database; read them there. The first setup file, `setup-online.sql`, is only in the old history of `candidcineframe/candidcineframe-website` (folder `online/`).
 **Design source:** Claude Design files Main/Builder/Art `.dc.html` from the GLO handover Drive folder.
 
 ## How the page is built
@@ -21,16 +21,13 @@
 - Photo uploads go to the public bucket `web-orders` under `t/<24 random chars>/`. Anyone can upload images there (50 MB each); nobody can list the bucket. The anon role has no access to `public.docs` at all.
 
 ## Open items
-- Delivery charge (Uber/PickMe): not decided — the page says the charge is confirmed before sending.
+- Delivery charge (Uber/PickMe): waiting for GLO's usual lowest and highest cost. Fill in `delivery.json` (see 23 Dec below).
 - Gift prices other than the double-side frame: the counter estimates on WhatsApp.
 - About story text and real photos: still to decide (a short neutral line is in `main.js`, `story`).
 - Size groups Small/Medium/Large: as in the design, not yet confirmed.
 - Bank details for transfers: not on the page; the counter sends them on WhatsApp.
 - "Chat with GLO" opens WhatsApp for now. The in-app customer inbox is still to be built in the Glo Studio app.
 - The app shows OG orders like any other order but has no "waiting for payment" status; the notes say to wait for the transfer.
-
-## Important
-This repo is the *built* website (exported from the private repo candid-cineframe, site-v2). If the site is rebuilt from source, copy `online/` (like `projects/`) into the source's `public/` folder first or it will be lost.
 
 ## Change log
 - 2026-12-20 v1: first test launch. Design rebuilt from the Claude Design source; orders, bookings and photo uploads connected to Supabase; real border photos.
@@ -71,3 +68,23 @@ This repo is the *built* website (exported from the private repo candid-cinefram
 ## 22 Dec 2026 · customer chooses when photos are deleted
 - Checkout sends `wipe` (`now` or `week`) with `glo_public_order`. New pages `privacy/` and `refunds/`.
 - `sql/glo_photo_cleanup.sql` + Edge Function `photo-cleanup`: hourly job deletes order photos that are due. Only touches the `web-orders` bucket.
+
+## 23 Dec 2026 · store gaps (branch `store-gaps`; not live until merged to `main`)
+**Delivery price.** `delivery.json` holds the usual lowest and highest charge in rupees, for example `{ "from": 400, "to": 900 }` (made-up numbers). Both the computer and the phone page read it. It shows under the basket total, beside the address box, on the order button ("+ delivery"), in the thank-you steps and in Help. While it is `null` the pages say the charge is confirmed before sending. To change the price, change only this file.
+
+**Private photos.** The `web-orders` storage becomes private. `files/` asks the Edge Function `order-photos` (`sql/functions/order-photos`) with the order's token and gets addresses that work for 15 minutes. Whoever has the whole `files/#token` link can still open that page, so it stays in the order notes only. Go-live order:
+1. Deploy `order-photos` with `verify_jwt` off (the token is the check).
+2. Merge this branch to `main` and open `files/` with a real order link.
+3. Send the old test shop to the live shop (branch `old-shop-redirect` in `candidcineframe/candidcineframe-website`).
+4. Apply `sql/glo_private_photos.sql`. It changes the link in new order notes, closes `glo_order_files` to the public and makes the storage private. The undo lines are at the bottom of the file.
+5. Check: an old direct photo address must fail, and `files/` must still show the photo.
+
+The hourly photo deletion is not affected. The management app opens photos only through `files/#` + `web.token` (agreed with its thread), so keep `web.token`, the OG- numbers and the status names.
+
+**Moving the photo.** Phone: arrow buttons in the Photo tab, switched off when there is no more photo that way. Computer: moving, turning or straightening no longer leaves an empty gap beside the photo (`photoFit` in `builder.js`), and the buttons are 44 points.
+
+**Smaller fixes.** WhatsApp buttons are a darker green (#0F7A3D, contrast 5.4). Business details for Google are in `index.html`. The phone and computer pages point to each other. Fonts no longer hold up the first view.
+
+**Speed**, measured with Lighthouse on a local copy with a simulated slow phone, without the live database: phone shop 81 of 100, main content after 4.5 s (Google's target is 2.5 s); phone home page about 70, with a layout shift of 0.125 (target 0.1). Most of the wait is that the page is drawn only after its scripts and prices load. Not fixed yet.
+
+**Tests.** Full orders on iPhone 13 size and on a computer, with stand-ins for the database (no real order). Not yet tried on a real iPhone.

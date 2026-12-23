@@ -35,22 +35,25 @@ a.btn{display:inline-block;margin-top:4px;background:#1E3A34;color:#fff;border-r
   const $ = id => document.getElementById(id);
   const el = (tag, txt, attrs) => { const e = document.createElement(tag); if (txt) e.textContent = txt; Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
   if (tok.length !== 24) { $('sub').textContent = 'This link is not complete. Copy the whole link from the order notes.'; return; }
-  const { data, error } = await sb.rpc('glo_order_files', { tok });
+  // the photos are private: the server checks the link and gives addresses that work for 15 minutes
+  const { data, error } = await sb.functions.invoke('order-photos', { body: { token: tok } });
+  if (error && !(error.context && error.context.status === 404)) { $('sub').textContent = 'The photos did not load. Check the internet and refresh the page.'; return; }
   if (error || !data || !data.no) { $('sub').textContent = 'No order found for this link.'; return; }
   $('h').textContent = 'Photos for ' + data.no;
-  $('sub').textContent = 'Full-quality originals as the customer sent them. Tap Download to save each file.';
+  $('sub').textContent = 'Full-quality originals as the customer sent them. Tap Download to save each file. If a photo stops opening, refresh this page.';
   let n = 0;
   for (const it of data.items || []) {
     if (!it.files || !it.files.length) continue;
     const sec = el('section'); sec.appendChild(el('h2', it.line));
     const g = el('div', '', { class: 'grid' });
     for (const f of it.files) {
-      const url = U + '/storage/v1/object/public/web-orders/' + f.path.split('/').map(encodeURIComponent).join('/');
-      const fig = el('figure'); const img = el('img', '', { src: url, alt: f.name || 'photo', loading: 'lazy' });
+      n++;
+      if (!f.url) { g.appendChild(el('p', (f.name || 'photo') + ': already deleted.', { class: 'mut' })); continue; }
+      const fig = el('figure'); const img = el('img', '', { src: f.url, alt: f.name || 'photo', loading: 'lazy' });
       const cap = el('figcaption');
       cap.appendChild(el('div', (f.name || 'photo') + (f.qty > 1 ? ' · ×' + f.qty : '') + (f.w ? ' · ' + f.w + '×' + f.h + ' px' : '')));
-      cap.appendChild(el('a', 'Download', { class: 'btn', href: url + '?download=' + encodeURIComponent(f.name || 'photo.jpg') }));
-      fig.appendChild(img); fig.appendChild(cap); g.appendChild(fig); n++;
+      cap.appendChild(el('a', 'Download', { class: 'btn', href: f.download }));
+      fig.appendChild(img); fig.appendChild(cap); g.appendChild(fig);
     }
     sec.appendChild(g); $('list').appendChild(sec);
   }
