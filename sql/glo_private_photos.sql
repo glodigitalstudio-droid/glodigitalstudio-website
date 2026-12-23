@@ -1,5 +1,5 @@
 -- GLO online store: make customers' order photos private (Supabase project glo-studio).
--- NOT APPLIED YET. Needs Vasanth's yes. Apply only after:
+-- Applied 23 Dec 2026 with Vasanth's yes (migration glo_private_photos), after:
 --   1. the Edge Function order-photos is deployed (sql/functions/order-photos, verify_jwt off), and
 --   2. the new files/ page is live on www.glodigitalstudio.com.
 

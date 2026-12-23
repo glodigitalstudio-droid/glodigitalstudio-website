@@ -69,10 +69,10 @@
 - Checkout sends `wipe` (`now` or `week`) with `glo_public_order`. New pages `privacy/` and `refunds/`.
 - `sql/glo_photo_cleanup.sql` + Edge Function `photo-cleanup`: hourly job deletes order photos that are due. Only touches the `web-orders` bucket.
 
-## 23 Dec 2026 · store gaps (branch `store-gaps`; not live until merged to `main`)
+## 23 Dec 2026 · store gaps (live since 23 Dec 2026, with Vasanth's yes)
 **Delivery price.** `delivery.json` holds the usual lowest and highest charge in rupees, for example `{ "from": 400, "to": 900 }` (made-up numbers). Both the computer and the phone page read it. It shows under the basket total, beside the address box, on the order button ("+ delivery"), in the thank-you steps and in Help. While it is `null` the pages say the charge is confirmed before sending. To change the price, change only this file.
 
-**Private photos.** The `web-orders` storage becomes private. `files/` asks the Edge Function `order-photos` (`sql/functions/order-photos`) with the order's token and gets addresses that work for 15 minutes. Whoever has the whole `files/#token` link can still open that page, so it stays in the order notes only. Go-live order:
+**Private photos.** The `web-orders` storage is private. `files/` asks the Edge Function `order-photos` (`sql/functions/order-photos`) with the order's token and gets addresses that work for 15 minutes. Whoever has the whole `files/#token` link can still open that page, so it stays in the order notes only. How it went live, in this order:
 1. Deploy `order-photos` with `verify_jwt` off (the token is the check).
 2. Merge this branch to `main` and open `files/` with a real order link.
 3. Send the old test shop to the live shop (branch `old-shop-redirect` in `candidcineframe/candidcineframe-website`).
