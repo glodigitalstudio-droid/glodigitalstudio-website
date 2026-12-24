@@ -18,7 +18,7 @@
     var n = count();
     h.innerHTML =
       '<div class="ph-top">' +
-        '<a class="ph-logo" href="#about" aria-label="GLO Digital, about us"><img src="img/glo-wordmark.png" alt="GLO Digital"></a>' +
+        '<a class="ph-logo" href="#about" aria-label="GLO Digital, about us"><img src="img/glo-mark.svg" alt="GLO Digital"></a>' +
         '<div class="ph-icons">' +
           '<a class="ph-ic sm" href="#" data-ph="home" aria-label="Home">' + I.home + '</a>' +
           '<button class="ph-ic" type="button" data-ph="search" aria-label="Search" aria-expanded="false">' + I.search + '</button>' +
