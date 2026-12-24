@@ -11,7 +11,7 @@ The logo is redrawn as a sharp drawing, same design, without the gold corner. Ne
 - The letters GLO are always `#BE8927`, on every background and palette. DIGITAL and the small line are black or white. That yellow is used nowhere else.
 - Dark backgrounds use the `-white` file, never a colour filter. No tiny letters that are hard to read.
 - On this website since 25 Dec 2026, with the owner's yes: `img/glo-mark.svg` in the phone top bars, Track my order, Privacy and Refunds; `img/glo-digital.svg` in the computer top bar and the footer. The colours stay white, sand and deep green: the owner saw a sage green version and chose the new logo only.
-- The browser tab icon is still the old badge (`img/glo-badge.png`), until there is a new one.
+- Since 25 Dec 2026, with the owner's yes: tab icon `favicon.ico` and `img/icon-192.png`, home-screen icon `img/apple-touch-icon.png`, and `img/share.png`, the picture shown when a store link is shared (`glo-digital.svg` on white, 1200×630). The official icons come from `assets/` in `candidcineframe/glo-studio`. The old badge is gone. After changing the shared picture, give it a new file name, because WhatsApp and Facebook keep the old one.
 
 ## How the page is built
 - `tpl/Main.html`, `tpl/Builder.html`, `tpl/Art.html` are the approved design templates, nearly as designed, with `{{holes}}`, `sc-if`, `sc-for`, `dc-import`.
