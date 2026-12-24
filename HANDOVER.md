@@ -5,6 +5,13 @@
 **Data:** Supabase project `glo-studio` (ajwmbvwpyaojattengty). The order functions live in the database; read them there. The first setup file, `setup-online.sql`, is only in the old history of `candidcineframe/candidcineframe-website` (folder `online/`).
 **Design source:** Claude Design files Main/Builder/Art `.dc.html` from the GLO handover Drive folder.
 
+## Logo (owner, 24 and 25 Dec 2026)
+The logo is redrawn as a sharp drawing, same design, without the gold corner. Never stretch, recolour or redraw it. Files and the full table: `assets/` and HANDOVER.md, section "Logos", in the repo `candidcineframe/glo-studio`.
+- Small places: GLO alone (`glo-mark.svg`). Some room, from about 55px tall: GLO with DIGITAL (`glo-digital.svg`). Only a few large places, from about 90px: with PHOTO, PRINT, FRAME (`glo-wordmark.png`).
+- The letters GLO are always `#BE8927`, on every background and palette. DIGITAL and the small line are black or white. That yellow is used nowhere else.
+- Dark backgrounds use the `-white` file, never a colour filter. No tiny letters that are hard to read.
+- This website still shows the old logo (`img/`). Change it only when the owner has seen it.
+
 ## How the page is built
 - `tpl/Main.html`, `tpl/Builder.html`, `tpl/Art.html` are the approved design templates, nearly as designed, with `{{holes}}`, `sc-if`, `sc-for`, `dc-import`.
 - `dc.js` is a small renderer for those templates (patches the page in place, so typing and sliders keep focus).
