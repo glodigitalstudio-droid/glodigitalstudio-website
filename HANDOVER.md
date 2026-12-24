@@ -10,7 +10,8 @@ The logo is redrawn as a sharp drawing, same design, without the gold corner. Ne
 - Small places: GLO alone (`glo-mark.svg`). Some room, from about 55px tall: GLO with DIGITAL (`glo-digital.svg`). Only a few large places, from about 90px: with PHOTO, PRINT, FRAME (`glo-wordmark.png`).
 - The letters GLO are always `#BE8927`, on every background and palette. DIGITAL and the small line are black or white. That yellow is used nowhere else.
 - Dark backgrounds use the `-white` file, never a colour filter. No tiny letters that are hard to read.
-- This website still shows the old logo (`img/`). Change it only when the owner has seen it.
+- On this website since 25 Dec 2026, with the owner's yes: `img/glo-mark.svg` in the phone top bars, Track my order, Privacy and Refunds; `img/glo-digital.svg` in the computer top bar and the footer. The colours stay white, sand and deep green: the owner saw a sage green version and chose the new logo only.
+- The browser tab icon is still the old badge (`img/glo-badge.png`), until there is a new one.
 
 ## How the page is built
 - `tpl/Main.html`, `tpl/Builder.html`, `tpl/Art.html` are the approved design templates, nearly as designed, with `{{holes}}`, `sc-if`, `sc-for`, `dc-import`.

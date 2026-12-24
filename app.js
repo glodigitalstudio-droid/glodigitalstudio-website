@@ -41,7 +41,7 @@
       fetch('delivery.json').then(r => r.json()).catch(() => ({})),
       DC.define('Art', window.GLOArt, 'tpl/Art.html?v=2'),
       DC.define('Builder', window.GLOBuilder, 'tpl/Builder.html?v=6'),
-      DC.define('Main', window.GLOMain, 'tpl/Main.html?v=8')
+      DC.define('Main', window.GLOMain, 'tpl/Main.html?v=9')
     ]);
     GLO.info = info || {};
     GLO.borders = borders;
