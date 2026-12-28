@@ -61,6 +61,7 @@ body.isfront .stage,body.isfront #side,body.isfront .panel,body.isfront .bview,b
 #tkb{position:fixed;right:max(14px,calc(50% - 201px));bottom:calc(84px + env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:8px;border:2px solid #fff;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:800;padding:0 18px 0 14px;min-height:52px;box-shadow:0 6px 18px rgba(31,43,39,.3)}
 #tkb[hidden],#tk[hidden],body.talking #tkb,body.inbasket #tkb{display:none}
 body.isfront #tkb{bottom:calc(18px + env(safe-area-inset-bottom))}
+body.isfront #front{padding-bottom:96px}
 #tk{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(430px,100%);z-index:25;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(31,43,39,.25);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;gap:8px}
 #tk [hidden]{display:none}#tk p{margin:0}
 .tkh{display:flex;align-items:center;gap:8px}.tkh b{flex:1;font-size:13px;color:var(--mute)}.tkh button{border:0;border-radius:999px;background:var(--tint);min-height:44px;min-width:44px;padding:0 14px;font-weight:800;font-size:14px}
