@@ -96,3 +96,11 @@ The hourly photo deletion is not affected. The management app opens photos only 
 **Speed**, measured with Lighthouse on a local copy with a simulated slow phone, without the live database: phone shop 81 of 100, main content after 4.5 s (Google's target is 2.5 s); phone home page about 70, with a layout shift of 0.125 (target 0.1). Most of the wait is that the page is drawn only after its scripts and prices load. Not fixed yet.
 
 **Tests.** Full orders on iPhone 13 size and on a computer, with stand-ins for the database (no real order). Not yet tried on a real iPhone.
+
+## 28 Dec 2026 · phone order page in the counter iPad's layout (live since 28 Dec 2026, owner: "all the merging, everything, please do it yourself")
+Decided by the owner (voice, 28 Dec): the website sells frames and prints only; passport, NIC, visa and sittings are done at the studio. Only the phone changes; the computer keeps the page it had (`index.html`).
+- `m/front.js` + `m/front.css`: first screen (Frames, Prints), Help with questions and answers. `m/index.html`: the order page. The borders stand in a list on the left of the picture (`#side`), size comes first under it. The photo and Stand/Hang are asked, everything else shown counts as chosen. Album design and gifts have no button there; old links `m/#design` and `m/#gift` still open them.
+- Nothing changed in the server functions, OG- numbers, `web.token` or status names. New: a frame without a photo ("Frame only"), which the server already accepted.
+- The wedding photos in `img/i/` are real couples; the owner said yes (28 Dec). Take one out if a couple objects.
+- Test copy: `python3 -I tests/build-copy.py OUT` (made-up server, nothing is sent). Checks: `PW=<playwright> node tests/order-page.js OUT`.
+- Way back: branch `backup-2026-12-28-before-phone-layout`.
