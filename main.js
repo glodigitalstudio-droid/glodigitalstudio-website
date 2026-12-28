@@ -37,7 +37,7 @@
   // Busy times cost extra. PLACEHOLDER until GLO decides: Mon–Sat from 4 pm, and all of Sunday and holidays.
   const isBusy = (short, m) => short || m >= 960;
   const delAnswer = () => { const r = GLO.builder && GLO.builder.delRange();
-    return 'Collecting at GLO is free. We can also send your order by Uber or PickMe. ' + (r ? 'It is usually ' + r + ', on top of your order. ' : 'The charge depends on the size and distance. ') + 'We confirm the exact charge with you before sending.'; };
+    return 'Collecting at GLO is free. We can also book an Uber or PickMe for you, and you pay for the delivery. It is not part of the order total. ' + (r ? 'It is usually ' + r + '. ' : 'The charge depends on the size and distance. ') + 'We tell you the charge before sending.'; };
   const FAQ = [
     { q: 'How do I order a frame?', a: 'Add your photo, pick a border, size and glass or Duro, then place the order. Collect it in 1 to 2 days.' },
     { q: 'How do I pay?', a: 'By bank transfer. We send the bank details on WhatsApp after you order, and start once it is paid.' },

@@ -381,8 +381,8 @@
         hasPhotos: s.basket.some(x => (x.files || []).length > 0),
         isDeliver: s.get !== 'Collect at GLO',
         rideOpts: ['Uber','PickMe'].map(k => ({ label:k, on:k === s.ride, ...chip(k === s.ride), pick: () => this.setState({ ride:k }) })),
-        getNote: s.get === 'Collect at GLO' ? '118A Galle Road, Wellawatte (ground floor) — we message you when it is ready.' : 'Sent by ' + s.ride + '. ' + (this.delRange() ? 'Delivery is usually ' + this.delRange() + ', on top of your order.' : 'The charge depends on the size and distance.') + ' We confirm the exact charge with you before sending.',
-        handoff: s.get === 'Collect at GLO' ? 'We message you when it is ready to collect at GLO, 118A Galle Road, Wellawatte.' : 'We confirm the address and the ' + s.ride + ' charge' + (this.delRange() ? ' (usually ' + this.delRange() + ')' : '') + ', then send it to you.',
+        getNote: s.get === 'Collect at GLO' ? '118A Galle Road, Wellawatte (ground floor) — we message you when it is ready.' : 'We book the ' + s.ride + ' for you, and you pay for the delivery. It is not part of the order total. ' + (this.delRange() ? 'It is usually ' + this.delRange() + '.' : 'The charge depends on the size and distance.') + ' We tell you the charge before sending.',
+        handoff: s.get === 'Collect at GLO' ? 'We message you when it is ready to collect at GLO, 118A Galle Road, Wellawatte.' : 'When it is ready, we confirm the address, tell you the ' + s.ride + ' charge' + (this.delRange() ? ' (usually ' + this.delRange() + ')' : '') + ' and book it. You pay for the delivery.',
         price: s.fcust ? 'Price on WhatsApp' : rs((s.kind === 'Glass' ? G : D)[s.size] || 0),
         cName: s.cName, cPhone: s.cPhone, cEmail: s.cEmail, cAddr: s.cAddr,
         setCName: e => this.setState({ cName: e.target.value, err: '' }), setCPhone: e => this.setState({ cPhone: e.target.value, err: '' }),
@@ -429,7 +429,7 @@
             return '';
           };
           const nd = need();
-          return { fSub: rs(sub), fTotal: rs(tot), delLine: s.get === 'Collect at GLO' ? 'Collect free at GLO' + (this.delRange() ? ', or delivery usually ' + this.delRange() : '') : '+ delivery' + (this.delRange() ? ', usually ' + this.delRange() : ', charge confirmed before sending'),
+          return { fSub: rs(sub), fTotal: rs(tot), delLine: s.get === 'Collect at GLO' ? 'Collect free at GLO' + (this.delRange() ? ', or delivery usually ' + this.delRange() : '') : '+ delivery' + (this.delRange() ? ', usually ' + this.delRange() : ', which you pay separately'),
             hasDisc: pct > 0, hasBasket: list.length > 0, bCount: list.length === 1 ? '1 item' : list.length + ' items',
             totLabel: list.length + (list.length === 1 ? ' item' : ' items') + (pct ? ' · ' + pct + '% off frames' : (nF > 0 && nF < 3 ? ' · add ' + (3 - nF) + ' more frame' + (3 - nF > 1 ? 's' : '') + ' to save 5%' : '')) + (quotes ? ' · ' + quotes + ' priced on WhatsApp' : ''),
             justAdded: s.justAdded, orderNo: s.orderNo, addMsg: nd,
