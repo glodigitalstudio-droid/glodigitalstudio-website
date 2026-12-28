@@ -1,6 +1,6 @@
 // store-talk: the customer orders a frame or print by talking to Claude on the phone page (m/talk.js). Rules, limits and what Claude is told: core.mjs.
 // The phone turns speech into words and reads the answer aloud by itself, so no speech service is used (and never the shop iPad's Microsoft hours).
-// NOT deployed. Needs: sql/store_talk.sql, the secret ANTHROPIC_API_KEY (already there), and the secret STORE_TALK=on as the switch. Verify JWT off.
+// Deployed with Verify JWT off. Needs: sql/store_talk.sql and the secret ANTHROPIC_API_KEY (shared with ipad-talk). To switch it off: set the secret STORE_TALK to "off"; the button then disappears by itself.
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { handle } from "./core.mjs";
@@ -10,7 +10,7 @@ const out = (status: number, body: unknown) => Response.json(body, { status, hea
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });
 const key = Deno.env.get("ANTHROPIC_API_KEY") || "";
 const deps = {
-  now: () => Date.now(), on: !!key && Deno.env.get("STORE_TALK") === "on",
+  now: () => Date.now(), on: !!key && Deno.env.get("STORE_TALK") !== "off",
   hash: async (t: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t + key)))].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join(""),
   book: async () => { const { data, error } = await sb.from("docs").select("data").eq("path", "co/gd/live/storetalk").maybeSingle(); if (error) throw new Error("database"); return data ? data.data : null; },
   keep: async (b: unknown, rev: number | null) => { const { data, error } = await sb.rpc("store_talk_keep", { p_data: b, p_rev: rev }); if (error) throw new Error("book"); return data === true; },

@@ -1,4 +1,4 @@
--- GLO store · ordering by voice: the day's book (money used, number of answers, answers per phone number as a scrambled code). NOT run yet.
+-- GLO store · ordering by voice: the day's book (money used, number of answers, answers per phone number as a scrambled code). Run on 28 Dec 2026.
 -- Adds ONE function, changes no table and no rule. Only the server function store-talk may call it. Safe to run twice.
 -- Undo: drop function public.store_talk_keep(jsonb, int); delete from public.docs where path = 'co/gd/live/storetalk';
 create or replace function public.store_talk_keep(p_data jsonb, p_rev int) returns boolean
