@@ -231,6 +231,31 @@ body.inbasket .bview{display:block}
 .btn.w{background:#0F7A3D;color:#fff}
 .lbl2{font-size:13px;font-weight:800;color:var(--mute);margin:8px 0 0;text-transform:uppercase;letter-spacing:.06em}
 .empty{color:var(--mute);margin:8px 0 16px}
+
+/* the frame maker (body.fm; owner, 28 Dec 2026): the frame as big as the phone allows, one sliding row of borders, one sliding row of sizes, nothing to scroll up or down.
+   At first the menus stand above it as always; at the first touch (body.in) they step aside and the frame grows. The arrow in the bar brings them back */
+#rows,.sheet,.bar .up{display:none}
+body.fm:not(.inbasket){overflow:hidden}
+body.fm:not(.inbasket) .phone{height:max(100vh,500px);height:max(100dvh,500px);min-height:0;display:flex;flex-direction:column;padding-bottom:var(--barh,68px)}
+body.fm:not(.inbasket) .pin{position:static;flex:1;min-height:0;display:flex;flex-direction:column;box-shadow:none}
+body.fm:not(.inbasket) .stage{flex:1;height:auto;min-height:0;padding:0;align-items:center}
+body.fm .tabs,body.fm .panel,body.fm .zbtn,body.fm .orient,body.fm .restart,body.fm #mountArt,body.fm .hint{display:none!important}
+body.fm.in:not(.inbasket) .top,body.fm.in:not(.inbasket) .mtabs{display:none!important}
+body.fm.in:not(.inbasket) .bar .up{display:flex}
+body.fm:not(.inbasket) #rows{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:8px 0 7px;border-top:1px solid var(--line)}
+.sl1{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 12px;overscroll-behavior-x:contain}.sl1::-webkit-scrollbar{display:none}
+.sl1 .swb{flex:none;width:88px;padding:3px}.sl1 .swb i{height:32px;margin-bottom:1px}.sl1 .swb{font-size:12px;line-height:1.25}
+.swb[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--accent)}
+.sl1 .chip{flex:none;padding:0 14px;min-height:44px}
+#rows .chip[aria-pressed=true],.sheet .chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.sheet .chip[aria-pressed=true] small{color:#fff}
+.r2{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding-left:12px}
+.r2 .fx{display:flex;gap:6px;padding-right:7px;border-right:1.5px solid #E2D7C3}
+.fx button{border:0;border-radius:12px;background:var(--accent);color:var(--ink);font-weight:800;font-size:14px;min-height:44px;min-width:46px;padding:0 11px;display:flex;align-items:center;justify-content:center}
+.bar .up{flex:none;width:44px;height:48px;border:0;border-radius:50%;background:var(--green);color:#fff;font-size:26px;line-height:1;align-items:center;justify-content:center}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(430px,100%);max-height:72vh;overflow-y:auto;z-index:28;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 34px rgba(31,43,39,.35);padding:12px 14px calc(16px + env(safe-area-inset-bottom))}
+body.fm.opt:not(.inbasket) .sheet{display:block}
+.sheet h3{font-size:15px;margin:16px 0 10px}.sheet .stb{display:grid;grid-template-columns:repeat(3,1fr) 46px;gap:6px}.sheet .stb button{border:0;border-radius:12px;background:var(--tint);min-height:44px;font-weight:800;font-size:14px;padding:0 4px}.sheet .stb [aria-selected=true]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--green)}
+@media(max-width:374px){.sheet .stb{grid-template-columns:1fr 1.25fr 1.4fr 44px}.sheet .stb button{font-size:12.5px;padding:0 2px}body.fm.in .bar .bask{display:none}}
 </style>
 </head>
 <body>
@@ -258,6 +283,7 @@ body.inbasket .bview{display:block}
       <div class="orient" role="group" aria-label="Portrait or landscape"><button type="button" data-o="p" aria-pressed="true" aria-label="Turn to portrait" title="Portrait"><i class="op"></i></button><button type="button" data-o="l" aria-pressed="false" aria-label="Turn to landscape" title="Landscape"><i class="ol"></i></button></div>
       <div class="zbtn"><button type="button" data-zb="-1" aria-label="Zoom out">−</button><button type="button" data-zb="1" aria-label="Zoom in">+</button></div>
     </div>
+    <div id="rows"></div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-t="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Photo</button>
       <button class="tab" role="tab" aria-selected="false" data-t="size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 15v5h-5M4 4l7 7M20 20l-7-7"/></svg>Size</button>
@@ -272,10 +298,12 @@ body.inbasket .bview{display:block}
   </div>
 
   <div class="panel" id="panel"></div>
+  <section class="sheet" id="sheet" aria-label="Options for this frame"></section>
   <section class="bview" id="bview" aria-label="Your basket"></section>
 </div>
 
 <div class="bar">
+  <button type="button" class="up" id="up" aria-label="Back to the menu">‹</button>
   <a class="bask" href="#basket" aria-label="Basket" id="bkbtn"><span class="bcount" id="bkn"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></a>
   <div class="sum"><b id="price"></b><span id="sumline"></span></div>
   <button class="add" type="button" id="add">Add to basket</button>
@@ -308,7 +336,7 @@ function layout(){
   const [w,h]=dims();const gl=S.mode==='Gift'&&['Photo mug','T-shirt','Calendar'].includes(S.gift);const pw=S.land&&!gl?h:w,ph=S.land&&!gl?w:h;
   const fg=S.mode==='Frame'&&S.type==='Glass';const bin=fg?BORDERS[S.b][2]:0,mat=fg?S.mat:(S.mode==='Print'&&S.pb==='White border'?0.25:0);
   const tw=pw+2*bin+2*mat,th=ph+2*bin+2*mat;
-  const r=stage.getBoundingClientRect();const aw=r.width-36,ah=r.height-36;
+  const r=stage.getBoundingClientRect(),gap=S.mode==='Frame'?0:36;const aw=r.width-gap,ah=r.height-gap;if(aw<20||ah<20)return;
   const k=Math.min(aw/tw,ah/th)*(S.mode==='Gift'&&S.gift==='Photo mug'?.72:1);
   fr.style.width=tw*k+'px';fr.style.height=th*k+'px';
   const bw=Math.max(6,bin*k);fr.style.setProperty('--bw',bw+'px');
@@ -390,18 +418,35 @@ const P={
   <h3 style="margin-top:16px">Anything else? (optional)</h3><textarea class="gin" id="fnote" rows="2" maxlength="300" placeholder="e.g. please remove the date stamp">${esc(S.fnote)}</textarea>`
 };
 function matText(){const [w,h]=S.size.split('×').map(Number);return S.mat?`A ${S.mat}" white card goes around your photo. Your ${S.size} photo becomes about ${w+2*S.mat}×${h+2*S.mat} inches inside the frame.`:'No white card: the photo goes right up to the wooden border.'}
-function draw(){const T=S.mode==='Print'?['size','photo','paper']:S.mode==='Design'?['size','photo','details']:S.mode==='Gift'?['size','photo','text']:['size','photo','border'];const st=document.querySelector('.tab[data-t=size]');st.lastChild.textContent=S.mode==='Design'?'Type':S.mode==='Gift'?'Item':'Size';if(!T.includes(S.tab))S.tab=T[0];document.querySelectorAll('.tab').forEach(t=>{t.hidden=!T.includes(t.dataset.t);t.style.order=T.indexOf(t.dataset.t)});document.querySelector('.tabs').style.setProperty('--n',T.length);$('panel').innerHTML=S.mode==='Design'&&S.tab==='size'?DP.dtype():S.mode==='Gift'&&S.tab==='size'?DP.gtype():DP[S.tab]?DP[S.tab]():S.mode==='Frame'&&S.tab==='size'?P.size()+'<div style="margin-top:18px"></div>'+P.type():S.mode==='Frame'&&S.tab==='border'?P.border()+'<div style="margin-top:18px"></div>'+P.mount():S.mode==='Print'&&S.tab==='paper'?P.paper()+'<div style="margin-top:18px"></div>'+P.copies():P[S.tab]();document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===S.tab))}
+/* ---------- the frame maker ---------- */
+let FT='photo';
+const WHITE=()=>S.type!=='Glass'?'':`<h3>White card around the photo</h3><div class="row">${[[0,'None'],[1,'1"'],[2,'2"'],[3,'3"']].map(([v,l])=>`<button class="chip" type="button" data-mat="${v}" aria-pressed="${v===S.mat}">${l}</button>`).join('')}</div>`;
+function drawFrame(){PK['Frame:size']=PK['Frame:type']=1;/* what is shown is chosen; the photo and stand or hang are asked */
+ const at=id=>$(id)?$(id).scrollLeft:0,a=at('rowB'),z=at('rowS'),had=!!$('rowS');
+ $('rows').innerHTML=`<div class="sl1" id="rowB" role="group" aria-label="Border">${S.type==='Glass'?BORDERS.map(([c,n],i)=>`<button class="swb" type="button" data-b="${i}" aria-pressed="${i===S.b}" aria-label="${esc(c+' '+n)}"><i style="background-image:url(../borders/${c}-s.jpg)"></i>${c}</button>`).join(''):`<button class="chip" type="button" data-type="Glass">${S.type} has no wooden border. Choose a wooden frame</button>`}</div>
+ <div class="r2"><div class="fx"><button type="button" data-turn="1" aria-label="${S.land?'Turn to portrait':'Turn to landscape'}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">${S.land?'<rect x="7" y="3" width="10" height="18" rx="1"/>':'<rect x="3" y="7" width="18" height="10" rx="1"/>'}</svg></button><button type="button" data-opt="photo">Options</button></div>
+ <div class="sl1" id="rowS" role="group" aria-label="Photo size in inches">${Object.keys(GL()).map(k=>`<button class="chip" type="button" data-size="${k}" aria-pressed="${k===S.size}">${k}</button>`).join('')}</div></div>`;
+ $('rowB').scrollLeft=a;$('rowS').scrollLeft=z;if(!had)for(const i of['rowB','rowS']){const e=$(i),b=e.querySelector('[aria-pressed=true]');if(b)e.scrollLeft=b.offsetLeft-e.offsetLeft-60}
+ $('sheet').innerHTML=`<div class="stb" role="tablist">${[['photo','Photo'],['type','Kind, card'],['mount','Stand/Hang']].map(([k,l])=>`<button type="button" role="tab" data-opt="${k}" aria-selected="${k===FT}">${l}</button>`).join('')}<button type="button" data-shut="1" aria-label="Close">✕</button></div><div style="padding-top:12px">${FT==='type'?P.type()+WHITE():FT==='mount'?P.mount():P.photo().replace('<div class="mv"','<div class="mv" style="grid-template-columns:auto 1fr 1fr"><span>Zoom</span><button type="button" data-zb="-1" aria-label="Zoom out">−</button><button type="button" data-zb="1" aria-label="Zoom in">+</button></div><div class="mv"')}</div>`}
+const inside=()=>document.body.classList.add('in'),shutSheet=()=>document.body.classList.remove('opt');
+$('up').onclick=()=>{document.body.classList.remove('in');shutSheet()};
+for(const e of['stage','rows'])$(e).addEventListener('click',()=>{if(S.mode==='Frame')inside()});
+new ResizeObserver(()=>document.body.style.setProperty('--barh',document.querySelector('.bar').offsetHeight+'px')).observe(document.querySelector('.bar'));
+function draw(){document.body.classList.toggle('fm',S.mode==='Frame');if(S.mode==='Frame')return drawFrame();shutSheet();const T=S.mode==='Print'?['size','photo','paper']:S.mode==='Design'?['size','photo','details']:S.mode==='Gift'?['size','photo','text']:['size','photo','border'];const st=document.querySelector('.tab[data-t=size]');st.lastChild.textContent=S.mode==='Design'?'Type':S.mode==='Gift'?'Item':'Size';if(!T.includes(S.tab))S.tab=T[0];document.querySelectorAll('.tab').forEach(t=>{t.hidden=!T.includes(t.dataset.t);t.style.order=T.indexOf(t.dataset.t)});document.querySelector('.tabs').style.setProperty('--n',T.length);$('panel').innerHTML=S.mode==='Design'&&S.tab==='size'?DP.dtype():S.mode==='Gift'&&S.tab==='size'?DP.gtype():DP[S.tab]?DP[S.tab]():S.mode==='Frame'&&S.tab==='size'?P.size()+'<div style="margin-top:18px"></div>'+P.type():S.mode==='Frame'&&S.tab==='border'?P.border()+'<div style="margin-top:18px"></div>'+P.mount():S.mode==='Print'&&S.tab==='paper'?P.paper()+'<div style="margin-top:18px"></div>'+P.copies():P[S.tab]();document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===S.tab))}
 function syncSliders(){const z=$('z');if(z){z.value=Math.round(S.z*100);$('zv').textContent=Math.round(S.z*100)+'%'}}
 document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){S.tab=t.dataset.t;draw();img();if(scrollY>COL)scrollTo(0,COL)}};
-$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;$('toast').classList.remove('on');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
-  if(d.tsize)S.tsize=d.tsize;if(d.svc)S.svc=d.svc;if(d.dsize)S.dsize=d.dsize;if(d.dstyle)S.dstyle=d.dstyle;if(d.out)S.out=d.out;if(d.gift)S.gift=d.gift;if(d.gq)S.gq=Math.max(1,S.gq+(+d.gq));if(d.size)S.size=d.size;if(d.type)S.type=d.type;if(d.b)S.b=+d.b;if(d.mat)S.mat=+d.mat;if(d.mount)S.mount=d.mount;
+const pick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.shut)return shutSheet();if(d.opt){FT=d.opt;inside();document.body.classList.add('opt');draw();img();return}if(d.zb){S.z=clampZ(S.z+(+d.zb)*.15);img();saveWork();return}if(d.turn)S.land=!S.land;$('toast').classList.remove('on');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
+  if(d.tsize)S.tsize=d.tsize;if(d.svc)S.svc=d.svc;if(d.dsize)S.dsize=d.dsize;if(d.dstyle)S.dstyle=d.dstyle;if(d.out)S.out=d.out;if(d.gift)S.gift=d.gift;if(d.gq)S.gq=Math.max(1,S.gq+(+d.gq));if(d.size)S.size=d.size;if(d.type){S.type=d.type;if(S.mode==='Frame'&&GL()[S.size]==null)S.size=Object.keys(GL())[0]}if(d.b)S.b=+d.b;if(d.mat)S.mat=+d.mat;if(d.mount)S.mount=d.mount;
   if(d.mv){const [dx,dy]=d.mv.split(',').map(Number);S.x+=dx*win.clientWidth*.06;S.y+=dy*win.clientHeight*.06;img();saveWork();return}if(d.a==='rotL')S.rot=(S.rot-90)%360;if(d.a==='rotR')S.rot=(S.rot+90)%360;if(d.finish)S.finish=d.finish;if(d.pb)S.pb=d.pb;if(d.q)S.qty=Math.max(1,S.qty+(+d.q));if(d.a==='reset')Object.assign(S,{z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false});if(d.a==='creset')Object.assign(S,{bri:100,con:100,sat:100,warm:0,bw:false});if(d.bw)S.bw=!S.bw;if(d.adj){S.adj=d.adj;S.bw=false}if(d.a==='change')$('file').click();if(d.a==='startover')return startOver();
-  const sx=document.querySelector('.sw')?.scrollLeft||0;draw();const sw=document.querySelector('.sw');if(sw)sw.scrollLeft=sx;layout();saveWork()});
-$('panel').addEventListener('input',e=>{if(e.target.id==='z'){S.z=e.target.value/100;$('zv').textContent=e.target.value+'%'}if(e.target.id==='gtext'){S.gtext=e.target.value;layout();saveWork();return}if(e.target.id==='fnote'){S.fnote=e.target.value;saveWork();return}if(e.target.id==='dnote'){S.dnote=e.target.value;saveWork();return}const k=e.target.dataset.k;if(k){S[k]=+e.target.value;$('v_'+k).textContent=S[k]+(k==='warm'?'':'%')}img()});
+  const sx=document.querySelector('.sw')?.scrollLeft||0;draw();const sw=document.querySelector('.sw');if(sw)sw.scrollLeft=sx;layout();saveWork();if(d.mount&&S.mode==='Frame')shutSheet()};
+for(const i of['panel','rows','sheet'])$(i).addEventListener('click',pick);
+const typed=e=>{if(e.target.id==='z'){S.z=e.target.value/100;$('zv').textContent=e.target.value+'%'}if(e.target.id==='gtext'){S.gtext=e.target.value;layout();saveWork();return}if(e.target.id==='fnote'){S.fnote=e.target.value;saveWork();return}if(e.target.id==='dnote'){S.dnote=e.target.value;saveWork();return}const k=e.target.dataset.k;if(k){S[k]=+e.target.value;$('v_'+k).textContent=S[k]+(k==='warm'?'':'%')}img()};$('panel').addEventListener('input',typed);$('sheet').addEventListener('input',typed);
 $('file').onchange=e=>{usePhoto(e.target.files[0]);e.target.value=''};$('addph').onclick=()=>$('file').click();
 
 
-$('add').onclick=()=>{const miss=NEED[S.mode].find(([k])=>!pk(k));if(miss){S.tab=miss[1];draw();const el=miss[0]==='photo'?document.querySelector('[data-a=change]'):$('h_'+miss[0]);if(el){el.classList.add('need');const pb=pinEl.offsetHeight-COL;scrollTo({top:scrollY+el.getBoundingClientRect().top-pb-12,behavior:'smooth'})}const t=$('toast');t.textContent=(miss[0]==='photo'?'Please add ':'Please choose ')+miss[2]+' first';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600);return}addItem()};
+$('add').onclick=()=>{const miss=NEED[S.mode].find(([k])=>!pk(k));if(miss&&S.mode==='Frame'){const ph=miss[0]==='photo';if(ph)shutSheet();else{FT='mount';inside();document.body.classList.add('opt');draw();$('h_mount').classList.add('need')}const t=$('toast');t.textContent=ph?'Please touch the frame and add your photo first':'';t.classList.toggle('on',ph);clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600);return}
+ if(miss){S.tab=miss[1];draw();const el=miss[0]==='photo'?document.querySelector('[data-a=change]'):$('h_'+miss[0]);if(el){el.classList.add('need');const pb=pinEl.offsetHeight-COL;scrollTo({top:scrollY+el.getBoundingClientRect().top-pb-12,behavior:'smooth'})}const t=$('toast');t.textContent=(miss[0]==='photo'?'Please add ':'Please choose ')+miss[2]+' first';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600);return}addItem()};
 stage.addEventListener('click',e=>{const o=e.target.closest('[data-o]'),z=e.target.closest('[data-zb]');if(o){S.land=o.dataset.o==='l';layout()}if(z){S.z=clampZ(S.z+(+z.dataset.zb)*.15);img();syncSliders()}});
 document.querySelector('.mtabs').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);if(location.hash)history.replaceState(null,'',location.pathname)}};
 
@@ -409,9 +454,9 @@ addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));
 /* clear the photo and every choice, and forget the saved work on this phone (the basket stays) */
 function startOver(quiet){if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.file=null;CUR.url='';pic.removeAttribute('src');win.classList.remove('has');stage.classList.remove('hasph');
  const m=S.mode;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(S0)),{mode:m});Object.keys(PK).forEach(k=>delete PK[k]);
- clearTimeout(_sw);DB.del('work');draw();layout();if(quiet)return;scrollTo(0,0);const t=$('toast');t.textContent='Cleared. Add a new photo to start again.';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600)}
+ clearTimeout(_sw);DB.del('work');shutSheet();draw();layout();if(quiet)return;scrollTo(0,0);const t=$('toast');t.textContent='Cleared. Add a new photo to start again.';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600)}
 $('restart').onclick=()=>startOver();
-const usePhoto=f=>{if(f&&(f.type?f.type.startsWith('image/'):/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name))){if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.file=f;CUR.url=URL.createObjectURL(f);pic.src=CUR.url;win.classList.add('has');stage.classList.add('hasph');$('hint').style.opacity=1;setTimeout(()=>{$('hint').style.opacity=0},4000);Object.keys(NEED).forEach(m=>PK[m+':photo']=1);Object.assign(S,{z:1,x:0,y:0,rot:0});img();saveWork()}};
+const usePhoto=f=>{if(f&&(f.type?f.type.startsWith('image/'):/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name))){if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.file=f;CUR.url=URL.createObjectURL(f);pic.src=CUR.url;win.classList.add('has');stage.classList.add('hasph');$('hint').style.opacity=1;setTimeout(()=>{$('hint').style.opacity=0},4000);if(S.mode==='Frame')inside();Object.keys(NEED).forEach(m=>PK[m+':photo']=1);Object.assign(S,{z:1,x:0,y:0,rot:0});img();saveWork()}};
 stage.addEventListener('dragover',e=>{e.preventDefault();stage.classList.add('drop')});
 stage.addEventListener('dragleave',()=>stage.classList.remove('drop'));
 stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('drop');usePhoto(e.dataTransfer.files[0])});

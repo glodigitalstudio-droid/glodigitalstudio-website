@@ -99,3 +99,7 @@ The hourly photo deletion is not affected. The management app opens photos only 
 
 ## 28 Dec 2026 · phone page in the iPad's layout: tried and taken back
 Live for about an hour (PR 5), then taken back on the owner's word (voice, 2:05 PM): the way in, menus and first screen stay as before. Only the screen inside the frame maker is to change: frame as big as the phone allows, one sliding row of borders, one sliding row of sizes, no scrolling. That is being made on its own branch.
+
+## 28 Dec 2026 · frame maker with the big frame (live since 28 Dec 2026, 2:15 PM, owner: "This the one"; way back: branch `backup-2026-12-28-before-big-frame`)
+- Only the Frame screen of `m/index.html` (`body.fm`, `drawFrame`): the frame as large as the screen allows, below it one sliding row of borders and one of sizes, nothing to scroll up or down. The menus stand above it as before and step aside at the first touch (`body.in`); the arrow in the bar brings them back. Turning, photo tools, kind, white card and stand/hang are under Options; stand or hang is asked at "Add to basket". Print, Design, Gift and the basket are unchanged.
+- Test copy: `python3 -I tests/build-copy.py OUT`. Checks: `PW=<playwright> node tests/frame-maker.js OUT PHOTO.jpg`.
