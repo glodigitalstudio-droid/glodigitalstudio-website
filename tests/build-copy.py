@@ -17,7 +17,7 @@ h = (R/'m/index.html').read_text(encoding='utf8')
 h = re.sub(r'<link rel="preload"[^>]*supabase[^>]*>|<link rel="canonical"[^>]*>|<meta property="og:[^>]*>', '', h)
 h = re.sub(r'<script src="\.\./vendor/supabase\.js[^"]*"></script>', '<script src="fake.js"></script>', h)
 h = re.sub(r"const SB_URL='[^']*',SB_KEY='[^']*'", "const SB_URL='.',SB_KEY=''", h).replace("'/storage/v1/object/public/gallery/site/borders-out.json?t='+Math.floor(Date.now()/60000)", "'/out.json'")
-h = h.replace('../', '').replace('<title>GLO Digital', '<title>Test copy · GLO Digital')
+h = h.replace('../', '').replace('<title>GLO Digital', '<title>Test copy · GLO Digital').replace('</title>', '</title>\n<meta name="claude:search" content="Test copy of the GLO Digital online store: order frames and prints, see passport, NIC and visa photo details, book a time, questions and answers. Same layout as the shop iPad, white, sand and green. Nothing is sent.">', 1)
 h = h.replace('<div class="phone" id="builder">', '<div style="background:#EFE7D8;color:#1E3A34;font-size:13px;font-weight:700;text-align:center;padding:5px 8px">Test copy. Nothing is ordered or sent.</div>\n<div class="phone" id="builder">', 1)
 assert 'supabase.co' not in h and 'sb_publishable' not in h
 (O/'index.html').write_text(h, encoding='utf8'); (O/'out.json').write_text('{"out":[]}')
