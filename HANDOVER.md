@@ -104,3 +104,10 @@ Decided by the owner (voice, 28 Dec): the website sells frames and prints only; 
 - The wedding photos in `img/i/` are real couples; the owner said yes (28 Dec). Take one out if a couple objects.
 - Test copy: `python3 -I tests/build-copy.py OUT` (made-up server, nothing is sent). Checks: `PW=<playwright> node tests/order-page.js OUT`.
 - Way back: branch `backup-2026-12-28-before-phone-layout`.
+
+## 28 Dec 2026 · ordering by voice (branch `claude/order-by-voice`, TEST COPY, NOT live)
+Asked by the owner (voice, 28 Dec): the customer says what they want, Claude fills in the phone order page.
+- Page: `m/talk.js` (button, window, microphone), `GLOM.fill/page/add/ask` in `m/index.html`. The customer adds the photo, types name and address, and sends the order themselves. No price is spoken.
+- The phone itself hears and speaks (its browser's speech service, from Google or Apple), so there is no speech bill and the shop iPad's Microsoft hours are never touched. Where the browser cannot hear, the customer types or uses the keyboard's microphone.
+- Server: `sql/functions/store-talk` with `sql/store_talk.sql`: 20 answers a day for one phone number, 300 in all, stop at $1 a day. Numbers are kept only as a scrambled code. Checks: `node tests/store-talk.mjs`.
+- Going live, in this order, on the owner's yes: run `sql/store_talk.sql`, deploy `store-talk` with Verify JWT off, set the secret `STORE_TALK=on`, merge. Until the server says "on", the button is hidden. Before that: try the real Claude and a real iPhone and Android phone; add a line on it to `privacy/`.

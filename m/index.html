@@ -232,7 +232,7 @@ body.inbasket .bview{display:block}
 .lbl2{font-size:13px;font-weight:800;color:var(--mute);margin:8px 0 0;text-transform:uppercase;letter-spacing:.06em}
 .empty{color:var(--mute);margin:8px 0 16px}
 </style>
-<link rel="stylesheet" href="front.css?v=2">
+<link rel="stylesheet" href="front.css?v=3">
 </head>
 <body class="isfront">
 <div class="phone" id="builder">
@@ -611,6 +611,15 @@ async function start(){
 /* what the first screen (front.js) uses */
 const MD={frame:'Frame',print:'Print',design:'Design',gift:'Gift'};
 window.GLOM={delivery:delRange,
+ /* for ordering by voice (talk.js): what is on the page, and filling it in. Only what exists here is taken */
+ ask:async b=>{const {data,error}=await sb.functions.invoke('store-talk',{body:b});if(error)throw error;return data},
+ me:n=>{if(n){CO.name=n.name;CO.phone=n.phone;try{localStorage.setItem('glo.me',JSON.stringify({name:n.name,phone:n.phone,email:CO.email||''}))}catch(e){}}return{name:CO.name,phone:CO.phone}},
+ page:()=>({frames:Object.keys(GL()),prints:Object.keys(PRINT),borders:BORDERS.map(([c,n])=>c+' '+n),now:S.mode+': '+$('sumline').textContent,photo:!!CUR.file,items:BASKET.length}),
+ fill:d=>{const L=!Object.keys(d).length;if(L)return;CO.done=null;const m=d.item?MD[d.item]:/Frame|Print/.test(S.mode)?S.mode:'Frame';S.mode=m;if(d.kind)S.type=d.kind;
+  if(d.size){const T=m==='Print'?PRINT:GL(),k=[d.size,d.size.split('×').reverse().join('×')].find(x=>T[x]!=null);if(k)S.size=k}
+  const i=BORDERS.findIndex(x=>x[0]===d.border);if(i>=0){S.b=i;S.type='Glass'}if(d.white!=null)S.mat=d.white;if(d.mount){S.mount=d.mount;PK['Frame:mount']=1}if(d.land!=null)S.land=d.land;if(d.empty!=null)S.fill=d.empty?'Frame only':'Photo';if(d.copies)S.qty=d.copies;if(d.paper)S.finish=d.paper;
+  setMode(m);if(location.hash.slice(1).split('&')[0]!==m.toLowerCase())location.hash=m.toLowerCase();document.querySelector('#side [aria-pressed=true]')?.scrollIntoView({block:'nearest'})},
+ add:()=>$('add').click(),
  basket:()=>{openBasket()},
  open:(m,q)=>{CO.done=null;const z=q.get('z'),k=q.get('k'),g=q.get('g'),v=q.get('s');if(z)S.size=z;if(k&&['Glass','Duro','Canvas'].includes(k))S.type=k;if(g&&GIFTS[g])S.gift=g;if(v&&SVCS.includes(v))S.svc=v;setMode(MD[m])},
  started:start().catch(e=>console.warn(e))};
@@ -618,5 +627,6 @@ window.GLOM={delivery:delRange,
 
 </script>
 <script src="front.js?v=2"></script>
+<script src="talk.js?v=1"></script>
 </body>
 </html>
