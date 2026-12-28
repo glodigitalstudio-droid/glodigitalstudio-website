@@ -232,18 +232,16 @@ body.inbasket .bview{display:block}
 .lbl2{font-size:13px;font-weight:800;color:var(--mute);margin:8px 0 0;text-transform:uppercase;letter-spacing:.06em}
 .empty{color:var(--mute);margin:8px 0 16px}
 </style>
+<link rel="stylesheet" href="front.css?v=1">
 </head>
-<body>
+<body class="isfront">
 <div class="phone" id="builder">
   <div class="pin">
   <div class="top hd2">
-    <a class="logo" href="../?home#about" aria-label="GLO Digital, about us"><img class="wmimg" src="../img/glo-mark.svg" alt="GLO Digital"></a>
-    <div class="icons">
-      <a class="ic sm" href="../?home" aria-label="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
-      <a class="ic" href="../?home#search" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
-      <a class="ic bookb" href="../?home#book" aria-label="Book a sitting"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</a>
-      <a class="ic sm" href="../?home#help" aria-label="Help">?</a>
-    </div>
+    <a class="logo" href="#" aria-label="GLO Digital, first page"><img class="wmimg" src="../img/glo-mark.svg" alt="GLO Digital"></a>
+    <button type="button" class="bkk" id="bkk" aria-label="Go back">‹</button>
+    <a class="helpb" href="#help">Help</a>
+    <a class="ordb" href="#basket">My order<span class="bcount" id="bkn2"></span></a>
   </div>
   <nav class="mtabs" aria-label="Shop"><button type="button" data-mode="Frame" aria-selected="true">Frame</button><button type="button" data-mode="Print" aria-selected="false">Print</button><button type="button" data-mode="Design" aria-selected="false">Design</button><button type="button" data-mode="Gift" aria-selected="false">Gift</button></nav>
     <div class="stage" id="stage">
@@ -271,14 +269,16 @@ body.inbasket .bview{display:block}
     </div>
   </div>
 
+  <aside id="side"></aside>
   <div class="panel" id="panel"></div>
-  <section class="bview" id="bview" aria-label="Your basket"></section>
+  <main id="front"><p class="empty">Loading…</p></main>
+  <section class="bview" id="bview" aria-label="Your order"></section>
 </div>
 
 <div class="bar">
-  <a class="bask" href="#basket" aria-label="Basket" id="bkbtn"><span class="bcount" id="bkn"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></a>
+  <a class="bask" href="#basket" aria-label="Your order" id="bkbtn"><span class="bcount" id="bkn"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></a>
   <div class="sum"><b id="price"></b><span id="sumline"></span></div>
-  <button class="add" type="button" id="add">Add to basket</button>
+  <button class="add" type="button" id="add">Add to my order</button>
 </div>
 <input type="file" accept="image/*" class="file" id="file">
 <div class="toast" id="toast" role="status"></div>
@@ -292,13 +292,14 @@ let GLASS={'4×6':1500,'5×7':1800,'6×8':2000,'8×10':2800,'8×12':2800,'10×12
 let DURO={'4×6':1200,'5×7':1200,'6×8':1500,'8×10':1800,'8×12':2000,'10×12':2500,'10×15':2800,'12×15':3200,'12×18':4000};
 let BORDERS=[['SP19','Antique gold',.75],['SP13','Mahogany',.5],['SP45A','Black',.5],['SP45G','Gold',.5],['SP45W','White',.5],['SP61','Black ribbed',.5],['SP45B','Red',.5],['SP62','Dark wood',.5]];
 let PRINT={'4×6':200,'5×7':400,'6×8':400,'8×10':500,'8×12':500,'10×12':700,'10×15':800,'12×18':1000};
-const S={mode:'Frame',finish:'Glossy',pb:'No border',qty:1,tab:'size',size:'8×10',type:'Glass',b:0,mat:1,mount:'Hang',z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false,adj:'bri',land:false,svc:'Photo album',dsize:'8×12',dstyle:'Classic',out:'Print it',gift:'Photo mug',gtext:'',gq:1,tsize:'M',dnote:'',fnote:''};
+const S={mode:'Frame',finish:'Glossy',pb:'No border',qty:1,tab:'size',size:'8×12',type:'Glass',fill:'Photo',b:0,mat:1,mount:'Hang',z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false,adj:'bri',land:false,svc:'Photo album',dsize:'8×12',dstyle:'Classic',out:'Print it',gift:'Photo mug',gtext:'',gq:1,tsize:'M',dnote:'',fnote:''};
 const SVCS=['Photo album','Collage','Memorial photo','Invitation & cards','Photo restoration','Editing & retouch'];
 const GIFTS={'Photo mug':[null,[3.4,3.6]],'T-shirt':[null,[1,1.1]],'Calendar':[null,[8,11]],'Desk frame':[null,[5,7]],'Double-side frame':[3200,[5,7]]};let BULK=100;
 const dims=()=>S.mode==='Design'?S.dsize.split('×').map(Number):S.mode==='Gift'?GIFTS[S.gift][1]:S.size.split('×').map(Number);
-const PK={},pk=k=>!!PK[S.mode+':'+k];
+const PK={},pk=k=>k!=='photo'&&k!=='mount'||!!PK[S.mode+':'+k];/* what is shown is chosen, as on the counter iPad: only the photo and stand or hang are asked */
 const S0=JSON.parse(JSON.stringify(S));
 const NEED={Frame:[['size','size','a photo size'],['type','size','a frame type'],['photo','photo','your photo'],['mount','border','Stand or Hang']],Print:[['size','size','a print size'],['photo','photo','your photo'],['finish','paper','Glossy or Matte']],Design:[['svc','size','what to design'],['photo','photo','your photo']],Gift:[['gift','size','a gift'],['photo','photo','your photo']]};
+const fo=()=>S.mode==='Frame'&&S.fill==='Frame only';
 const fr=$('frame'),win=$('win'),pic=$('pic'),stage=$('stage');
 
 const pinEl=document.querySelector('.pin');let COL=0;
@@ -334,7 +335,7 @@ function fitPhoto(){const W=win.clientWidth,H=win.clientHeight,nw=pic.naturalWid
 /* the arrow buttons switch off when the photo has no more room that way */
 function moveBtns(mx,my){document.querySelectorAll('[data-mv]').forEach(b=>{const [dx,dy]=b.dataset.mv.split(',').map(Number);b.disabled=!CUR.url||(dx?mx-dx*S.x<1:my-dy*S.y<1)})}
 pic.addEventListener('load',()=>img());
-function img(){fitPhoto();pic.style.transform=`translate(calc(-50% + ${S.x}px), calc(-50% + ${S.y}px)) scale(${S.z}) rotate(${S.rot}deg)`;pic.style.filter=`brightness(${S.bri/100}) contrast(${S.con/100}) saturate(${S.sat/100}) sepia(${S.warm/100}) grayscale(${S.bw?1:0})`}
+function img(){win.classList.toggle('fo',fo());$('addph').innerHTML=fo()?'Frame only':'<b>＋</b>Add your photo';pic.style.visibility=fo()?'hidden':'';fitPhoto();pic.style.transform=`translate(calc(-50% + ${S.x}px), calc(-50% + ${S.y}px)) scale(${S.z}) rotate(${S.rot}deg)`;pic.style.filter=`brightness(${S.bri/100}) contrast(${S.con/100}) saturate(${S.sat/100}) sepia(${S.warm/100}) grayscale(${S.bw?1:0})`}
 function sum(){const p=priceNow();$('price').textContent=p==null?(S.mode==='Design'?'Price after proof':'Price on WhatsApp'):rs(p);$('sumline').textContent=lineNow()}
 /* pinch + drag on the photo */
 const pts=new Map();let st=null;
@@ -390,18 +391,29 @@ const P={
   <h3 style="margin-top:16px">Anything else? (optional)</h3><textarea class="gin" id="fnote" rows="2" maxlength="300" placeholder="e.g. please remove the date stamp">${esc(S.fnote)}</textarea>`
 };
 function matText(){const [w,h]=S.size.split('×').map(Number);return S.mat?`A ${S.mat}" white card goes around your photo. Your ${S.size} photo becomes about ${w+2*S.mat}×${h+2*S.mat} inches inside the frame.`:'No white card: the photo goes right up to the wooden border.'}
-function draw(){const T=S.mode==='Print'?['size','photo','paper']:S.mode==='Design'?['size','photo','details']:S.mode==='Gift'?['size','photo','text']:['size','photo','border'];const st=document.querySelector('.tab[data-t=size]');st.lastChild.textContent=S.mode==='Design'?'Type':S.mode==='Gift'?'Item':'Size';if(!T.includes(S.tab))S.tab=T[0];document.querySelectorAll('.tab').forEach(t=>{t.hidden=!T.includes(t.dataset.t);t.style.order=T.indexOf(t.dataset.t)});document.querySelector('.tabs').style.setProperty('--n',T.length);$('panel').innerHTML=S.mode==='Design'&&S.tab==='size'?DP.dtype():S.mode==='Gift'&&S.tab==='size'?DP.gtype():DP[S.tab]?DP[S.tab]():S.mode==='Frame'&&S.tab==='size'?P.size()+'<div style="margin-top:18px"></div>'+P.type():S.mode==='Frame'&&S.tab==='border'?P.border()+'<div style="margin-top:18px"></div>'+P.mount():S.mode==='Print'&&S.tab==='paper'?P.paper()+'<div style="margin-top:18px"></div>'+P.copies():P[S.tab]();document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===S.tab))}
+const orient=()=>`<div class="two">${[[0,'Portrait'],[1,'Landscape']].map(([v,l])=>`<button class="chip" type="button" data-land="${v}" aria-pressed="${!!v===S.land}">${l}</button>`).join('')}</div>`;
+const sizeBox=()=>`<h3 id="h_size">Size (inches)</h3><div class="sizes">${Object.keys(S.mode==='Print'?PRINT:GL()).map(k=>`<button class="chip" type="button" data-size="${k}" aria-pressed="${k===S.size}">${k}</button>`).join('')}</div>`;
+const strip=()=>S.type!=='Glass'?'':`<h3>Border</h3><div class="sw">${BORDERS.map(([c,n],i)=>`<button class="swb" type="button" data-b="${i}" aria-pressed="${i===S.b}" aria-label="${esc(c+' '+n)}"><i style="background-image:url(../borders/${c}-s.jpg)"></i>${c}</button>`).join('')}</div>`;
+const photoBox=()=>CUR.file?'<h3>Your photo</h3>'+P.photo():`<h3>Your photo</h3><button class="btn l" type="button" data-a="change" id="h_photo">＋ Add your photo</button>`;
+const PAGE={
+ Frame:()=>`<div class="onphone">${strip()}</div>${orient()}<h3>Kind</h3><div class="three">${['Glass','Duro','Canvas'].map(k=>`<button class="chip" type="button" data-type="${k}" aria-pressed="${k===S.type}">${k==='Glass'?'Glass frame':k}</button>`).join('')}</div>${sizeBox()}
+ ${S.type==='Glass'?`<h3>White space inside</h3><div class="sizes">${[[0,'None'],[1,'1 inch'],[2,'2 inch'],[3,'3 inch']].map(([v,l])=>`<button class="chip" type="button" data-mat="${v}" aria-pressed="${v===S.mat}">${l}</button>`).join('')}</div>`:''}
+ <h3>What goes in?</h3><div class="two">${['Photo','Frame only'].map(k=>`<button class="chip" type="button" data-fill="${k}" aria-pressed="${k===S.fill}">${k==='Photo'?'My photo':k}</button>`).join('')}</div>${fo()?'':photoBox()}${P.mount()}`,
+ Print:()=>orient()+sizeBox()+photoBox()+P.paper()+P.copies(),
+ Design:()=>DP.dtype()+photoBox()+DP.details(),
+ Gift:()=>DP.gtype()+photoBox()+DP.text()};
+function draw(){$('panel').innerHTML=PAGE[S.mode]();$('side').innerHTML=S.mode==='Frame'?strip():''}
 function syncSliders(){const z=$('z');if(z){z.value=Math.round(S.z*100);$('zv').textContent=Math.round(S.z*100)+'%'}}
 document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){S.tab=t.dataset.t;draw();img();if(scrollY>COL)scrollTo(0,COL)}};
-$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;$('toast').classList.remove('on');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
-  if(d.tsize)S.tsize=d.tsize;if(d.svc)S.svc=d.svc;if(d.dsize)S.dsize=d.dsize;if(d.dstyle)S.dstyle=d.dstyle;if(d.out)S.out=d.out;if(d.gift)S.gift=d.gift;if(d.gq)S.gq=Math.max(1,S.gq+(+d.gq));if(d.size)S.size=d.size;if(d.type)S.type=d.type;if(d.b)S.b=+d.b;if(d.mat)S.mat=+d.mat;if(d.mount)S.mount=d.mount;
+const pick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;$('toast').classList.remove('on');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
+  if(d.tsize)S.tsize=d.tsize;if(d.svc)S.svc=d.svc;if(d.dsize)S.dsize=d.dsize;if(d.dstyle)S.dstyle=d.dstyle;if(d.out)S.out=d.out;if(d.gift)S.gift=d.gift;if(d.gq)S.gq=Math.max(1,S.gq+(+d.gq));if(d.size)S.size=d.size;if(d.type){S.type=d.type;if(GL()[S.size]==null)S.size=Object.keys(GL())[0]}if(d.land)S.land=d.land==='1';if(d.fill)S.fill=d.fill;if(d.b)S.b=+d.b;if(d.mat)S.mat=+d.mat;if(d.mount)S.mount=d.mount;
   if(d.mv){const [dx,dy]=d.mv.split(',').map(Number);S.x+=dx*win.clientWidth*.06;S.y+=dy*win.clientHeight*.06;img();saveWork();return}if(d.a==='rotL')S.rot=(S.rot-90)%360;if(d.a==='rotR')S.rot=(S.rot+90)%360;if(d.finish)S.finish=d.finish;if(d.pb)S.pb=d.pb;if(d.q)S.qty=Math.max(1,S.qty+(+d.q));if(d.a==='reset')Object.assign(S,{z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false});if(d.a==='creset')Object.assign(S,{bri:100,con:100,sat:100,warm:0,bw:false});if(d.bw)S.bw=!S.bw;if(d.adj){S.adj=d.adj;S.bw=false}if(d.a==='change')$('file').click();if(d.a==='startover')return startOver();
-  const sx=document.querySelector('.sw')?.scrollLeft||0;draw();const sw=document.querySelector('.sw');if(sw)sw.scrollLeft=sx;layout();saveWork()});
+  const sx=document.querySelector('.sw')?.scrollLeft||0;draw();const sw=document.querySelector('.sw');if(sw)sw.scrollLeft=sx;layout();saveWork()};$('panel').addEventListener('click',pick);$('side').addEventListener('click',pick);
 $('panel').addEventListener('input',e=>{if(e.target.id==='z'){S.z=e.target.value/100;$('zv').textContent=e.target.value+'%'}if(e.target.id==='gtext'){S.gtext=e.target.value;layout();saveWork();return}if(e.target.id==='fnote'){S.fnote=e.target.value;saveWork();return}if(e.target.id==='dnote'){S.dnote=e.target.value;saveWork();return}const k=e.target.dataset.k;if(k){S[k]=+e.target.value;$('v_'+k).textContent=S[k]+(k==='warm'?'':'%')}img()});
 $('file').onchange=e=>{usePhoto(e.target.files[0]);e.target.value=''};$('addph').onclick=()=>$('file').click();
 
 
-$('add').onclick=()=>{const miss=NEED[S.mode].find(([k])=>!pk(k));if(miss){S.tab=miss[1];draw();const el=miss[0]==='photo'?document.querySelector('[data-a=change]'):$('h_'+miss[0]);if(el){el.classList.add('need');const pb=pinEl.offsetHeight-COL;scrollTo({top:scrollY+el.getBoundingClientRect().top-pb-12,behavior:'smooth'})}const t=$('toast');t.textContent=(miss[0]==='photo'?'Please add ':'Please choose ')+miss[2]+' first';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600);return}addItem()};
+$('add').onclick=()=>{const miss=NEED[S.mode].find(([k])=>!pk(k)&&!(k==='photo'&&fo()));if(miss){S.tab=miss[1];draw();const el=miss[0]==='photo'?$('h_photo'):$('h_'+miss[0]);if(el){el.classList.add('need');const pb=pinEl.offsetHeight-COL;scrollTo({top:scrollY+el.getBoundingClientRect().top-pb-12,behavior:'smooth'})}const t=$('toast');t.textContent=(miss[0]==='photo'?'Please add ':'Please choose ')+miss[2]+' first';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600);return}addItem()};
 stage.addEventListener('click',e=>{const o=e.target.closest('[data-o]'),z=e.target.closest('[data-zb]');if(o){S.land=o.dataset.o==='l';layout()}if(z){S.z=clampZ(S.z+(+z.dataset.zb)*.15);img();syncSliders()}});
 document.querySelector('.mtabs').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);if(location.hash)history.replaceState(null,'',location.pathname)}};
 
@@ -411,7 +423,7 @@ function startOver(quiet){if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.file=null;
  const m=S.mode;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(S0)),{mode:m});Object.keys(PK).forEach(k=>delete PK[k]);
  clearTimeout(_sw);DB.del('work');draw();layout();if(quiet)return;scrollTo(0,0);const t=$('toast');t.textContent='Cleared. Add a new photo to start again.';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),2600)}
 $('restart').onclick=()=>startOver();
-const usePhoto=f=>{if(f&&(f.type?f.type.startsWith('image/'):/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name))){if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.file=f;CUR.url=URL.createObjectURL(f);pic.src=CUR.url;win.classList.add('has');stage.classList.add('hasph');$('hint').style.opacity=1;setTimeout(()=>{$('hint').style.opacity=0},4000);Object.keys(NEED).forEach(m=>PK[m+':photo']=1);Object.assign(S,{z:1,x:0,y:0,rot:0});img();saveWork()}};
+const usePhoto=f=>{if(f&&(f.type?f.type.startsWith('image/'):/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name))){if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.file=f;CUR.url=URL.createObjectURL(f);pic.src=CUR.url;win.classList.add('has');stage.classList.add('hasph');$('hint').style.opacity=1;setTimeout(()=>{$('hint').style.opacity=0},4000);Object.keys(NEED).forEach(m=>PK[m+':photo']=1);Object.assign(S,{z:1,x:0,y:0,rot:0});S.fill='Photo';draw();img();saveWork()}};
 stage.addEventListener('dragover',e=>{e.preventDefault();stage.classList.add('drop')});
 stage.addEventListener('dragleave',()=>stage.classList.remove('drop'));
 stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('drop');usePhoto(e.dataTransfer.files[0])});
@@ -438,7 +450,7 @@ const DB=(()=>{let p=null;const db=()=>p||(p=new Promise((res,rej)=>{if(!window.
  return{get:k=>tx('readonly',s=>s.get(k)).catch(()=>null),put:(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>{}),del:k=>tx('readwrite',s=>s.delete(k)).catch(()=>{})}})();
 const saveBasket=()=>{DB.put('basket',BASKET);try{localStorage.setItem('glo.m.count',String(BASKET.length))}catch(e){}showCount()};
 let _sw=0;function saveWork(){clearTimeout(_sw);_sw=setTimeout(()=>DB.put('work',{S:JSON.parse(JSON.stringify(S)),PK:{...PK},file:CUR.file}),600)}
-function showCount(){$('bkn').textContent=BASKET.length||''}
+function showCount(){$('bkn').textContent=$('bkn2').textContent=BASKET.length||''}
 
 /* prices */
 const GL=()=>S.type==='Duro'?DURO:GLASS;
@@ -450,7 +462,7 @@ function priceNow(){
 const MATS=['None','1 inch','2 inch','3 inch'];
 function editsText(){return[S.bri!==100&&'light '+S.bri+'%',S.con!==100&&'contrast '+S.con+'%',S.sat!==100&&'colour '+S.sat+'%',S.warm&&'warmth '+S.warm,S.bw&&'black & white',S.z!==1&&'zoom '+Math.round(S.z*100)+'%',(S.x||S.y)&&'moved '+[S.x&&Math.abs(Math.round(S.x/(S.vw||1)*100))+'% '+(S.x>0?'right':'left'),S.y&&Math.abs(Math.round(S.y/(S.vh||1)*100))+'% '+(S.y>0?'down':'up')].filter(Boolean).join(' '),S.rot&&'rotated '+S.rot+'°'].filter(Boolean).join(', ')}
 function lineNow(){
- if(S.mode==='Frame')return[S.size,S.land?'Landscape':'Portrait',S.type,S.type==='Glass'?BORDERS[S.b][0]:null,S.type==='Glass'&&S.mat?MATS[S.mat]+' card':null,pk('mount')?S.mount:null].filter(Boolean).join(' · ');
+ if(S.mode==='Frame')return[S.size,S.land?'Landscape':'Portrait',S.type,S.type==='Glass'?BORDERS[S.b][0]:null,S.type==='Glass'&&S.mat?MATS[S.mat]+' card':null,pk('mount')?S.mount:null,fo()?'Frame only':null].filter(Boolean).join(' · ');
  if(S.mode==='Print')return[S.qty+' × '+S.size,S.finish,S.pb].join(' · ');
  if(S.mode==='Design')return[S.svc,S.dsize,S.dstyle,S.out].join(' · ');
  return[S.gq+' × '+S.gift,S.gift==='T-shirt'?'size '+S.tsize:null,S.gtext?'“'+S.gtext+'”':null].filter(Boolean).join(' · ')}
@@ -481,16 +493,16 @@ function bake(longIn){return new Promise(res=>{
 
 /* add to basket */
 async function addItem(){
- const thumb=await bake(2).catch(()=>null);
+ const thumb=fo()?null:await bake(2).catch(()=>null);
  const [w,h]=S.mode==='Frame'||S.mode==='Print'?S.size.split('×').map(Number):[6,6];
  const it={id:Date.now().toString(36),mode:S.mode,line:lineNow(),p:priceNow(),thumb,files:[]};
- const ed=editsText();
+ const ed=fo()?'':editsText();
  if(S.mode==='Frame'){
   const look=ed?await bake(Math.min(8,Math.max(w,h))):null;
   it.title=S.type+(S.type==='Canvas'?' ':' frame ')+S.size+'"';it.lead=S.type==='Duro'?1:2;
-  it.files=[{blob:CUR.file,name:CUR.file.name}];if(look)it.files.push({blob:look,name:'how-it-should-look.jpg'});
+  it.files=fo()?[]:[{blob:CUR.file,name:CUR.file.name}];if(look)it.files.push({blob:look,name:'how-it-should-look.jpg'});
   if(S.type==='Canvas')it.spec={type:'design',service:'Canvas print',style:S.land?'Landscape':'Portrait',dsize:S.size,out:'Print it',note:[S.mount,ed&&'edits: '+ed,S.fnote].filter(Boolean).join(' · ')};
-  else it.spec={type:'frame',kind:S.type,size:S.size,custom:false,land:S.land,border:S.type==='Glass'?BORDERS[S.b][0]:'',mat:S.type==='Glass'?MATS[S.mat]:'None',fill:'Photo',note:[S.mount==='Stand'?'STAND at the back':'HANG (hook at the back)',S.fnote].filter(Boolean).join(' · '),edits:ed};
+  else it.spec={type:'frame',kind:S.type,size:S.size,custom:false,land:S.land,border:S.type==='Glass'?BORDERS[S.b][0]:'',mat:S.type==='Glass'?MATS[S.mat]:'None',fill:S.fill||'Photo',note:[S.mount==='Stand'?'STAND at the back':'HANG (hook at the back)',S.fnote].filter(Boolean).join(' · '),edits:ed};
  }else if(S.mode==='Print'){
   const b=await bake(Math.max(w,h));it.title=S.size+'" prints';it.lead=0;
   it.files=[{blob:b||CUR.file,name:(b?'edited-':'')+CUR.file.name.replace(/\.[^.]+$/,'')+'.jpg',qty:S.qty}];
@@ -502,8 +514,7 @@ async function addItem(){
   const b=await bake(8);it.title=S.gift;it.lead=2;it.files=[{blob:b||CUR.file,name:'gift-'+CUR.file.name.replace(/\.[^.]+$/,'')+'.jpg'}];
   it.spec={type:'gift',gift:S.gift,qty:S.gq,text:S.gtext,tcol:'',tplace:'',pcol:'',tsize:S.gift==='T-shirt'?S.tsize:''};
  }
- BASKET.push(it);saveBasket();
- const t=$('toast');t.innerHTML='Added to basket <a href="#basket">View basket →</a>';t.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('on'),3200);
+ BASKET.push(it);saveBasket();location.hash='basket';/* the order opens by itself, as on the iPad */
 }
 
 /* basket + checkout */
@@ -522,10 +533,10 @@ function renderBasket(){
   <p class="lbl2">What happens next</p>
   <ol class="next"><li>We WhatsApp you on <b>${esc(D0.phone)}</b> with the bank details.</li><li>Pay by bank transfer and send us the slip. We start as soon as the payment shows.</li><li>${col?'We message you when it is ready to collect at GLO, 118A Galle Road, Wellawatte.':'We confirm the address and the '+esc(D0.ride)+' charge'+(delRange()?' (usually '+delRange()+')':'')+', then send it to you.'}</li></ol>
   <p>Keep your order number <b>${esc(D0.no)}</b>. You can check how it is going any time with Track my order.</p></div>
-  <div class="co" style="margin-top:14px"><a class="btn w" href="https://wa.me/94776960118?text=${encodeURIComponent(wt)}" target="_blank" rel="noopener">Send my order to WhatsApp</a><a class="btn g" href="../track/?no=${encodeURIComponent(D0.no)}">Track my order</a><button class="btn l" type="button" data-go="Frame">Frame another photo</button><a class="btn l" href="../?home">Back to the home page</a></div>`;return}
- if(!BASKET.length){v.innerHTML=`<h2>Your basket</h2><p class="empty">Your basket is empty.</p><div class="co"><button class="btn g" type="button" data-go="Frame">Frame a photo</button><button class="btn l" type="button" data-go="Print">Print photos</button></div>`;return}
+  <div class="co" style="margin-top:14px"><a class="btn w" href="https://wa.me/94776960118?text=${encodeURIComponent(wt)}" target="_blank" rel="noopener">Send my order to WhatsApp</a><a class="btn g" href="../track/?no=${encodeURIComponent(D0.no)}">Track my order</a><a class="btn l" href="#">Order something else</a></div>`;return}
+ if(!BASKET.length){v.innerHTML=`<h2>Your order</h2><p class="empty">Nothing here yet. Touch what you need.</p><div class="co"><a class="btn g" href="#">See everything</a></div>`;return}
  const T=totals(),D=dayList();if(CO.day>=D.length)CO.day=0;
- v.innerHTML=`<h2>Your basket</h2>${BASKET.map((x,i)=>`<div class="bi">${x.thumb?`<img src="${thumbUrl(x)}" alt="">`:'<span class="nim"></span>'}<div><b>${esc(x.title)}</b><small>${esc(x.line)}</small><button class="rm" type="button" data-rm="${i}">Remove</button></div><span class="pr">${x.p==null?'Quote':rs(x.p)}</span></div>`).join('')}
+ v.innerHTML=`<h2>Your order</h2>${BASKET.map((x,i)=>`<div class="bi">${x.thumb?`<img src="${thumbUrl(x)}" alt="">`:'<span class="nim"></span>'}<div><b>${esc(x.title)}</b><small>${esc(x.line)}</small><button class="rm" type="button" data-rm="${i}">Remove</button></div><span class="pr">${x.p==null?'Quote':rs(x.p)}</span></div>`).join('')}
  <div class="tot"><span>Total<small>${BASKET.length} item${BASKET.length>1?'s':''}${T.pct?' · '+T.pct+'% off frames':T.nF&&T.nF<3?' · add '+(3-T.nF)+' more frame'+(3-T.nF>1?'s':'')+' to save 5%':''}${T.quotes?' · '+T.quotes+' priced on WhatsApp':''}</small></span><span>${rs(T.tot)}${T.quotes?' +':''}</span></div>
  <p class="explain" style="margin:0 0 6px">${CO.get==='Collect at GLO'?'Collect free at GLO'+(delRange()?', or delivery usually '+delRange():'')+'.':'+ delivery'+(delRange()?', usually '+delRange():', charge confirmed before sending')+'.'}</p>
  <div class="co">
@@ -545,7 +556,7 @@ function renderBasket(){
   <button class="btn g" type="button" id="placeBtn" ${CO.sending?'disabled':''}>${CO.sending?esc(CO.sendMsg||'Sending…'):'Place order · '+rs(T.tot)+(T.quotes?' + quotes':'')+(CO.get==='Collect at GLO'?'':' + delivery')}</button>
   <p class="explain" style="margin:0">You pay by bank transfer. We WhatsApp you the bank details after you order.</p>
   <p class="explain legal" style="margin:0">By ordering you agree to our <a href="../refunds/">cancelling and refund rules</a>. See <a href="../privacy/">how we look after your photos and details</a>.</p>
-  <button class="btn l" type="button" data-go="Frame">Add something else</button>
+  <a class="btn l" href="#">Add another item</a>
  </div>`}
 function openBasket(){$('toast').classList.remove('on');document.body.classList.add('inbasket');document.querySelectorAll('.mtabs [data-mode]').forEach(b=>b.setAttribute('aria-selected','false'));renderBasket();scrollTo(0,0)}
 $('bview').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -580,7 +591,7 @@ async function place(){
   BASKET=[];saveBasket();startOver(true);CO.done={no:r.no,line,phone:CO.phone.trim(),name:CO.name.trim(),get:CO.get,ride:CO.ride};renderBasket();scrollTo(0,0);
  }catch(e){console.warn(e);CO.sending=false;setErr('The connection dropped while sending. Please check your internet and press Place order again.')}
 }
-$('bkbtn').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#basket');openBasket()});
+
 
 /* start: prices and borders from the studio, saved work, then the page */
 async function start(){
@@ -595,18 +606,20 @@ async function start(){
  const sb_=await DB.get('basket');if(Array.isArray(sb_))BASKET=sb_;saveBasket();
  const wk=await DB.get('work');
  if(wk&&wk.S){Object.assign(S,wk.S);Object.assign(PK,wk.PK||{});if(S.b>=BORDERS.length)S.b=0;if(wk.file){CUR.file=wk.file;CUR.url=URL.createObjectURL(wk.file);pic.src=CUR.url;win.classList.add('has');stage.classList.add('hasph')}}
- const M={frame:'Frame',print:'Print',prints:'Print',design:'Design',gift:'Gift'};
- if(M[hm]){S.mode=M[hm];if(hp.get('g')&&GIFTS[hp.get('g')]){S.gift=hp.get('g');PK['Gift:gift']=1}if(hp.get('k')&&['Glass','Duro','Canvas'].includes(hp.get('k'))){S.type=hp.get('k');PK['Frame:type']=1}if(hp.get('s')&&SVCS.includes(hp.get('s'))){S.svc=hp.get('s');PK['Design:svc']=1}}
- if(S.mode==='Print'&&!PRINT[S.size])S.size=PRINT['8×10']!=null?'8×10':Object.keys(PRINT)[0];
- if(S.mode==='Frame'&&GL()[S.size]==null)S.size=GLASS['8×10']!=null?'8×10':Object.keys(GLASS)[0];
- draw();layout();
- if(hm==='basket')openBasket();
+ draw();showCount();
 }
-addEventListener('hashchange',()=>{if(location.hash==='#basket')openBasket()});
-
-start();
+/* what the first screen (front.js) uses */
+const MD={frame:'Frame',print:'Print',design:'Design',gift:'Gift'};
+window.GLOM={esc,rs,rpc,info:()=>INFO,prices:()=>({glass:GLASS,duro:DURO,print:PRINT}),delivery:delRange,
+ me:n=>{if(n){CO.name=n.name;CO.phone=n.phone;try{localStorage.setItem('glo.me',JSON.stringify({name:n.name,phone:n.phone,email:CO.email||''}))}catch(e){}}return{name:CO.name,phone:CO.phone}},
+ remember:x=>{try{const L=JSON.parse(localStorage.getItem('glo.orders')||'[]');L.unshift({ts:Date.now(),...x});localStorage.setItem('glo.orders',JSON.stringify(L.slice(0,30)))}catch(e){}},
+ basket:()=>{openBasket()},
+ open:(m,q)=>{CO.done=null;const z=q.get('z'),k=q.get('k'),g=q.get('g'),v=q.get('s');if(z)S.size=z;if(k&&['Glass','Duro','Canvas'].includes(k))S.type=k;if(g&&GIFTS[g])S.gift=g;if(v&&SVCS.includes(v))S.svc=v;setMode(MD[m])},
+ started:start().catch(e=>console.warn(e))};
 }
 
 </script>
+<script src="rules.js?v=1"></script>
+<script src="front.js?v=1"></script>
 </body>
 </html>

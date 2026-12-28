@@ -96,3 +96,11 @@ The hourly photo deletion is not affected. The management app opens photos only 
 **Speed**, measured with Lighthouse on a local copy with a simulated slow phone, without the live database: phone shop 81 of 100, main content after 4.5 s (Google's target is 2.5 s); phone home page about 70, with a layout shift of 0.125 (target 0.1). Most of the wait is that the page is drawn only after its scripts and prices load. Not fixed yet.
 
 **Tests.** Full orders on iPhone 13 size and on a computer, with stand-ins for the database (no real order). Not yet tried on a real iPhone.
+
+## 28 Dec 2026 · the counter iPad's layout on the store (branch `claude/same-ordering`, NOT live)
+Asked by Vasanth: the same layout and order of steps as the shop iPad, in the store's own white, sand and green.
+- `m/` is the whole page, for phone and computer: `m/front.js` + `m/front.css` (first screen, Passport, NIC, Visa, booking, Help with questions and answers) and `m/index.html` (Frames, Prints, Design, Gifts, the order). Nothing changed in the server functions, OG- numbers, `web.token` or status names.
+- `m/rules.js`, `m/flags/` and most of `img/i/` are copies from `candidcineframe/glo-studio`, folder `ipad/`: change both. On the passport picture the government emblem is replaced by a plain globe (emblems are for the kiosk only).
+- New: a frame without a photo ("Frame only"), which the server already accepts.
+- Test copy: `python3 -I tests/build-copy.py OUT` (made-up server, nothing is sent). Checks: `PW=<playwright> node tests/order-page.js OUT`. Pictures: `tests/pictures/`.
+- Before going live: `index.html` still opens the old page on computers; only phones go to `m/`, and to `#frame`. Decide with the owner, then send everybody to `m/`. `phone-home.js` and `main.js` still link the old way. The Rs 1,000 for passport and visa photos stands in `m/front.js` (`PASS`), not from the price list. The wedding photos show real couples: ask the owner first.
