@@ -29,7 +29,7 @@ The logo is redrawn as a sharp drawing, same design, without the gold corner. Ne
 - Photo uploads go to the public bucket `web-orders` under `t/<24 random chars>/`. Anyone can upload images there (50 MB each); nobody can list the bucket. The anon role has no access to `public.docs` at all.
 
 ## Open items
-- Delivery charge (Uber/PickMe): waiting for GLO's usual lowest and highest cost. Fill in `delivery.json` (see 23 Dec below).
+- Delivery charge: settled 28 Dec 2026 (owner): GLO books the Uber or PickMe, the customer pays for it. No price range is shown; `delivery.json` stays empty.
 - Gift prices other than the double-side frame: the counter estimates on WhatsApp.
 - About story text and real photos: still to decide (a short neutral line is in `main.js`, `story`).
 - Size groups Small/Medium/Large: as in the design, not yet confirmed.
@@ -78,7 +78,7 @@ The logo is redrawn as a sharp drawing, same design, without the gold corner. Ne
 - `sql/glo_photo_cleanup.sql` + Edge Function `photo-cleanup`: hourly job deletes order photos that are due. Only touches the `web-orders` bucket.
 
 ## 23 Dec 2026 · store gaps (live since 23 Dec 2026, with Vasanth's yes)
-**Delivery price.** `delivery.json` holds the usual lowest and highest charge in rupees, for example `{ "from": 400, "to": 900 }` (made-up numbers). Both the computer and the phone page read it. It shows under the basket total, beside the address box, on the order button ("+ delivery"), in the thank-you steps and in Help. While it is `null` the pages say the charge is confirmed before sending. To change the price, change only this file.
+**Delivery price.** `delivery.json` holds the usual lowest and highest charge in rupees, for example `{ "from": 400, "to": 900 }` (made-up numbers). Both the computer and the phone page read it. It shows under the basket total, beside the address box, on the order button ("+ delivery"), in the thank-you steps and in Help. While it is `null` (as decided on 28 Dec 2026) the pages say that GLO books the ride, the customer pays for it, and hears the charge before sending. To change the price, change only this file.
 
 **Private photos.** The `web-orders` storage is private. `files/` asks the Edge Function `order-photos` (`sql/functions/order-photos`) with the order's token and gets addresses that work for 15 minutes. Whoever has the whole `files/#token` link can still open that page, so it stays in the order notes only. How it went live, in this order:
 1. Deploy `order-photos` with `verify_jwt` off (the token is the check).
