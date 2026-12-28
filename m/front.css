@@ -10,29 +10,17 @@ body:not(.isfront) .bkk,body.sub .bkk{display:block}
 #front{display:none;padding:14px 14px 40px}
 body.isfront #front{display:block}
 body.isfront .stage,body.isfront #side,body.isfront .panel,body.isfront .bview,body.isfront .bar{display:none!important}
-.five{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.five a{grid-column:span 2}.five a:nth-child(n+4){grid-column:span 3}
-.five a,.tiles a{display:flex;flex-direction:column;border:2px solid var(--green);border-radius:16px;overflow:hidden;background:var(--green);color:#fff;text-decoration:none;text-align:center}
-.five i{display:block;height:92px;background:#E9DDC3 center/cover}
-.five b{padding:11px 2px;font-size:16px;font-weight:800}
-.five a[aria-current]{outline:3px solid var(--accent);outline-offset:1px}
+.five{display:grid;gap:14px}
+.five a{display:flex;flex-direction:column;border:2px solid var(--green);border-radius:16px;overflow:hidden;background:var(--green);color:#fff;text-decoration:none;text-align:center}
+.five i{display:block;height:min(24vh,220px);background:#E9DDC3 center/cover}
+.five b{padding:13px 2px;font-size:20px;font-weight:800}
 #front h2{font-size:18px;margin:20px 0 10px;line-height:1.25}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tiles i{height:76px;background:#fff;display:flex;align-items:center;justify-content:center}
-.tiles img{max-height:48px;max-width:74%;border-radius:4px;box-shadow:0 2px 6px rgba(31,43,39,.25)}
-.tiles b{padding:8px 4px 0;font-size:14px;line-height:1.2}.tiles span{font-size:12.5px;padding:2px 4px 9px}
-.more{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .more a,.qa summary{border:1.5px solid #E2D7C3;border-radius:14px;padding:12px 14px;font-weight:700;text-decoration:none;color:var(--ink);min-height:48px;font-size:15px}
 .gv{display:grid;gap:14px;margin-top:16px}
 .gv .bx{background:var(--tint);border-radius:18px;padding:16px}
 .gv h2{margin:0 0 8px!important}.gv ol,.gv ul{margin:0;padding-left:20px}.gv li{margin:5px 0}.gv p{margin:8px 0 0}
-.gv .pr{float:right;font-weight:800;font-size:20px}
-.gv dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}.gv dt{color:var(--mute)}.gv dd{margin:0;font-weight:700}
-.gv .src{font-size:13px;color:var(--mute)}
 .acts{display:grid;gap:8px;margin-top:14px}
-.gv input,.gv select{width:100%;font:inherit;font-size:16px;border:1.5px solid #E2D7C3;border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);min-height:48px}
-.gv label{display:block;font-size:13px;font-weight:800;color:var(--mute);margin-top:10px}
-.gv label :is(input,select){margin-top:4px;font-weight:600}
 .qa{display:grid;gap:8px}.qa p{margin:0;padding:10px 14px 4px}
 .hours{color:var(--mute);font-size:14px;margin:18px 0 0;text-align:center}
 /* the order page: everything on one page, the picture stays in sight, as on the iPad */
@@ -41,17 +29,22 @@ body.isfront .stage,body.isfront #side,body.isfront .panel,body.isfront .bview,b
 .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .two .chip,.three .chip,.sizes .chip{padding:8px 4px;text-align:center}
 .panel .chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.panel .chip[aria-pressed=true] small{color:#fff}
-.panel .sw,#side .sw{grid-template-rows:auto;grid-auto-columns:104px}
 .swb i{height:34px}.swb[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--accent)}
 .win.fo .ph{pointer-events:none}
+/* the borders stand in a list on the left, beside the picture, on the phone as on the computer (owner, 28 Dec 2026) */
 #side{display:none}
+#side .sw{display:grid;grid-template:none/1fr;grid-auto-flow:row;grid-auto-columns:auto;gap:8px;overflow:visible;margin:0;padding:0 0 8px}
+#side h3{margin:0 0 8px;font-size:15px;color:#6B5A2E}
+@media(max-width:899.9px){
+ body.hasside:not(.isfront):not(.inbasket) #side{display:block;position:absolute;left:0;bottom:0;width:92px;height:var(--sh);overflow-y:auto;overscroll-behavior:contain;padding:8px 6px 0 10px;background:#fff}
+ body.hasside .stage{height:var(--sh);margin-left:92px}
+ body{--sh:min(42vh,400px)}
+ @supports(height:1svh){body{--sh:min(42svh,400px)}}
+}
 @media(min-width:900px){
  .phone{max-width:1180px}
  body{background:#fff}
- .five{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.five a,.five a:nth-child(n+4){grid-column:auto}
- .five i{height:150px}.five b{font-size:20px;padding:13px}
- .tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.tiles i{height:104px}.tiles img{max-height:70px}
- .more{grid-template-columns:repeat(4,1fr)}
+ .five{grid-template-columns:1fr 1fr;gap:20px}.five i{height:300px}.five b{font-size:24px}
  #front{padding:18px 20px 60px}
  .gv{grid-template-columns:1fr 1fr;align-items:start}.gv .full{grid-column:1/-1}
  .qa{grid-template-columns:1fr 1fr;align-items:start}
@@ -62,8 +55,5 @@ body.isfront .stage,body.isfront #side,body.isfront .panel,body.isfront .bview,b
  body:not(.isfront):not(.inbasket) #side{display:block;grid-column:1;grid-row:2;overflow-y:auto;padding:14px 8px 110px 14px}
  body:not(.isfront):not(.inbasket) .stage{grid-column:2;grid-row:2;height:auto;margin:14px 8px 90px;border-radius:18px;padding:24px}
  body:not(.isfront):not(.inbasket) .panel{grid-column:3;grid-row:2;overflow-y:auto;padding:14px 14px 110px}
- #side .sw{display:grid;grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:auto;overflow:visible;margin:0;padding:0 0 8px}
- #side h3{margin:0 0 8px;font-size:15px;color:#6B5A2E}
- .panel .onphone{display:none}
  .bar{width:min(1180px,100%)}.bar .sum{text-align:right}
 }

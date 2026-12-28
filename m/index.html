@@ -232,7 +232,7 @@ body.inbasket .bview{display:block}
 .lbl2{font-size:13px;font-weight:800;color:var(--mute);margin:8px 0 0;text-transform:uppercase;letter-spacing:.06em}
 .empty{color:var(--mute);margin:8px 0 16px}
 </style>
-<link rel="stylesheet" href="front.css?v=1">
+<link rel="stylesheet" href="front.css?v=2">
 </head>
 <body class="isfront">
 <div class="phone" id="builder">
@@ -256,6 +256,7 @@ body.inbasket .bview{display:block}
       <div class="orient" role="group" aria-label="Portrait or landscape"><button type="button" data-o="p" aria-pressed="true" aria-label="Turn to portrait" title="Portrait"><i class="op"></i></button><button type="button" data-o="l" aria-pressed="false" aria-label="Turn to landscape" title="Landscape"><i class="ol"></i></button></div>
       <div class="zbtn"><button type="button" data-zb="-1" aria-label="Zoom out">−</button><button type="button" data-zb="1" aria-label="Zoom in">+</button></div>
     </div>
+    <aside id="side" aria-label="Borders"></aside>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-t="photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Photo</button>
       <button class="tab" role="tab" aria-selected="false" data-t="size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 15v5h-5M4 4l7 7M20 20l-7-7"/></svg>Size</button>
@@ -269,7 +270,6 @@ body.inbasket .bview{display:block}
     </div>
   </div>
 
-  <aside id="side"></aside>
   <div class="panel" id="panel"></div>
   <main id="front"><p class="empty">Loading…</p></main>
   <section class="bview" id="bview" aria-label="Your order"></section>
@@ -396,19 +396,19 @@ const sizeBox=()=>`<h3 id="h_size">Size (inches)</h3><div class="sizes">${Object
 const strip=()=>S.type!=='Glass'?'':`<h3>Border</h3><div class="sw">${BORDERS.map(([c,n],i)=>`<button class="swb" type="button" data-b="${i}" aria-pressed="${i===S.b}" aria-label="${esc(c+' '+n)}"><i style="background-image:url(../borders/${c}-s.jpg)"></i>${c}</button>`).join('')}</div>`;
 const photoBox=()=>CUR.file?'<h3>Your photo</h3>'+P.photo():`<h3>Your photo</h3><button class="btn l" type="button" data-a="change" id="h_photo">＋ Add your photo</button>`;
 const PAGE={
- Frame:()=>`<div class="onphone">${strip()}</div>${orient()}<h3>Kind</h3><div class="three">${['Glass','Duro','Canvas'].map(k=>`<button class="chip" type="button" data-type="${k}" aria-pressed="${k===S.type}">${k==='Glass'?'Glass frame':k}</button>`).join('')}</div>${sizeBox()}
+ Frame:()=>`${sizeBox()}<div style="margin-top:12px">${orient()}</div><h3>Kind</h3><div class="three">${['Glass','Duro','Canvas'].map(k=>`<button class="chip" type="button" data-type="${k}" aria-pressed="${k===S.type}">${k==='Glass'?'Glass frame':k}</button>`).join('')}</div>
  ${S.type==='Glass'?`<h3>White space inside</h3><div class="sizes">${[[0,'None'],[1,'1 inch'],[2,'2 inch'],[3,'3 inch']].map(([v,l])=>`<button class="chip" type="button" data-mat="${v}" aria-pressed="${v===S.mat}">${l}</button>`).join('')}</div>`:''}
  <h3>What goes in?</h3><div class="two">${['Photo','Frame only'].map(k=>`<button class="chip" type="button" data-fill="${k}" aria-pressed="${k===S.fill}">${k==='Photo'?'My photo':k}</button>`).join('')}</div>${fo()?'':photoBox()}${P.mount()}`,
- Print:()=>orient()+sizeBox()+photoBox()+P.paper()+P.copies(),
+ Print:()=>sizeBox()+'<div style="margin-top:12px">'+orient()+'</div>'+photoBox()+P.paper()+P.copies(),
  Design:()=>DP.dtype()+photoBox()+DP.details(),
  Gift:()=>DP.gtype()+photoBox()+DP.text()};
-function draw(){$('panel').innerHTML=PAGE[S.mode]();$('side').innerHTML=S.mode==='Frame'?strip():''}
+function draw(){$('panel').innerHTML=PAGE[S.mode]();const b=S.mode==='Frame'?strip():'';$('side').innerHTML=b;document.body.classList.toggle('hasside',!!b)}
 function syncSliders(){const z=$('z');if(z){z.value=Math.round(S.z*100);$('zv').textContent=Math.round(S.z*100)+'%'}}
 document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){S.tab=t.dataset.t;draw();img();if(scrollY>COL)scrollTo(0,COL)}};
 const pick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;$('toast').classList.remove('on');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
   if(d.tsize)S.tsize=d.tsize;if(d.svc)S.svc=d.svc;if(d.dsize)S.dsize=d.dsize;if(d.dstyle)S.dstyle=d.dstyle;if(d.out)S.out=d.out;if(d.gift)S.gift=d.gift;if(d.gq)S.gq=Math.max(1,S.gq+(+d.gq));if(d.size)S.size=d.size;if(d.type){S.type=d.type;if(GL()[S.size]==null)S.size=Object.keys(GL())[0]}if(d.land)S.land=d.land==='1';if(d.fill)S.fill=d.fill;if(d.b)S.b=+d.b;if(d.mat)S.mat=+d.mat;if(d.mount)S.mount=d.mount;
   if(d.mv){const [dx,dy]=d.mv.split(',').map(Number);S.x+=dx*win.clientWidth*.06;S.y+=dy*win.clientHeight*.06;img();saveWork();return}if(d.a==='rotL')S.rot=(S.rot-90)%360;if(d.a==='rotR')S.rot=(S.rot+90)%360;if(d.finish)S.finish=d.finish;if(d.pb)S.pb=d.pb;if(d.q)S.qty=Math.max(1,S.qty+(+d.q));if(d.a==='reset')Object.assign(S,{z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false});if(d.a==='creset')Object.assign(S,{bri:100,con:100,sat:100,warm:0,bw:false});if(d.bw)S.bw=!S.bw;if(d.adj){S.adj=d.adj;S.bw=false}if(d.a==='change')$('file').click();if(d.a==='startover')return startOver();
-  const sx=document.querySelector('.sw')?.scrollLeft||0;draw();const sw=document.querySelector('.sw');if(sw)sw.scrollLeft=sx;layout();saveWork()};$('panel').addEventListener('click',pick);$('side').addEventListener('click',pick);
+  const y=$('side').scrollTop;draw();$('side').scrollTop=y;layout();saveWork()};$('panel').addEventListener('click',pick);$('side').addEventListener('click',pick);
 $('panel').addEventListener('input',e=>{if(e.target.id==='z'){S.z=e.target.value/100;$('zv').textContent=e.target.value+'%'}if(e.target.id==='gtext'){S.gtext=e.target.value;layout();saveWork();return}if(e.target.id==='fnote'){S.fnote=e.target.value;saveWork();return}if(e.target.id==='dnote'){S.dnote=e.target.value;saveWork();return}const k=e.target.dataset.k;if(k){S[k]=+e.target.value;$('v_'+k).textContent=S[k]+(k==='warm'?'':'%')}img()});
 $('file').onchange=e=>{usePhoto(e.target.files[0]);e.target.value=''};$('addph').onclick=()=>$('file').click();
 
@@ -610,16 +610,13 @@ async function start(){
 }
 /* what the first screen (front.js) uses */
 const MD={frame:'Frame',print:'Print',design:'Design',gift:'Gift'};
-window.GLOM={esc,rs,rpc,info:()=>INFO,prices:()=>({glass:GLASS,duro:DURO,print:PRINT}),delivery:delRange,
- me:n=>{if(n){CO.name=n.name;CO.phone=n.phone;try{localStorage.setItem('glo.me',JSON.stringify({name:n.name,phone:n.phone,email:CO.email||''}))}catch(e){}}return{name:CO.name,phone:CO.phone}},
- remember:x=>{try{const L=JSON.parse(localStorage.getItem('glo.orders')||'[]');L.unshift({ts:Date.now(),...x});localStorage.setItem('glo.orders',JSON.stringify(L.slice(0,30)))}catch(e){}},
+window.GLOM={delivery:delRange,
  basket:()=>{openBasket()},
  open:(m,q)=>{CO.done=null;const z=q.get('z'),k=q.get('k'),g=q.get('g'),v=q.get('s');if(z)S.size=z;if(k&&['Glass','Duro','Canvas'].includes(k))S.type=k;if(g&&GIFTS[g])S.gift=g;if(v&&SVCS.includes(v))S.svc=v;setMode(MD[m])},
  started:start().catch(e=>console.warn(e))};
 }
 
 </script>
-<script src="rules.js?v=1"></script>
-<script src="front.js?v=1"></script>
+<script src="front.js?v=2"></script>
 </body>
 </html>

@@ -97,10 +97,10 @@ The hourly photo deletion is not affected. The management app opens photos only 
 
 **Tests.** Full orders on iPhone 13 size and on a computer, with stand-ins for the database (no real order). Not yet tried on a real iPhone.
 
-## 28 Dec 2026 · the counter iPad's layout on the store (branch `claude/same-ordering`, NOT live)
-Asked by Vasanth: the same layout and order of steps as the shop iPad, in the store's own white, sand and green.
-- `m/` is the whole page, for phone and computer: `m/front.js` + `m/front.css` (first screen, Passport, NIC, Visa, booking, Help with questions and answers) and `m/index.html` (Frames, Prints, Design, Gifts, the order). Nothing changed in the server functions, OG- numbers, `web.token` or status names.
-- `m/rules.js`, `m/flags/` and most of `img/i/` are copies from `candidcineframe/glo-studio`, folder `ipad/`: change both. On the passport picture the government emblem is replaced by a plain globe (emblems are for the kiosk only).
-- New: a frame without a photo ("Frame only"), which the server already accepts.
-- Test copy: `python3 -I tests/build-copy.py OUT` (made-up server, nothing is sent). Checks: `PW=<playwright> node tests/order-page.js OUT`. Pictures: `tests/pictures/`.
-- Before going live: `index.html` still opens the old page on computers; only phones go to `m/`, and to `#frame`. Decide with the owner, then send everybody to `m/`. `phone-home.js` and `main.js` still link the old way. The Rs 1,000 for passport and visa photos stands in `m/front.js` (`PASS`), not from the price list. The wedding photos show real couples: ask the owner first.
+## 28 Dec 2026 · phone order page in the counter iPad's layout (live since 28 Dec 2026, owner: "all the merging, everything, please do it yourself")
+Decided by the owner (voice, 28 Dec): the website sells frames and prints only; passport, NIC, visa and sittings are done at the studio. Only the phone changes; the computer keeps the page it had (`index.html`).
+- `m/front.js` + `m/front.css`: first screen (Frames, Prints), Help with questions and answers. `m/index.html`: the order page. The borders stand in a list on the left of the picture (`#side`), size comes first under it. The photo and Stand/Hang are asked, everything else shown counts as chosen. Album design and gifts have no button there; old links `m/#design` and `m/#gift` still open them.
+- Nothing changed in the server functions, OG- numbers, `web.token` or status names. New: a frame without a photo ("Frame only"), which the server already accepted.
+- The wedding photos in `img/i/` are real couples; the owner said yes (28 Dec). Take one out if a couple objects.
+- Test copy: `python3 -I tests/build-copy.py OUT` (made-up server, nothing is sent). Checks: `PW=<playwright> node tests/order-page.js OUT`.
+- Way back: branch `backup-2026-12-28-before-phone-layout`.
