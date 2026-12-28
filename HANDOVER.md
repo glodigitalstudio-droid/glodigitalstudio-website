@@ -97,10 +97,5 @@ The hourly photo deletion is not affected. The management app opens photos only 
 
 **Tests.** Full orders on iPhone 13 size and on a computer, with stand-ins for the database (no real order). Not yet tried on a real iPhone.
 
-## 28 Dec 2026 · phone order page in the counter iPad's layout (live since 28 Dec 2026, owner: "all the merging, everything, please do it yourself")
-Decided by the owner (voice, 28 Dec): the website sells frames and prints only; passport, NIC, visa and sittings are done at the studio. Only the phone changes; the computer keeps the page it had (`index.html`).
-- `m/front.js` + `m/front.css`: first screen (Frames, Prints), Help with questions and answers. `m/index.html`: the order page. The borders stand in a list on the left of the picture (`#side`), size comes first under it. The photo and Stand/Hang are asked, everything else shown counts as chosen. Album design and gifts have no button there; old links `m/#design` and `m/#gift` still open them.
-- Nothing changed in the server functions, OG- numbers, `web.token` or status names. New: a frame without a photo ("Frame only"), which the server already accepted.
-- The wedding photos in `img/i/` are real couples; the owner said yes (28 Dec). Take one out if a couple objects.
-- Test copy: `python3 -I tests/build-copy.py OUT` (made-up server, nothing is sent). Checks: `PW=<playwright> node tests/order-page.js OUT`.
-- Way back: branch `backup-2026-12-28-before-phone-layout`.
+## 28 Dec 2026 · phone page in the iPad's layout: tried and taken back
+Live for about an hour (PR 5), then taken back on the owner's word (voice, 2:05 PM): the way in, menus and first screen stay as before. Only the screen inside the frame maker is to change: frame as big as the phone allows, one sliding row of borders, one sliding row of sizes, no scrolling. That is being made on its own branch.
