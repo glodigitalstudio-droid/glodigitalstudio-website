@@ -45,9 +45,16 @@
     { q: 'How do I track my order?', a: 'Open Track my order (top of the page, or in My profile) and type your order number and phone number. It shows if we got your payment, if it is ready, and when to collect.' },
     { q: 'Do you keep my photos?', a: 'Only until you have your order. At checkout you choose: we delete them as soon as you get your order, or one week after. Please keep your own copy safe.' },
     { q: 'How long do you keep a finished frame?', a: 'Please collect it within two months of the ready date.' },
-    { q: 'Can you fix an old, torn photo?', a: 'Yes. Send it under Design, Photo restoration, and we reply with the price and the time.' },
-    { q: 'Do you take NIC photos?', a: 'Yes, at the studio. We are a government authorised studio. Just walk in; NIC photos are not booked online.' },
-    { q: 'Can I get a refund?', a: 'You can cancel for a full refund before we start work, but not after. If we are late or make a mistake, we refund within 3 working days.' }
+    { q: 'Can you fix an old, torn photo?', a: 'Yes. Send it under Design, Photo restoration. The price depends on the damage, so we look at the photo and tell you. It usually takes one day. We use AI to help with the repair, and we send you a preview first. Please check the face before we print.' },
+    { q: 'Do you take NIC photos?', a: 'Yes, at the studio. We are a government authorised studio. Just walk in; NIC photos are not booked online. It usually takes about 5 minutes, or longer when the government system is slow. We send the photo directly, get the approval and give you the printout for the Grama Niladhari.' },
+    { q: 'Can I get a refund?', a: 'You can cancel for a full refund before we start work, but not after. If we are late or make a mistake, we refund within 3 working days.' },
+    // from the owner's shop answers (glo-studio, ipad/talk-core.js, ANSWERS, 29 Dec 2026)
+    { q: 'What do I bring for an NIC or Sri Lankan passport photo?', a: 'Nothing. We send a form to your WhatsApp for you to fill and send back. If you can’t fill it, tell our photographer the details and we fill it for you. For a child’s passport, we also need a parent or guardian and their phone number.' },
+    { q: 'Can I get a digital copy of my NIC or Sri Lankan passport photo?', a: 'That photo goes straight to the government system and we do not save it. For a digital copy we take a new photo, as a separate item.' },
+    { q: 'Glass or Duro, which is better?', a: 'Glass looks classy, is best for bigger frames, and you can change the photo later. Duro is simple, costs a little less and is good for small sizes. In Duro the photo is pasted, so it can’t be changed, and moisture can harm it.' },
+    { q: 'Which frame size should I choose?', a: 'For one person, head to toe: 8×12 or 10×15. For a close portrait: 8×10, 10×12 or 12×15. For a group with many faces, bigger is better. For a table or cupboard: up to 8×12.' },
+    { q: 'Is lamination included in the frame price?', a: 'Yes, always. The price is the same if your photo is laminated already.' },
+    { q: 'You took my photo before. Can I get it again?', a: 'If it was within about a month, ask us and we will check if we still have it. After that we can print from your digital copy, or take a new photo.' }
   ];
 
   // The "What we make" showcase: it rolls by itself; each card opens in one tap.

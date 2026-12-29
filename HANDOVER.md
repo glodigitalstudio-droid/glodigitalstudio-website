@@ -112,3 +112,6 @@ Asked by the owner (voice, 28 Dec): the customer says what they want, Claude fil
 - Server: `sql/functions/store-talk` with `sql/store_talk.sql`: 20 answers a day for one phone number, 300 in all, stop at $1 a day. Numbers are kept only as a scrambled code. Checks: `node tests/store-talk.mjs`.
 - `sql/store_talk.sql` was run and `store-talk` deployed (Verify JWT off) on 28 Dec 2026. To switch it off: set the secret `STORE_TALK` to `off`; the button then hides by itself.
 - Tried with the real Claude, typed words, no order sent: 5 answers cost 4.4 US cents, 3 to 5 seconds each. Not yet tried by voice on a real iPhone or Android phone.
+
+## 29 Dec 2026 · the owner's shop answers
+The owner's general answers (glo-studio, `ipad/talk-core.js`, `ANSWERS`) stand in Help (`FAQ` in `main.js`) and, for frames, in what Claude is told (`store-talk/core.mjs`). Counter-only rules and Tamil stay on the iPad. Never give rent or staff pay as a reason for a price. Change an answer in both places. Way back: branch `backup-2026-12-29-before-shop-answers`.
