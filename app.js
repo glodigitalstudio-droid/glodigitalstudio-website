@@ -40,7 +40,7 @@
       fetch('borders/list.json').then(r => r.json()).catch(() => []),
       fetch('delivery.json').then(r => r.json()).catch(() => ({})),
       DC.define('Art', window.GLOArt, 'tpl/Art.html?v=2'),
-      DC.define('Builder', window.GLOBuilder, 'tpl/Builder.html?v=7'),
+      DC.define('Builder', window.GLOBuilder, 'tpl/Builder.html?v=8'),
       DC.define('Main', window.GLOMain, 'tpl/Main.html?v=9')
     ]);
     GLO.info = info || {};
@@ -51,7 +51,7 @@
     DC.mount('Main', app, {});
     // borders that are out of stock today (set in the Glo Studio app)
     fetch(URL0 + '/storage/v1/object/public/gallery/site/borders-out.json?t=' + Math.floor(Date.now() / 60000))
-      .then(r => r.ok ? r.json() : null).then(d => { if (d && Array.isArray(d.out)) { GLO.bordersOut = d.out; GLO.bordDays = d; (GLO.borders || []).forEach(b => { if ((d.w || {})[b.code]) b.w = String(d.w[b.code]); }); GLO.builder && GLO.builder.update(); } }).catch(() => {});
+      .then(r => r.ok ? r.json() : null).then(d => { if (d && Array.isArray(d.out)) { GLO.bordersOut = d.out; GLO.bordDays = d; GLO.borders = BDAYS.list(d, GLO.borders || []); GLO.builder && GLO.builder.update(); } }).catch(() => {});
   }
   start().catch(e => { console.error(e); document.getElementById('app').innerHTML = '<p class="loading">Sorry, the page did not load. Please refresh, or WhatsApp us on 077 696 0118.</p>'; });
 })();

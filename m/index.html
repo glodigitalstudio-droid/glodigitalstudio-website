@@ -328,7 +328,7 @@ body.fm.talking:not(.inbasket) #rows,body.talking .bar{display:none}
 <input type="file" accept="image/*" class="file" id="file">
 <div class="toast" id="toast" role="status"></div>
 
-<script src="../border-days.js?v=1"></script>
+<script src="../border-days.js?v=2"></script>
 <script src="../vendor/supabase.js?v=2.120.0"></script>
 <script>
 
@@ -360,7 +360,7 @@ function layout(){
   const bw=Math.max(6,bin*k);fr.style.setProperty('--bw',bw+'px');
   const inset=(fg?bw:0)+mat*k;
   Object.assign(win.style,{left:inset+'px',top:inset+'px',right:inset+'px',bottom:inset+'px'});
-  const W=tw*k,H=th*k,url=`url(../borders/${BORDERS[S.b][0]}-s.jpg)`;
+  const W=tw*k,H=th*k,url=`url(${SI(BORDERS[S.b][0])})`;
   const ms=[[W,'none',1],[H,`translateY(${H}px) rotate(-90deg)`,.92],[H,`translateX(${W}px) rotate(90deg)`,1.06],[W,`translate(${W}px,${H}px) rotate(180deg)`,.85]];
   ms.forEach(([len,t,br],i)=>{const m=$('m'+(i+1));m.style.width=len+'px';m.style.transform=t;m.style.backgroundImage=url;m.style.filter=`brightness(${br})`});
   fr.className='frame '+(S.mode==='Print'||S.mode==='Design'?'print':S.mode==='Gift'?'print gift g-'+S.gift.split(' ')[S.gift.split(' ').length-1].toLowerCase()+(S.gift.startsWith('Double')?' g-double':''):(S.type==='Glass'?'':S.type.toLowerCase()));
@@ -426,7 +426,7 @@ const P={
   <p class="explain">This is the size of your photo. The border and the frame go around it.</p>`,
  type:()=>`<h3 id="h_type">Frame type</h3><div class="row">${[['Glass','Wooden frame, glass front'],['Duro','Board, no glass, light'],['Canvas','Stretched canvas, no glass']].map(([k,d])=>`<button class="chip big" type="button" data-type="${k}" aria-pressed="${k===S.type&&pk('type')}">${k}<small>${d}</small></button>`).join('')}</div>`,
  border:()=>S.type!=='Glass'?`<h3>Border</h3><p class="explain">${S.type} frames have no wooden border. Pick Glass in the Size tab to choose a wooden border.</p>`:
-  `<h3>Frame border · swipe for all ${BORDERS.length}</h3><div class="sw">${BORDERS.map(([c,n],i)=>`<button class="swb" type="button" data-b="${i}" aria-pressed="${i===S.b}"><i style="background-image:url(../borders/${c}-s.jpg)"></i>${c}</button>`).join('')}</div>
+  `<h3>Frame border · swipe for all ${BORDERS.length}</h3><div class="sw">${BORDERS.map(([c,n],i)=>`<button class="swb" type="button" data-b="${i}" aria-pressed="${i===S.b}"><i style="background-image:url(${SI(c)})"></i>${c}</button>`).join('')}</div>
   <h3 style="margin-top:16px">White border card</h3><div class="row">${[[0,'None'],[1,'1"'],[2,'2"'],[3,'3"']].map(([v,l])=>`<button class="chip" type="button" data-mat="${v}" aria-pressed="${v===S.mat}">${l}</button>`).join('')}</div>
   <p class="explain" id="matx">${matText()}</p>`,
  mount:()=>`<h3 id="h_mount">Stand or hang?</h3><div class="mnt">
@@ -441,7 +441,7 @@ let FT='photo';
 const BIG=()=>S.mode==='Frame'||S.mode==='Print';
 /* above the sizes: the borders for a frame; paper, white edge and copies for a print */
 const ROW1=()=>'<button type="button" data-talk="1" aria-label="Order by voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak</button>'+(S.mode==='Print'?`<button class="chip" type="button" data-q="-1" aria-label="One copy less">−</button><span class="qn" aria-live="polite"><b>${S.qty}</b> ${S.qty===1?'copy':'copies'}</span><button class="chip" type="button" data-q="1" aria-label="One copy more">+</button>${['Glossy','Matte'].map(k=>`<button class="chip" type="button" data-finish="${k}" aria-pressed="${k===S.finish}">${k}</button>`).join('')}<button class="chip" type="button" data-pb="${S.pb==='White border'?'No border':'White border'}" aria-pressed="${S.pb==='White border'}">White border</button>`:
- S.type==='Glass'?BORDERS.map(([c,n],i)=>`<button class="swb" type="button" data-b="${i}" aria-pressed="${i===S.b}" aria-label="${esc(c+' '+n)}"><i style="background-image:url(../borders/${c}-s.jpg)"></i>${c}</button>`).join(''):`<button class="chip" type="button" data-type="Glass">${S.type} has no wooden border. Choose a wooden frame</button>`);
+ S.type==='Glass'?BORDERS.map(([c,n],i)=>`<button class="swb" type="button" data-b="${i}" aria-pressed="${i===S.b}" aria-label="${esc(c+' '+n)}"><i style="background-image:url(${SI(c)})"></i>${c}</button>`).join(''):`<button class="chip" type="button" data-type="Glass">${S.type} has no wooden border. Choose a wooden frame</button>`);
 const WHITE=()=>S.type!=='Glass'?'':`<h3>White card around the photo</h3><div class="row">${[[0,'None'],[1,'1"'],[2,'2"'],[3,'3"']].map(([v,l])=>`<button class="chip" type="button" data-mat="${v}" aria-pressed="${v===S.mat}">${l}</button>`).join('')}</div>`;
 let RM='';
 function drawFrame(){const pr=S.mode==='Print';PK['Frame:size']=PK['Frame:type']=PK['Print:size']=PK['Print:finish']=1;if(pr)FT='photo';/* what is shown is chosen; the photo and stand or hang are asked */
@@ -459,7 +459,7 @@ function draw(){document.body.classList.toggle('fm',BIG());if(BIG())return drawF
 function syncSliders(){const z=$('z');if(z){z.value=Math.round(S.z*100);$('zv').textContent=Math.round(S.z*100)+'%'}}
 document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){S.tab=t.dataset.t;draw();img();if(scrollY>COL)scrollTo(0,COL)}};
 const pick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.shut)return shutSheet();if(d.cond){const t=$('toast');t.textContent='Conditions apply: our staff check that the frame is there and confirm the day with you. If it is not, we offer you another border.';t.classList.add('on','long');clearTimeout(window._tt);window._tt=setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.classList.remove('long'),300)},5200);return}if(d.opt){FT=d.opt;inside();document.body.classList.add('opt');draw();img();return}if(d.zb){S.z=clampZ(S.z+(+d.zb)*.15);img();saveWork();return}if(d.turn)S.land=!S.land;$('toast').classList.remove('on','long');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
+  if(d.shut)return shutSheet();if(d.cond){const t=$('toast');t.textContent='Conditions apply: '+(BD_.cond||'our staff check that the frame is there and confirm the day with you. If it is not, we offer you another border.');t.classList.add('on','long');clearTimeout(window._tt);window._tt=setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.classList.remove('long'),300)},5200);return}if(d.opt){FT=d.opt;inside();document.body.classList.add('opt');draw();img();return}if(d.zb){S.z=clampZ(S.z+(+d.zb)*.15);img();saveWork();return}if(d.turn)S.land=!S.land;$('toast').classList.remove('on','long');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
   if(d.tsize)S.tsize=d.tsize;if(d.svc)S.svc=d.svc;if(d.dsize)S.dsize=d.dsize;if(d.dstyle)S.dstyle=d.dstyle;if(d.out)S.out=d.out;if(d.gift)S.gift=d.gift;if(d.gq)S.gq=Math.max(1,S.gq+(+d.gq));if(d.size)S.size=d.size;if(d.type){S.type=d.type;if(S.mode==='Frame'&&GL()[S.size]==null)S.size=Object.keys(GL())[0]}if(d.b)S.b=+d.b;if(d.mat)S.mat=+d.mat;if(d.mount)S.mount=d.mount;
   if(d.mv){const [dx,dy]=d.mv.split(',').map(Number);S.x+=dx*win.clientWidth*.06;S.y+=dy*win.clientHeight*.06;img();saveWork();return}if(d.a==='rotL')S.rot=(S.rot-90)%360;if(d.a==='rotR')S.rot=(S.rot+90)%360;if(d.finish)S.finish=d.finish;if(d.pb)S.pb=d.pb;if(d.q)S.qty=Math.max(1,S.qty+(+d.q));if(d.a==='reset')Object.assign(S,{z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false});if(d.a==='creset')Object.assign(S,{bri:100,con:100,sat:100,warm:0,bw:false});if(d.bw)S.bw=!S.bw;if(d.adj){S.adj=d.adj;S.bw=false}if(d.a==='change')$('file').click();if(d.a==='startover')return startOver();
   const sx=document.querySelector('.sw')?.scrollLeft||0;draw();const sw=document.querySelector('.sw');if(sw)sw.scrollLeft=sx;layout();saveWork();if(d.mount&&S.mode==='Frame')shutSheet()};
@@ -518,9 +518,9 @@ function priceNow(){
 const MATS=['None','1 inch','2 inch','3 inch'];
 function editsText(){return[S.bri!==100&&'light '+S.bri+'%',S.con!==100&&'contrast '+S.con+'%',S.sat!==100&&'colour '+S.sat+'%',S.warm&&'warmth '+S.warm,S.bw&&'black & white',S.z!==1&&'zoom '+Math.round(S.z*100)+'%',(S.x||S.y)&&'moved '+[S.x&&Math.abs(Math.round(S.x/(S.vw||1)*100))+'% '+(S.x>0?'right':'left'),S.y&&Math.abs(Math.round(S.y/(S.vh||1)*100))+'% '+(S.y>0?'down':'up')].filter(Boolean).join(' '),S.rot&&'rotated '+S.rot+'°'].filter(Boolean).join(', ')}
 /* how many days the chosen frame takes (border-days.js; the numbers come from GLO Books). BD_ = what GLO Books published */
-let BD_={};const daysNow=()=>S.type==='Glass'?BDAYS.of(BD_,BORDERS[S.b][0],S.size):S.type==='Duro'?1:null,dayT=n=>n==null?'Usually 1 to 2 days':n===1?'Ready in 1 day':'Ready in '+n+' days';
+let BD_={};const SI=c=>BDAYS.img(BD_,c,'s','../borders/'+c+'-s.jpg'),daysNow=()=>S.type==='Glass'?BDAYS.of(BD_,BORDERS[S.b][0],S.size):S.type==='Duro'?1:null,dayT=n=>n==null?'Usually 1 to 2 days':n===1?'Ready in 1 day':'Ready in '+n+' days';
 const DAYL=()=>{const n=daysNow(),L=BORDERS.map(([c,n,w])=>({c,n,w})),[a,b]=S.size.split('×').map(Number),lim=Math.max(.75,Math.min(a,b)*.2),Q=S.type==='Glass'&&(n==null||n>1)?BDAYS.quicker(BD_,L.filter(x=>x.w<=lim||x.c===BORDERS[S.b][0]),BORDERS[S.b][0],S.size,1)[0]:null;
- return`<div class="dl"><button type="button" data-cond="1"><b${n===1?' class="q"':''}>${dayT(n)}</b> <u>conditions apply</u></button>${Q?`<button type="button" class="dq" data-b="${L.findIndex(x=>x.c===Q.c)}" aria-label="Choose ${esc(Q.c+' '+Q.n)}, ready in 1 day">1 day: <i style="background-image:url(../borders/${Q.c}-s.jpg)"></i>${Q.c}</button>`:''}</div>`};
+ return`<div class="dl"><button type="button" data-cond="1"><b${n===1?' class="q"':''}>${dayT(n)}</b> <u>conditions apply</u></button>${Q?`<button type="button" class="dq" data-b="${L.findIndex(x=>x.c===Q.c)}" aria-label="Choose ${esc(Q.c+' '+Q.n)}, ready in 1 day">1 day: <i style="background-image:url(${SI(Q.c)})"></i>${Q.c}</button>`:''}</div>`};
 function lineNow(){
  if(S.mode==='Frame')return[S.size,S.land?'Landscape':'Portrait',S.type,S.type==='Glass'?BORDERS[S.b][0]:null,S.type==='Glass'&&S.mat?MATS[S.mat]+' card':null,pk('mount')?S.mount:null].filter(Boolean).join(' · ');
  if(S.mode==='Print')return[S.qty+' × '+S.size,S.finish,S.pb].join(' · ');
@@ -662,8 +662,8 @@ async function start(){
  GLASS=pickO(INFO.glass,GLASS);DURO=pickO(INFO.duro,DURO);
  const PP=pickO(INFO.prints,PRINT),PS=['4×6','5×7','6×8','8×10','8×12','10×12','10×15','12×18','16×20','20×30'];PRINT={};PS.forEach(k=>{if(PP[k]!=null)PRINT[k]=PP[k]});
  BULK=INFO.bulk46||BULK;if(INFO.double)GIFTS['Double-side frame'][0]=INFO.double;
- let out=[];try{const r=await fetch(SB_URL+'/storage/v1/object/public/gallery/site/borders-out.json?t='+Math.floor(Date.now()/60000));if(r.ok){const d=await r.json();if(d&&Array.isArray(d.out)){out=d.out;BD_=d}}}catch(e){}
- const L=(bl||[]).filter(b=>!b.out&&!out.includes(b.code)).map(b=>[b.code,b.name||b.code,Number((BD_.w||{})[b.code]||b.w||0)]).filter(b=>b[2]>0);if(L.length)BORDERS=L;
+ try{const r=await fetch(SB_URL+'/storage/v1/object/public/gallery/site/borders-out.json?t='+Math.floor(Date.now()/60000));if(r.ok){const d=await r.json();if(d&&Array.isArray(d.out))BD_=d}}catch(e){}
+ const L=BDAYS.list(BD_,bl||[]).map(b=>[b.code,b.name||b.code,+b.w]);if(L.length)BORDERS=L;
  const sb_=await DB.get('basket');if(Array.isArray(sb_))BASKET=sb_;saveBasket();
  const wk=await DB.get('work');
  if(wk&&wk.S){Object.assign(S,wk.S);Object.assign(PK,wk.PK||{});if(S.b>=BORDERS.length)S.b=0;if(wk.file){CUR.file=wk.file;CUR.url=URL.createObjectURL(wk.file);pic.src=CUR.url;win.classList.add('has');stage.classList.add('hasph')}}

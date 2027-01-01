@@ -120,3 +120,6 @@ The owner's general answers (glo-studio, `ipad/talk-core.js`, `ANSWERS`) stand i
 Asked by the owner (voice, 1 Jan): whoever picks a border sees how many days the frame takes. The numbers come from GLO Books (Border catalogue) in `borders-out.json`; the rule is `border-days.js`, the same file as in glo-studio: change both. Phone: line above the borders (`DAYL`), computer: above the price. "Conditions apply", and a border that is ready in 1 day is offered when the chosen one is not. Borders without a width stay hidden until it is typed in GLO Books.
 - The order sends `days`. `setup-border-days.sql` (glo-studio) was run first on the live database; without it the server moves a one-day frame to two days. `store-talk` was deployed again (more borders, the days).
 - Checks: `tests/border-days.js`, `tests/frame-maker.js`, `tests/store-talk.mjs`.
+
+## 1 Jan 2027 · own borders and delivery days (NOT live, branch `claude/border-own`)
+The borders are `borders/list.json` with the owner's changes from `borders-out.json` (`BDAYS.list`), pictures with `BDAYS.img`, own words for "conditions apply" in `cond`. Go live after glo-studio.
