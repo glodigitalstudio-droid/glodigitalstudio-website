@@ -223,7 +223,7 @@
         isFrame: s.mode === 'frame', isPrints: s.mode === 'prints', isDesign: s.mode === 'design',
         toDesign: () => this.setState({ mode:'design', placed:false }),
         /* ready-made frames and albums with their real photo, from GLO Books (Price list > Photo). SHOPBUY as in m/index.html */
-        ...(() => { const SHOPBUY = false, L = ((GLO.bordDays || {}).shop || []).filter(x => x && x.id && x.n && +x.p > 0 && /^(https:|data:image|img\/)/.test(x.img || ''));
+        ...(() => { const SHOPBUY = true, L = ((GLO.bordDays || {}).shop || []).filter(x => x && x.id && x.n && +x.p > 0 && /^(https:|data:image|img\/)/.test(x.img || ''));
           return { hasShop: L.length > 0, shop: L.map(x => { const dbl = /double.?side/i.test(x.n); return { n: x.n, img: x.img, price: rs(+x.p), btn: dbl ? 'Add your photo' : SHOPBUY ? 'Add to basket' : 'Order on WhatsApp',
             pick: () => {
               if (dbl) { this.setState({ gift:'Double-side frame', placed:false }); const g = document.querySelector('.bwall'); if (g) g.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
