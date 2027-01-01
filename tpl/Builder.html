@@ -198,7 +198,10 @@
           </div>
         </sc-if>
         <div style="border-top:1px solid #EEF0F4; padding-top:16px">
-          <p style="margin:0; font-size:13px; opacity:0.75">Ready from <b>{{readyBy}}</b> · {{kind}} {{size}}"</p>
+          <p style="margin:0; font-size:16px; font-weight:800; color:{{dayCol}}">{{dayText}}</p>
+          <p style="margin:2px 0 0; font-size:13px; opacity:0.8">Conditions apply. Our staff check that the frame is there and confirm the day with you.</p>
+          <sc-if value="{{hasQuick}}" hint-placeholder-val="{{ false }}"><div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px"><span style="font-size:13px; font-weight:700">In 1 day:</span><sc-for list="{{quick}}" as="q" hint-placeholder-count="2"><button type="button" onClick="{{q.pick}}" aria-label="Choose border {{q.no}}, {{q.name}}" style="display:flex; align-items:center; gap:6px; min-height:40px; border:1.5px solid #D5D9E0; background:#FFFFFF; color:{{ink}}; border-radius:10px; padding:0 10px; font:inherit; font-size:13px; font-weight:800; cursor:pointer"><span style="width:34px; height:12px; border-radius:2px; background:url({{q.strip}}) left / auto 100%"></span>{{q.no}}</button></sc-for></div></sc-if>
+          <p style="margin:6px 0 0; font-size:13px; opacity:0.75">Ready from <b>{{readyBy}}</b> · {{kind}} {{size}}"</p>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; flex-wrap:wrap">
             <p style="margin:0; font-size:26px; font-weight:800; letter-spacing:-0.02em">{{price}}</p>
             <button type="button" onClick="{{addBasket}}" style="border:0; background:{{accent}}; color:{{ink}}; border-radius:999px; padding:15px 26px; font:inherit; font-size:15px; font-weight:800; cursor:pointer">Add to basket</button>

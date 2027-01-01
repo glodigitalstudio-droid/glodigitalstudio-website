@@ -27,6 +27,9 @@ window.supabase={createClient:()=>({rpc:async(f,a)=>{await new Promise(r=>setTim
  return{error:new Error(f)}},functions:{invoke:async(f,o)=>{await new Promise(r=>setTimeout(r,400));return{data:await server(o.body)}}},storage:{from:()=>({upload:async()=>({})})}})}})();'''
 G = {'4×6':1500,'5×7':1800,'6×8':2000,'6×10':2500,'8×10':2800,'8×12':2800,'10×12':3250,'10×15':3750,'12×15':4000,'12×16':4300,'12×18':5000,'16×20':6500,'16×24':7000,'18×24':7000,'20×24':7000,'20×30':8500,'24×30':9000,'24×36':9500}
 info = {'glass':G,'duro':{k:round(v*.75/100)*100 for k,v in G.items()},'prints':{'4×6':200,'5×7':400,'6×8':400,'8×10':500,'8×12':500,'10×12':700,'10×15':800,'12×18':1000,'16×20':4000,'20×30':6500},'taken':[],'bulk46':100,'double':3200,'holidays':{}}
+# as GLO Books publishes it: the new borders in 1 day, Y20 not in 12×16, one SP48A 8×12 on the shelf (made up)
+NEW = ['Y10','Y20','Y30','Y40','Y45B','Y45C','Y50','Y60','Y60A','Y70','Y73','Y80','Y89','Y90','Y90A','Y90B','Y92','SP44C']
+DAYS = {'out': [], 'std': None, 'w': {}, 'days': {**{c: {'*': 1} for c in NEW}, 'Y20': {'*': 1, '12×16': 0}, 'SP48A': {'8×12': 1}}}
 core = (R/'sql/functions/store-talk/core.mjs').read_text(encoding='utf8').replace('export async function handle', 'async function handle').replace('export function', 'function').replace('export const', 'const')
 assert 'export ' not in core
 (O/'fake.js').write_text('const CORE=(()=>{' + core + '\nreturn{handle}})();\n' + FAKE.replace('__INFO__', json.dumps(info, ensure_ascii=False)), encoding='utf8')
@@ -37,12 +40,12 @@ h = re.sub(r"const SB_URL='[^']*',SB_KEY='[^']*'", "const SB_URL='.',SB_KEY=''",
 h = h.replace('../', '').replace('<title>GLO Digital', '<title>Test copy · GLO Digital').replace('</title>', '</title>\n<meta name="claude:search" content="Test copy of the phone order page of the GLO Digital store: the frame maker with a big frame, one row of borders and one row of sizes, and ordering by voice. Nothing is sent.">', 1)
 h = h.replace('  <nav class="mtabs"', '  <div class="top" style="background:#EFE7D8;font-size:12px;font-weight:700;padding:3px 8px;display:block;text-align:center">Test copy. Nothing is ordered or sent.</div>\n  <nav class="mtabs"', 1)
 h = re.sub(r'href="\?home[^"]*"', 'href="#frame"', h)
-h = h.replace('url(borders/${BORDERS[S.b][0]}-s.jpg)', 'url(${BD[BORDERS[S.b][0]]})').replace('url(borders/${c}-s.jpg)', 'url(${BD[c]})').replace('<script src="fake.js">', '<script src="borders.js"></script><script src="fake.js">')
+h = h.replace('url(borders/${BORDERS[S.b][0]}-s.jpg)', 'url(${BD[BORDERS[S.b][0]]})').replace('url(borders/${c}-s.jpg)', 'url(${BD[c]})').replace('url(borders/${Q.c}-s.jpg)', 'url(${BD[Q.c]})').replace('<script src="fake.js">', '<script src="borders.js"></script><script src="fake.js">')
 assert 'url(borders/' not in h
 assert 'supabase.co' not in h and 'sb_publishable' not in h
-(O/'index.html').write_text(h, encoding='utf8'); (O/'out.json').write_text('{"out":[]}')
+(O/'index.html').write_text(h, encoding='utf8'); (O/'out.json').write_text(json.dumps(DAYS))
 shutil.copy(R/'m/talk.js', O); (O/'borders').mkdir(exist_ok=True); (O/'img').mkdir(exist_ok=True)
 # the border photos go into one file, so the copy has few files to put up
 (O/'borders.js').write_text('window.BD=' + json.dumps({x.name[:-6]: 'data:image/jpeg;base64,' + base64.b64encode(x.read_bytes()).decode() for x in sorted((R/'borders').glob('*-s.jpg'))}))
-for x in ['borders/list.json', 'delivery.json', 'img/glo-mark.svg', 'img/store-tab-48.png', 'img/store-icon-192.png', 'img/store-icon-180.png']: shutil.copy(R/x, O/x)
+for x in ['border-days.js', 'borders/list.json', 'delivery.json', 'img/glo-mark.svg', 'img/store-tab-48.png', 'img/store-icon-192.png', 'img/store-icon-180.png']: shutil.copy(R/x, O/x)
 print(sum(1 for x in O.rglob('*') if x.is_file()), 'files')

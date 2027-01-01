@@ -246,6 +246,7 @@ body.fm:not(.inbasket) #rows{display:grid;grid-template-columns:minmax(0,1fr);ga
 .sl1{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 12px;overscroll-behavior-x:contain}.sl1::-webkit-scrollbar{display:none}
 .sl1 .swb{flex:none;width:88px;padding:3px}.sl1 .swb i{height:32px;margin-bottom:1px}.sl1 .swb{font-size:12px;line-height:1.25}
 .swb[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--accent)}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;margin:-3px 0 -4px}.dl button{border:0;background:none;font:inherit;font-size:14px;color:var(--ink);min-height:36px;padding:0;text-align:left;white-space:nowrap}.dl b.q{color:#1F7A45}.dl u{font-size:12px;color:var(--mute)}@media(max-width:369px){.dl button{line-height:1.15}.dl u{display:block}}.toast.long{border-radius:16px;width:min(340px,calc(100vw - 32px));text-align:left;line-height:1.4}.dl .dq{display:flex;align-items:center;gap:5px;font-weight:800;font-size:13px;border:1.5px solid #E2D7C3;border-radius:12px;padding:0 9px}.dl .dq i{width:30px;height:12px;border-radius:2px;background:left/auto 100%}
 .sl1 .chip{flex:none;padding:0 14px;min-height:44px}
 #rows .chip[aria-pressed=true],.sheet .chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.sheet .chip[aria-pressed=true] small{color:#fff}
 .r2{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;padding-left:12px}
@@ -327,6 +328,7 @@ body.fm.talking:not(.inbasket) #rows,body.talking .bar{display:none}
 <input type="file" accept="image/*" class="file" id="file">
 <div class="toast" id="toast" role="status"></div>
 
+<script src="../border-days.js?v=1"></script>
 <script src="../vendor/supabase.js?v=2.120.0"></script>
 <script>
 
@@ -444,7 +446,7 @@ const WHITE=()=>S.type!=='Glass'?'':`<h3>White card around the photo</h3><div cl
 let RM='';
 function drawFrame(){const pr=S.mode==='Print';PK['Frame:size']=PK['Frame:type']=PK['Print:size']=PK['Print:finish']=1;if(pr)FT='photo';/* what is shown is chosen; the photo and stand or hang are asked */
  const at=id=>$(id)?$(id).scrollLeft:0,a=at('rowB'),z=at('rowS'),had=RM===S.mode;RM=S.mode;
- $('rows').innerHTML=`<div class="sl1" id="rowB" role="group" aria-label="${pr?'Copies and paper':'Border'}">${ROW1()}</div>
+ $('rows').innerHTML=(pr?'':DAYL())+`<div class="sl1" id="rowB" role="group" aria-label="${pr?'Copies and paper':'Border'}">${ROW1()}</div>
  <div class="r2"><div class="fx"><button type="button" data-turn="1" aria-label="${S.land?'Turn to portrait':'Turn to landscape'}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">${S.land?'<rect x="7" y="3" width="10" height="18" rx="1"/>':'<rect x="3" y="7" width="18" height="10" rx="1"/>'}</svg></button><button type="button" data-opt="photo">${pr?'Edit':'Options'}</button></div>
  <div class="sl1" id="rowS" role="group" aria-label="Photo size in inches">${Object.keys(pr?PRINT:GL()).map(k=>`<button class="chip" type="button" data-size="${k}" aria-pressed="${k===S.size}">${k}</button>`).join('')}</div></div>`;
  $('rowB').scrollLeft=a;$('rowS').scrollLeft=z;if(!had)for(const i of['rowB','rowS']){const e=$(i),b=e.querySelector('[aria-pressed=true]');e.scrollLeft=b&&!(pr&&i==='rowB')?b.offsetLeft-e.offsetLeft-60:0}
@@ -457,7 +459,7 @@ function draw(){document.body.classList.toggle('fm',BIG());if(BIG())return drawF
 function syncSliders(){const z=$('z');if(z){z.value=Math.round(S.z*100);$('zv').textContent=Math.round(S.z*100)+'%'}}
 document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){S.tab=t.dataset.t;draw();img();if(scrollY>COL)scrollTo(0,COL)}};
 const pick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.shut)return shutSheet();if(d.opt){FT=d.opt;inside();document.body.classList.add('opt');draw();img();return}if(d.zb){S.z=clampZ(S.z+(+d.zb)*.15);img();saveWork();return}if(d.turn)S.land=!S.land;$('toast').classList.remove('on');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
+  if(d.shut)return shutSheet();if(d.cond){const t=$('toast');t.textContent='Conditions apply: our staff check that the frame is there and confirm the day with you. If it is not, we offer you another border.';t.classList.add('on','long');clearTimeout(window._tt);window._tt=setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.classList.remove('long'),300)},5200);return}if(d.opt){FT=d.opt;inside();document.body.classList.add('opt');draw();img();return}if(d.zb){S.z=clampZ(S.z+(+d.zb)*.15);img();saveWork();return}if(d.turn)S.land=!S.land;$('toast').classList.remove('on','long');['svc','gift','finish','size','type','mount'].forEach(k=>{if(d[k])PK[S.mode+':'+k]=1});
   if(d.tsize)S.tsize=d.tsize;if(d.svc)S.svc=d.svc;if(d.dsize)S.dsize=d.dsize;if(d.dstyle)S.dstyle=d.dstyle;if(d.out)S.out=d.out;if(d.gift)S.gift=d.gift;if(d.gq)S.gq=Math.max(1,S.gq+(+d.gq));if(d.size)S.size=d.size;if(d.type){S.type=d.type;if(S.mode==='Frame'&&GL()[S.size]==null)S.size=Object.keys(GL())[0]}if(d.b)S.b=+d.b;if(d.mat)S.mat=+d.mat;if(d.mount)S.mount=d.mount;
   if(d.mv){const [dx,dy]=d.mv.split(',').map(Number);S.x+=dx*win.clientWidth*.06;S.y+=dy*win.clientHeight*.06;img();saveWork();return}if(d.a==='rotL')S.rot=(S.rot-90)%360;if(d.a==='rotR')S.rot=(S.rot+90)%360;if(d.finish)S.finish=d.finish;if(d.pb)S.pb=d.pb;if(d.q)S.qty=Math.max(1,S.qty+(+d.q));if(d.a==='reset')Object.assign(S,{z:1,x:0,y:0,rot:0,bri:100,con:100,sat:100,warm:0,bw:false});if(d.a==='creset')Object.assign(S,{bri:100,con:100,sat:100,warm:0,bw:false});if(d.bw)S.bw=!S.bw;if(d.adj){S.adj=d.adj;S.bw=false}if(d.a==='change')$('file').click();if(d.a==='startover')return startOver();
   const sx=document.querySelector('.sw')?.scrollLeft||0;draw();const sw=document.querySelector('.sw');if(sw)sw.scrollLeft=sx;layout();saveWork();if(d.mount&&S.mode==='Frame')shutSheet()};
@@ -515,6 +517,10 @@ function priceNow(){
  return null}
 const MATS=['None','1 inch','2 inch','3 inch'];
 function editsText(){return[S.bri!==100&&'light '+S.bri+'%',S.con!==100&&'contrast '+S.con+'%',S.sat!==100&&'colour '+S.sat+'%',S.warm&&'warmth '+S.warm,S.bw&&'black & white',S.z!==1&&'zoom '+Math.round(S.z*100)+'%',(S.x||S.y)&&'moved '+[S.x&&Math.abs(Math.round(S.x/(S.vw||1)*100))+'% '+(S.x>0?'right':'left'),S.y&&Math.abs(Math.round(S.y/(S.vh||1)*100))+'% '+(S.y>0?'down':'up')].filter(Boolean).join(' '),S.rot&&'rotated '+S.rot+'°'].filter(Boolean).join(', ')}
+/* how many days the chosen frame takes (border-days.js; the numbers come from GLO Books). BD_ = what GLO Books published */
+let BD_={};const daysNow=()=>S.type==='Glass'?BDAYS.of(BD_,BORDERS[S.b][0],S.size):S.type==='Duro'?1:null,dayT=n=>n==null?'Usually 1 to 2 days':n===1?'Ready in 1 day':'Ready in '+n+' days';
+const DAYL=()=>{const n=daysNow(),L=BORDERS.map(([c,n,w])=>({c,n,w})),[a,b]=S.size.split('×').map(Number),lim=Math.max(.75,Math.min(a,b)*.2),Q=S.type==='Glass'&&(n==null||n>1)?BDAYS.quicker(BD_,L.filter(x=>x.w<=lim||x.c===BORDERS[S.b][0]),BORDERS[S.b][0],S.size,1)[0]:null;
+ return`<div class="dl"><button type="button" data-cond="1"><b${n===1?' class="q"':''}>${dayT(n)}</b> <u>conditions apply</u></button>${Q?`<button type="button" class="dq" data-b="${L.findIndex(x=>x.c===Q.c)}" aria-label="Choose ${esc(Q.c+' '+Q.n)}, ready in 1 day">1 day: <i style="background-image:url(../borders/${Q.c}-s.jpg)"></i>${Q.c}</button>`:''}</div>`};
 function lineNow(){
  if(S.mode==='Frame')return[S.size,S.land?'Landscape':'Portrait',S.type,S.type==='Glass'?BORDERS[S.b][0]:null,S.type==='Glass'&&S.mat?MATS[S.mat]+' card':null,pk('mount')?S.mount:null].filter(Boolean).join(' · ');
  if(S.mode==='Print')return[S.qty+' × '+S.size,S.finish,S.pb].join(' · ');
@@ -553,10 +559,10 @@ async function addItem(){
  const ed=editsText();
  if(S.mode==='Frame'){
   const look=ed?await bake(Math.min(8,Math.max(w,h))):null;
-  it.title=S.type+(S.type==='Canvas'?' ':' frame ')+S.size+'"';it.lead=S.type==='Duro'?1:2;
+  it.title=S.type+(S.type==='Canvas'?' ':' frame ')+S.size+'"';it.lead=S.type==='Canvas'?2:BDAYS.lead(daysNow());
   it.files=[{blob:CUR.file,name:CUR.file.name}];if(look)it.files.push({blob:look,name:'how-it-should-look.jpg'});
   if(S.type==='Canvas')it.spec={type:'design',service:'Canvas print',style:S.land?'Landscape':'Portrait',dsize:S.size,out:'Print it',note:[S.mount,ed&&'edits: '+ed,S.fnote].filter(Boolean).join(' · ')};
-  else it.spec={type:'frame',kind:S.type,size:S.size,custom:false,land:S.land,border:S.type==='Glass'?BORDERS[S.b][0]:'',mat:S.type==='Glass'?MATS[S.mat]:'None',fill:'Photo',note:[S.mount==='Stand'?'STAND at the back':'HANG (hook at the back)',S.fnote].filter(Boolean).join(' · '),edits:ed};
+  else it.spec={type:'frame',kind:S.type,days:daysNow(),size:S.size,custom:false,land:S.land,border:S.type==='Glass'?BORDERS[S.b][0]:'',mat:S.type==='Glass'?MATS[S.mat]:'None',fill:'Photo',note:[S.mount==='Stand'?'STAND at the back':'HANG (hook at the back)',S.fnote].filter(Boolean).join(' · '),edits:ed};
  }else if(S.mode==='Print'){
   const b=await bake(Math.max(w,h));it.title=S.size+'" prints';it.lead=0;
   it.files=[{blob:b||CUR.file,name:(b?'edited-':'')+CUR.file.name.replace(/\.[^.]+$/,'')+'.jpg',qty:S.qty}];
@@ -656,8 +662,8 @@ async function start(){
  GLASS=pickO(INFO.glass,GLASS);DURO=pickO(INFO.duro,DURO);
  const PP=pickO(INFO.prints,PRINT),PS=['4×6','5×7','6×8','8×10','8×12','10×12','10×15','12×18','16×20','20×30'];PRINT={};PS.forEach(k=>{if(PP[k]!=null)PRINT[k]=PP[k]});
  BULK=INFO.bulk46||BULK;if(INFO.double)GIFTS['Double-side frame'][0]=INFO.double;
- let out=[];try{const r=await fetch(SB_URL+'/storage/v1/object/public/gallery/site/borders-out.json?t='+Math.floor(Date.now()/60000));if(r.ok){const d=await r.json();if(d&&Array.isArray(d.out))out=d.out}}catch(e){}
- const L=(bl||[]).filter(b=>!b.out&&!out.includes(b.code)).map(b=>[b.code,b.name||b.code,Number(b.w||0.75)]);if(L.length)BORDERS=L;
+ let out=[];try{const r=await fetch(SB_URL+'/storage/v1/object/public/gallery/site/borders-out.json?t='+Math.floor(Date.now()/60000));if(r.ok){const d=await r.json();if(d&&Array.isArray(d.out)){out=d.out;BD_=d}}}catch(e){}
+ const L=(bl||[]).filter(b=>!b.out&&!out.includes(b.code)).map(b=>[b.code,b.name||b.code,Number((BD_.w||{})[b.code]||b.w||0)]).filter(b=>b[2]>0);if(L.length)BORDERS=L;
  const sb_=await DB.get('basket');if(Array.isArray(sb_))BASKET=sb_;saveBasket();
  const wk=await DB.get('work');
  if(wk&&wk.S){Object.assign(S,wk.S);Object.assign(PK,wk.PK||{});if(S.b>=BORDERS.length)S.b=0;if(wk.file){CUR.file=wk.file;CUR.url=URL.createObjectURL(wk.file);pic.src=CUR.url;win.classList.add('has');stage.classList.add('hasph')}}
@@ -673,7 +679,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#basket')openBasket()});
 /* for ordering by voice (talk.js): what is on the page, and filling it in. Only what exists here is taken */
 window.GLOM={ask:async b=>{const {data,error}=await sb.functions.invoke('store-talk',{body:b});if(error)throw error;return data},
  me:n=>{if(n){CO.name=n.name;CO.phone=n.phone;try{localStorage.setItem('glo.me',JSON.stringify({name:n.name,phone:n.phone,email:CO.email||''}))}catch(e){}}return{name:CO.name,phone:CO.phone}},
- page:()=>({frames:Object.keys(GL()),prints:Object.keys(PRINT),borders:BORDERS.map(([c,n])=>c+' '+n),now:S.mode+': '+$('sumline').textContent,photo:!!CUR.file,items:BASKET.length}),
+ page:()=>({frames:Object.keys(GL()),prints:Object.keys(PRINT),borders:BORDERS.map(([c,n])=>c+' '+n),now:S.mode+': '+$('sumline').textContent+(S.mode==='Frame'?' · '+dayT(daysNow())+' (conditions apply, staff confirm)':''),photo:!!CUR.file,items:BASKET.length}),
  fill:d=>{if(!Object.keys(d).length)return;const m=d.item==='print'?'Print':d.item==='frame'||!BIG()?'Frame':S.mode;S.mode=m;if(d.kind)S.type=d.kind;
   if(d.size){const T=m==='Print'?PRINT:GL(),k=[d.size,d.size.split('×').reverse().join('×')].find(x=>T[x]!=null);if(k)S.size=k}
   const i=BORDERS.findIndex(x=>x[0]===d.border);if(i>=0){S.b=i;S.type='Glass'}if(d.white!=null)S.mat=d.white;if(d.mount){S.mount=d.mount;PK['Frame:mount']=1}if(d.land!=null)S.land=d.land;if(d.copies)S.qty=d.copies;if(d.paper)S.finish=d.paper;RM='';setMode(m)},
