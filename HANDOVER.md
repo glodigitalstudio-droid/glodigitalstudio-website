@@ -121,5 +121,5 @@ Asked by the owner (voice, 1 Jan): whoever picks a border sees how many days the
 - The order sends `days`. `setup-border-days.sql` (glo-studio) was run first on the live database; without it the server moves a one-day frame to two days. `store-talk` was deployed again (more borders, the days).
 - Checks: `tests/border-days.js`, `tests/frame-maker.js`, `tests/store-talk.mjs`.
 
-## 1 Jan 2027 · own borders and delivery days (NOT live, branch `claude/border-own`)
+## 1 Jan 2027 · own borders and delivery days (LIVE since 1 Jan 2027, about 2:20 PM; way back: `backup-2027-01-01-before-own-borders`)
 The borders are `borders/list.json` with the owner's changes from `borders-out.json` (`BDAYS.list`), pictures with `BDAYS.img`, own words for "conditions apply" in `cond`. Go live after glo-studio.
