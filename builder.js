@@ -10,7 +10,7 @@
     bulk46: 100, double: 3200
   };
   const PSIZES = ['4×6','5×7','6×8','8×10','8×12','10×12','10×15','12×18','16×20','20×30'];
-  const WL = {'0.5':'½ inch','0.75':'¾ inch','1':'1 inch','1.5':'1½ inch','2':'2 inch','2.5':'2½ inch','3':'3 inch'};
+  const WL = {'0.5':'½ inch','0.75':'¾ inch','1':'1 inch','1.5':'1½ inch','1.75':'1¾ inch','2':'2 inch','2.5':'2½ inch','3':'3 inch'};
   const MAT_IN = { None: 0, Thin: 0.4, Wide: 1.2 };
   const rid = () => { const a = new Uint8Array(24); crypto.getRandomValues(a); return Array.from(a, x => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join(''); };
   const safeName = n => String(n || 'photo.jpg').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(-80) || 'photo.jpg';
@@ -94,7 +94,7 @@
       if (fw > 20 && (Math.abs(fw - (s.fw || 0)) > 1 || Math.abs(fh - (s.fh || 0)) > 1 || Math.abs(ppi - s.ppi) > 0.3)) this.setState({ fw, fh, ppi });
     }
     // widest moulding that still looks right: about a fifth of the photo's short side
-    maxBorder(short) { const ok = [0.5, 0.75, 1, 1.5, 2, 2.5, 3].filter(x => x <= Math.max(0.75, short * 0.2)); return ok[ok.length - 1]; }
+    maxBorder(short) { const ok = [0.5, 0.75, 1, 1.5, 1.75, 2, 2.5, 3].filter(x => x <= Math.max(0.75, short * 0.2)); return ok[ok.length - 1]; }
     borders() {
       const L = (GLO.borders || []).filter(b => !b.out && Number(b.w) > 0 && !(GLO.bordersOut || []).includes(b.code));
       return L.length ? L : [{ code: 'SP19', w: '0.75', name: 'Antique gold, teal' }];
