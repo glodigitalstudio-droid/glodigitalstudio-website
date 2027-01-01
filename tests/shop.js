@@ -1,13 +1,13 @@
 // Ready-made frames and albums with real photos (Gift page): PW=<playwright> node tests/shop.js OUT PHOTO.jpg [pictures folder]   (OUT = made by build-copy.py)
-// BUY=1 tries the page as it is once the server knows the prices (SHOPBUY true)
+// WA=1 tries the page with SHOPBUY false (ordered on WhatsApp)
 const {chromium}=require(process.env.PW||'playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const [,,O,PH,SH]=process.argv,R=path.join(__dirname,'..'),BUY=!!process.env.BUY;let bad=0;
+const [,,O,PH,SH]=process.argv,R=path.join(__dirname,'..'),BUY=!process.env.WA;let bad=0;
 const ok=(c,t)=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+t)};
 const T={html:'text/html',js:'text/javascript',svg:'image/svg+xml',png:'image/png',json:'application/json',jpg:'image/jpeg',css:'text/css'};
 const serve=D=>new Promise(k=>{const s=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';
   const f=D===R&&p.startsWith('/vendor/supabase')?path.join(O,'fake.js'):path.join(D,p);
   fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end()}
-    if(BUY&&/(index\.html|builder\.js)$/.test(f))b=String(b).replace(/SHOPBUY ?= ?false/,'SHOPBUY=true');
+    if(!BUY&&/(index\.html|builder\.js)$/.test(f))b=String(b).replace(/SHOPBUY ?= ?true/,'SHOPBUY=false');
     r.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain'});r.end(b)})}).listen(0,()=>k(s))});
 (async()=>{
 const a=await serve(O),d=await serve(R),b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']}),pub=fs.readFileSync(path.join(O,'out.json'),'utf8');
