@@ -96,7 +96,7 @@
     // widest moulding that still looks right: about a fifth of the photo's short side
     maxBorder(short) { const ok = [0.5, 0.75, 1, 1.5, 2, 2.5, 3].filter(x => x <= Math.max(0.75, short * 0.2)); return ok[ok.length - 1]; }
     borders() {
-      const L = (GLO.borders || []).filter(b => !b.out && !(GLO.bordersOut || []).includes(b.code));
+      const L = (GLO.borders || []).filter(b => !b.out && Number(b.w) > 0 && !(GLO.bordersOut || []).includes(b.code));
       return L.length ? L : [{ code: 'SP19', w: '0.75', name: 'Antique gold, teal' }];
     }
     async place() {
@@ -147,9 +147,15 @@
         this.setState({ sending: false, err: 'The connection dropped while sending. Please check your internet and press Place order again.' });
       }
     }
+    // how many days the chosen frame takes (border-days.js; the numbers come from GLO Books); null = nobody decided, usually 1 to 2
+    daysNow() {
+      const s = this.state, B = this.borders(), b = B[Math.min(s.border, B.length - 1)];
+      return s.kind !== 'Glass' ? 1 : s.fcust ? null : BDAYS.of(GLO.bordDays, b.code, s.size);
+    }
+    leadNow() { return BDAYS.lead(this.daysNow()); }
     dayList() {
       const s = this.state, HOL = (GLO.info && GLO.info.holidays) || {};
-      const lead = s.basket.length ? Math.max(0, ...s.basket.map(x => x.lead || 0)) : (s.mode === 'frame' ? (s.kind === 'Glass' ? 2 : 1) : (s.mode === 'prints' ? 0 : 2));
+      const lead = s.basket.length ? Math.max(0, ...s.basket.map(x => x.lead || 0)) : (s.mode === 'frame' ? this.leadNow() : (s.mode === 'prints' ? 0 : 2));
       const n = new Date(), now = new Date(n.getTime() + (n.getTimezoneOffset() + 330) * 60000);
       return Array.from({ length: 6 }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + lead + i);
         const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -314,7 +320,13 @@
         hasImg: !!s.img && !(s.mode === 'frame' && s.fill === 'Frame only'), noImg: !s.img, uploadLabel: s.img ? 'Change file' : 'Upload a photo',
         ratio, fDim: s.fw ? 'width:' + s.fw + 'px; height:' + s.fh + 'px;' : (s.land ? 'width:100%; max-height:100%;' : 'height:100%; max-width:100%;'), fAlign: 'center', fPad: '0 0 34px',
         showPopCorner: s.kind === 'Glass' && s.pop > 0, popKey: s.pop,
-        readyBy: (() => { const d = new Date(); const L = s.mode === 'frame' ? (s.kind === 'Glass' ? 2 : 1) : (s.mode === 'prints' ? 0 : 2); d.setDate(d.getDate() + L); if (L === 0) return 'today'; return d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' }); })(),
+        readyBy: (() => { const d = new Date(); const L = s.mode === 'frame' ? this.leadNow() : (s.mode === 'prints' ? 0 : 2); d.setDate(d.getDate() + L); if (L === 0) return 'today'; return d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' }); })(),
+        ...(() => {
+          const n = this.daysNow(), lim = this.maxBorder(Math.min(rw, rh)), L = B.map(x => ({ c: x.code, n: x.name, w: Number(x.w) })).filter(x => x.w <= lim || x.c === b.code);
+          const Q = s.kind === 'Glass' && !s.fcust && (n == null || n > 1) ? BDAYS.quicker(GLO.bordDays, L, b.code, s.size, 3) : [];
+          return { dayText: s.fcust && s.kind === 'Glass' ? 'We tell you the days on WhatsApp' : n == null ? 'Usually 1 to 2 days' : n === 1 ? 'Ready in 1 day' : 'Ready in ' + n + ' days', dayCol: n === 1 ? '#1F7A45' : 'inherit', hasQuick: Q.length > 0,
+            quick: Q.map(x => ({ no: x.c, name: x.n, strip: strip(x.c), pick: () => this.setState({ border: B.findIndex(y => y.code === x.c), placed: false }) })) };
+        })(),
         kindNo: s.kind === 'Glass' ? 'Border no. ' + b.code + ' · Glass' : 'Duro', noTools: !(!!s.img && s.fill === 'Photo') && s.kind === 'Glass',
         bwPx: bw + 'px', fpadPx: (bw + matPx) + 'px', bstrip: strip(b.code), bcorner: corner(b.code),
         bdesc: (WL[b.w] || '') + ' · ' + (b.name || ''),
@@ -406,9 +418,9 @@
             if (s.mode === 'gift') return { type:'gift', title: s.gift + ' × ' + s.gq, sub: s.gtext || 'Photo gift', p: s.gift === 'Double-side frame' ? DBL * s.gq : null, img: s.img, lead:2,
               files: s.img ? [{ url: s.img }] : [], spec: { type:'gift', gift: s.gift, qty: s.gq, text: s.gtext, tcol: s.gcol, tplace: s.gplace, pcol: s.pcol, tsize: s.tsize } };
             return { type:'frame', kind:s.kind, title: s.kind + ' frame ' + (s.fcust ? s.cw + '×' + s.chh + ' custom' : s.size) + '"', sub: (s.kind === 'Glass' ? 'Border no. ' + b.code : 'Duro board') + ' · ' + s.mat + ' white border',
-              code: s.kind === 'Glass' ? b.code : '', img: s.fill === 'Photo' ? s.img : '', p: s.fcust ? null : unitP, lead: s.kind === 'Glass' ? 2 : 1,
+              code: s.kind === 'Glass' ? b.code : '', img: s.fill === 'Photo' ? s.img : '', p: s.fcust ? null : unitP, lead: this.leadNow(),
               files: s.fill === 'Photo' && s.img ? [{ url: s.img, w: s.iw, h: s.ih }] : [],
-              spec: { type:'frame', kind: s.kind, size: s.size, custom: s.fcust, cw: s.cw, ch: s.chh, land: s.land, border: s.kind === 'Glass' ? b.code : '', mat: s.mat, fill: s.fill, note: s.fnote, edits: s.fill === 'Photo' && s.img ? edits : '' } };
+              spec: { type:'frame', kind: s.kind, days: this.daysNow(), size: s.size, custom: s.fcust, cw: s.cw, ch: s.chh, land: s.land, border: s.kind === 'Glass' ? b.code : '', mat: s.mat, fill: s.fill, note: s.fnote, edits: s.fill === 'Photo' && s.img ? edits : '' } };
           };
           const list = s.basket;
           const frames = list.filter(x => x.type === 'frame' && x.p != null), nF = list.filter(x => x.type === 'frame').length;

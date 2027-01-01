@@ -115,3 +115,8 @@ Asked by the owner (voice, 28 Dec): the customer says what they want, Claude fil
 
 ## 29 Dec 2026 · the owner's shop answers
 The owner's general answers (glo-studio, `ipad/talk-core.js`, `ANSWERS`) stand in Help (`FAQ` in `main.js`) and, for frames, in what Claude is told (`store-talk/core.mjs`). Counter-only rules and Tamil stay on the iPad. Never give rent or staff pay as a reason for a price. Change an answer in both places. Way back: branch `backup-2026-12-29-before-shop-answers`.
+
+## 1 Jan 2027 · days per frame border (NOT live, branch `claude/border-days`)
+Asked by the owner (voice, 1 Jan): whoever picks a border sees how many days the frame takes. The numbers come from GLO Books (Border catalogue) in `borders-out.json`; the rule is `border-days.js`, the same file as in glo-studio: change both. Phone: line above the borders (`DAYL`), computer: above the price. "Conditions apply", and a border that is ready in 1 day is offered when the chosen one is not. Borders without a width stay hidden until it is typed in GLO Books.
+- The order sends `days`. Run `setup-border-days.sql` (glo-studio) BEFORE this goes live, otherwise the server moves a one-day frame to two days. `store-talk` must be deployed again (more borders, the days).
+- Checks: `tests/border-days.js`, `tests/frame-maker.js`, `tests/store-talk.mjs`.
