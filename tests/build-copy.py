@@ -29,7 +29,8 @@ G = {'4×6':1500,'5×7':1800,'6×8':2000,'6×10':2500,'8×10':2800,'8×12':2800,
 info = {'glass':G,'duro':{k:round(v*.75/100)*100 for k,v in G.items()},'prints':{'4×6':200,'5×7':400,'6×8':400,'8×10':500,'8×12':500,'10×12':700,'10×15':800,'12×18':1000,'16×20':4000,'20×30':6500},'taken':[],'bulk46':100,'double':3200,'holidays':{}}
 # as GLO Books publishes it: the new borders in 1 day, Y20 not in 12×16, one SP48A 8×12 on the shelf (made up)
 NEW = ['Y10','Y20','Y30','Y40','Y45B','Y45C','Y50','Y60','Y60A','Y70','Y73','Y80','Y89','Y90','Y90A','Y90B','Y92','SP44C']
-DAYS = {'out': [], 'std': None, 'w': {}, 'days': {**{c: {'*': 1} for c in NEW}, 'Y20': {'*': 1, '12×16': 0}, 'SP48A': {'8×12': 1}}}
+DAYS = {'out': [], 'std': None, 'w': {}, 'days': {**{c: {'*': 1} for c in NEW}, 'Y20': {'*': 1, '12×16': 0}, 'SP48A': {'8×12': 1}},
+  'shop': [{'id': 'a1', 'n': 'Double-side frame 5×7', 'p': 3200, 'img': 'img/shop/double-side-5x7.jpg'}, {'id': 'a2', 'n': 'Plastic design frame 4×6', 'p': 3750, 'img': 'img/shop/design-frame-4x6.jpg'}, {'id': 'a3', 'n': 'Album for 300 photos, 4×6 (box)', 'p': 4200, 'img': 'img/shop/album-300.jpg'}]}
 core = (R/'sql/functions/store-talk/core.mjs').read_text(encoding='utf8').replace('export async function handle', 'async function handle').replace('export function', 'function').replace('export const', 'const')
 assert 'export ' not in core
 (O/'fake.js').write_text('const CORE=(()=>{' + core + '\nreturn{handle}})();\n' + FAKE.replace('__INFO__', json.dumps(info, ensure_ascii=False)), encoding='utf8')
@@ -49,4 +50,5 @@ shutil.copy(R/'m/talk.js', O); (O/'borders').mkdir(exist_ok=True); (O/'img').mkd
 # the border photos go into one file, so the copy has few files to put up
 (O/'borders.js').write_text('window.BD=' + json.dumps({x.name[:-6]: 'data:image/jpeg;base64,' + base64.b64encode(x.read_bytes()).decode() for x in sorted((R/'borders').glob('*-s.jpg'))}))
 for x in ['border-days.js', 'borders/list.json', 'delivery.json', 'img/glo-mark.svg', 'img/store-tab-48.png', 'img/store-icon-192.png', 'img/store-icon-180.png']: shutil.copy(R/x, O/x)
+shutil.copytree(R/'img/shop', O/'img/shop', dirs_exist_ok=True)
 print(sum(1 for x in O.rglob('*') if x.is_file()), 'files')

@@ -222,6 +222,17 @@
         ink, accent, soft, tint, wall: tint,
         isFrame: s.mode === 'frame', isPrints: s.mode === 'prints', isDesign: s.mode === 'design',
         toDesign: () => this.setState({ mode:'design', placed:false }),
+        /* ready-made frames and albums with their real photo, from GLO Books (Price list > Photo). SHOPBUY as in m/index.html */
+        ...(() => { const SHOPBUY = false, L = ((GLO.bordDays || {}).shop || []).filter(x => x && x.id && x.n && +x.p > 0 && /^(https:|data:image|img\/)/.test(x.img || ''));
+          return { hasShop: L.length > 0, shop: L.map(x => { const dbl = /double.?side/i.test(x.n); return { n: x.n, img: x.img, price: rs(+x.p), btn: dbl ? 'Add your photo' : SHOPBUY ? 'Add to basket' : 'Order on WhatsApp',
+            pick: () => {
+              if (dbl) { this.setState({ gift:'Double-side frame', placed:false }); const g = document.querySelector('.bwall'); if (g) g.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+              if (!SHOPBUY) { window.open('https://wa.me/94776960118?text=' + encodeURIComponent('Hi GLO, I would like to order: ' + x.n + ' (' + rs(+x.p) + ').'), '_blank', 'noopener'); return; }
+              this.setState(st => { const o = st.basket.find(y => y.type === 'shop' && y.spec.item === x.id), q = Math.min(20, (o ? o.spec.qty : 0) + 1),
+                it = { type:'shop', title: x.n, sub: q + ' × ' + rs(+x.p), p: x.p * q, img: x.img, lead: 1, files: [], spec: { type:'shop', item: x.id, name: x.n, qty: q } };
+                return { basket: o ? st.basket.map(y => y === o ? it : y) : [...st.basket, it], justAdded:true, addErr:'', placed:false }; });
+              setTimeout(() => GLO.main && GLO.main.update(), 0);
+            } }; }) }; })(),
         isGift: s.mode === 'gift', toGift: () => this.setState({ mode:'gift', placed:false }),
         tabD: s.mode === 'gift' ? ink : 'transparent', tabDfg: s.mode === 'gift' ? '#FFFFFF' : ink,
         gifts: ['T-shirt','Photo mug','Calendar','Desk frame','Double-side frame','Photo album'].map(k => ({ label:k, on:k === s.gift, ring: k === s.gift ? ink : '#E5E7EB', bg: k === s.gift ? soft : '#FFFFFF', pick: () => this.setState({ gift:k, placed:false }) })),

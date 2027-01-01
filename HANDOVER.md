@@ -123,3 +123,6 @@ Asked by the owner (voice, 1 Jan): whoever picks a border sees how many days the
 
 ## 1 Jan 2027 · own borders and delivery days (LIVE since 1 Jan 2027, about 2:20 PM; way back: `backup-2027-01-01-before-own-borders`)
 The borders are `borders/list.json` with the owner's changes from `borders-out.json` (`BDAYS.list`), pictures with `BDAYS.img`, own words for "conditions apply" in `cond`. Go live after glo-studio.
+
+## 1 Jan 2027 · photos of ready-made frames and albums (way back: `backup-2027-01-01-before-shop-photos`)
+The Gift page shows "Ready-made frames and albums" from `shop` in `borders-out.json` (name, price and picture come from GLO Books, Price list > Photo; glo-studio HANDOVER rule 43). The double-side frame goes on to "add your photo" as before. The others are ordered on WhatsApp while `SHOPBUY` is false in `m/index.html` and `builder.js`; set both to true only after `glo_public_order` on the live database knows the type `shop`. The first pictures are in `img/shop`. Check: `tests/shop.js` (also with `BUY=1`).
