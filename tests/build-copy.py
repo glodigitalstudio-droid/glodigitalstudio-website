@@ -40,7 +40,8 @@ h = re.sub(r"const SB_URL='[^']*',SB_KEY='[^']*'", "const SB_URL='.',SB_KEY=''",
 h = h.replace('../', '').replace('<title>GLO Digital', '<title>Test copy · GLO Digital').replace('</title>', '</title>\n<meta name="claude:search" content="Test copy of the phone order page of the GLO Digital store: the frame maker with a big frame, one row of borders and one row of sizes, and ordering by voice. Nothing is sent.">', 1)
 h = h.replace('  <nav class="mtabs"', '  <div class="top" style="background:#EFE7D8;font-size:12px;font-weight:700;padding:3px 8px;display:block;text-align:center">Test copy. Nothing is ordered or sent.</div>\n  <nav class="mtabs"', 1)
 h = re.sub(r'href="\?home[^"]*"', 'href="#frame"', h)
-h = h.replace('url(borders/${BORDERS[S.b][0]}-s.jpg)', 'url(${BD[BORDERS[S.b][0]]})').replace('url(borders/${c}-s.jpg)', 'url(${BD[c]})').replace('url(borders/${Q.c}-s.jpg)', 'url(${BD[Q.c]})').replace('<script src="fake.js">', '<script src="borders.js"></script><script src="fake.js">')
+assert "'borders/'+c+'-s.jpg'" in h
+h = h.replace("'borders/'+c+'-s.jpg'", 'BD[c]').replace('<script src="fake.js">', '<script src="borders.js"></script><script src="fake.js">')
 assert 'url(borders/' not in h
 assert 'supabase.co' not in h and 'sb_publishable' not in h
 (O/'index.html').write_text(h, encoding='utf8'); (O/'out.json').write_text(json.dumps(DAYS))

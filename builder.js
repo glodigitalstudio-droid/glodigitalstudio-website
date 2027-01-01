@@ -192,7 +192,7 @@
       const BULK = info.bulk46 || FALLBACK.bulk46, DBL = info.double || FALLBACK.double;
       const rs = n => 'Rs ' + n.toLocaleString('en-US');
       const bi = Math.min(s.border, B.length - 1), b = B[bi];
-      const strip = c => 'borders/' + c + '-s.jpg', corner = c => 'borders/' + c + '-c.jpg';
+      const strip = c => BDAYS.img(GLO.bordDays, c, 's', 'borders/' + c + '-s.jpg'), corner = c => BDAYS.img(GLO.bordDays, c, 'c', 'borders/' + c + '-c.jpg');
       const [w, h] = s.size.split('×').map(Number);
       const [rw, rh] = s.fcust ? [s.cw, s.chh] : [w, h];
       const ratio = s.land ? (rh + '/' + rw) : (rw + '/' + rh);
@@ -324,7 +324,7 @@
         ...(() => {
           const n = this.daysNow(), lim = this.maxBorder(Math.min(rw, rh)), L = B.map(x => ({ c: x.code, n: x.name, w: Number(x.w) })).filter(x => x.w <= lim || x.c === b.code);
           const Q = s.kind === 'Glass' && !s.fcust && (n == null || n > 1) ? BDAYS.quicker(GLO.bordDays, L, b.code, s.size, 3) : [];
-          return { dayText: s.fcust && s.kind === 'Glass' ? 'We tell you the days on WhatsApp' : n == null ? 'Usually 1 to 2 days' : n === 1 ? 'Ready in 1 day' : 'Ready in ' + n + ' days', dayCol: n === 1 ? '#1F7A45' : 'inherit', hasQuick: Q.length > 0,
+          return { condT: (GLO.bordDays && GLO.bordDays.cond) || 'Our staff check that the frame is there and confirm the day with you.', dayText: s.fcust && s.kind === 'Glass' ? 'We tell you the days on WhatsApp' : n == null ? 'Usually 1 to 2 days' : n === 1 ? 'Ready in 1 day' : 'Ready in ' + n + ' days', dayCol: n === 1 ? '#1F7A45' : 'inherit', hasQuick: Q.length > 0,
             quick: Q.map(x => ({ no: x.c, name: x.n, strip: strip(x.c), pick: () => this.setState({ border: B.findIndex(y => y.code === x.c), placed: false }) })) };
         })(),
         kindNo: s.kind === 'Glass' ? 'Border no. ' + b.code + ' · Glass' : 'Duro', noTools: !(!!s.img && s.fill === 'Photo') && s.kind === 'Glass',
