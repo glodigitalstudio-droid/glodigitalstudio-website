@@ -126,3 +126,6 @@ The borders are `borders/list.json` with the owner's changes from `borders-out.j
 
 ## 1 Jan 2027 · photos of ready-made frames and albums (way back: `backup-2027-01-01-before-shop-photos`)
 The Gift page shows "Ready-made frames and albums" from `shop` in `borders-out.json` (name, price and picture come from GLO Books, Price list > Photo; glo-studio HANDOVER rule 43). The double-side frame goes on to "add your photo" as before. The others go into the basket (`SHOPBUY` true in `m/index.html` and `builder.js`, on the owner's yes of 7:17 PM); the live `glo_public_order` knows the type `shop` (glo-studio `setup-shop-order.sql`). With `SHOPBUY` false in both files the button opens WhatsApp. The first pictures are in `img/shop`. Check: `tests/shop.js` (`WA=1` = the WhatsApp way).
+
+## 2 Jan 2027 · straight border pictures (way back: `backup-2027-01-02-before-frame-look`)
+`borders/SP*-s.jpg` were made again (straight, even light, cut from the real corner photo where there is one). The same files as `assets/borders` in glo-studio, HANDOVER rule 44.
