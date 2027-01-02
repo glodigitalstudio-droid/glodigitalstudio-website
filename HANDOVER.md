@@ -129,3 +129,6 @@ The Gift page shows "Ready-made frames and albums" from `shop` in `borders-out.j
 
 ## 2 Jan 2027 · straight border pictures (way back: `backup-2027-01-02-before-frame-look`)
 `borders/SP*-s.jpg` were made again (straight, even light, cut from the real corner photo where there is one). The same files as `assets/borders` in glo-studio, HANDOVER rule 44.
+
+## 2 Jan 2027, later · borders with their original photos (way back: `backup-2027-01-02-before-original-photos`)
+The owner typed "pls use the original pic", "border". `borders/SP*-s.jpg` are cut from the real corner photo, without changed colours (white ones lose the blue cast). Same files as in glo-studio, HANDOVER rule 44.
